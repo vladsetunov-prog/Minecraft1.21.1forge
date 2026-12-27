@@ -1,5 +1,7 @@
 {
   "values": [
-    "industrial:fire_brick_block"
+    "industrial:fire_brick_block",
+    "industrial:furnace_controller",
+    "industrial:furnace_chimney"
   ]
 }

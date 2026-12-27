@@ -3,5 +3,12 @@
   "item.industrial.fire_clay": "Шамотная глина",
   "item.industrial.fire_brick": "Шамотный кирпич",
   "block.industrial.fire_brick_block": "Блок шамотного кирпича",
-  "subtitles.industrial.fire_brick": "Удар по шамотному кирпичу"
+  "subtitles.industrial.fire_brick": "Удар по шамотному кирпичу",
+  "item.industrial.steel_ingot": "Стальной слиток",
+  "container.industrial.blast_furnace": "Доменная печь",
+  "gui.industrial.fuel": "Топливо",
+  "subtitles.industrial.furnace_burn": "Печь гудит",
+  "block.industrial.furnace_controller": "Доменная печь",
+  "block.industrial.furnace_chimney": "Дымоход доменной печи",
+  "gui.industrial.result": "Сталь"
 }

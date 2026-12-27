@@ -4,5 +4,17 @@
     "sounds": [
       "industrial:block/fire_brick"
     ]
+  },
+  "block.fire_brick_place": {
+    "subtitle": "subtitles.industrial.fire_brick",
+    "sounds": [
+      "industrial:block/fire_brick_place"
+    ]
+  },
+  "block.furnace_burn": {
+    "subtitle": "subtitles.industrial.furnace_burn",
+    "sounds": [
+      "industrial:block/furnace_burn"
+    ]
   }
 }
