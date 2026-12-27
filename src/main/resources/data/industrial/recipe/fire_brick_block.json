@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "industrial:fire_brick"
+    }
+  },
+  "result": {
+    "id": "industrial:fire_brick_block",
+    "count": 1
+  }
+}

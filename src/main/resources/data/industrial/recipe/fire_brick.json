@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "industrial:fire_clay"
+  },
+  "result": {
+    "id": "industrial:fire_brick"
+  },
+  "experience": 0.3,
+  "cookingtime": 200
+}
