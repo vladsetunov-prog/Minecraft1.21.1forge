@@ -1,0 +1,134 @@
+{
+ "textures": {
+  "body": "industrial:block/item_pipe_huge_0",
+  "flange": "industrial:block/item_pipe_huge_0_flange",
+  "plate": "industrial:block/item_pipe_huge_0_plate",
+  "joint": "industrial:block/item_pipe_huge_0_joint",
+  "bolt": "industrial:block/item_pipe_huge_0_bolt",
+  "particle": "industrial:block/item_pipe_huge_0"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    3,
+    2
+   ],
+   "to": [
+    13,
+    13,
+    2.5
+   ],
+   "faces": {
+    "east": {
+     "texture": "#body",
+     "uv": [
+      2,
+      3,
+      2.5,
+      13
+     ]
+    },
+    "west": {
+     "texture": "#body",
+     "uv": [
+      2,
+      3,
+      2.5,
+      13
+     ]
+    },
+    "up": {
+     "texture": "#body",
+     "uv": [
+      2,
+      3,
+      2.5,
+      13
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#body",
+     "uv": [
+      2,
+      3,
+      2.5,
+      13
+     ],
+     "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    2,
+    0
+   ],
+   "to": [
+    14,
+    14,
+    2
+   ],
+   "faces": {
+    "east": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      2,
+      2,
+      14
+     ]
+    },
+    "west": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      2,
+      2,
+      14
+     ]
+    },
+    "up": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      2,
+      2,
+      14
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      2,
+      2,
+      14
+     ],
+     "rotation": 90
+    },
+    "north": {
+     "texture": "#plate",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    },
+    "south": {
+     "texture": "#plate",
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,9 +1,21 @@
 package com.vlad.industrial;
 
+import java.util.List;
+<<<<<<< HEAD
+import java.util.function.Supplier;
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraftforge.common.util.ForgeSoundType;
+<<<<<<< HEAD
+import net.minecraft.world.effect.MobEffect;
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -12,11 +24,12 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.common.util.ForgeSoundType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -36,7 +49,6 @@ public class IndustrialMod {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MODID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MODID);
 
-    public static final RegistryObject<SoundEvent> FIRE_BRICK_PLACE_SOUND = sound("block.fire_brick_place");
     public static final RegistryObject<SoundEvent> FURNACE_BURN_SOUND = sound("block.furnace_burn");
 
     private static RegistryObject<SoundEvent> sound(String name) {
@@ -44,18 +56,12 @@ public class IndustrialMod {
                 () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, name)));
     }
 
-    public static final RegistryObject<SoundEvent> FIRE_BRICK_SOUND = SOUNDS.register("block.fire_brick",
-            () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, "block.fire_brick")));
-
-    private static final ForgeSoundType FIRE_BRICK_SOUND_TYPE = new ForgeSoundType(1.0F, 1.0F,
-            FIRE_BRICK_PLACE_SOUND, FIRE_BRICK_SOUND, FIRE_BRICK_PLACE_SOUND, FIRE_BRICK_SOUND, FIRE_BRICK_SOUND);
-
     public static final RegistryObject<Block> FIRE_BRICK_BLOCK = BLOCKS.register("fire_brick_block",
             () -> new FireBrickBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
                     .requiresCorrectToolForDrops()
                     .strength(2.0F, 6.0F)
-                    .sound(FIRE_BRICK_SOUND_TYPE)));
+                    .sound(SoundType.TUFF_BRICKS)));
 
     private static BlockBehaviour.Properties furnaceProperties() {
         return BlockBehaviour.Properties.of()
@@ -63,12 +69,11 @@ public class IndustrialMod {
                 .requiresCorrectToolForDrops()
                 .strength(2.0F, 6.0F)
                 .pushReaction(PushReaction.BLOCK)
-                .sound(FIRE_BRICK_SOUND_TYPE);
+                .sound(SoundType.TUFF_BRICKS);
     }
 
     public static final RegistryObject<Block> CONTROLLER = BLOCKS.register("furnace_controller",
-            () -> new ControllerBlock(furnaceProperties()
-                    .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 13 : 0)));
+            () -> new ControllerBlock(furnaceProperties()));
     public static final RegistryObject<Block> CHIMNEY = BLOCKS.register("furnace_chimney",
             () -> new ChimneyBlock(furnaceProperties()));
 
@@ -77,6 +82,95 @@ public class IndustrialMod {
     public static final RegistryObject<MenuType<FurnaceMenu>> FURNACE_MENU = MENUS.register("blast_furnace",
             () -> new MenuType<>(FurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    public static final RegistryObject<Block> STEEL_BLOCK = BLOCKS.register("steel_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 6.0F)
+                    .sound(SoundType.METAL)));
+    public static final RegistryObject<Item> STEEL_BLOCK_ITEM = ITEMS.register("steel_block",
+            () -> new BlockItem(STEEL_BLOCK.get(), new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_SWORD = ITEMS.register("steel_sword",
+            () -> new SwordItem(SteelTier.INSTANCE, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(SteelTier.INSTANCE, 3, -2.4F))));
+
+    public static final RegistryObject<SoundEvent> PIPE_PLACE_SOUND = sound("block.pipe_place");
+
+    /** Metal sounds, with our own sound for placing. */
+    private static final ForgeSoundType PIPE_SOUND_TYPE = new ForgeSoundType(1.0F, 1.0F,
+            () -> SoundEvents.METAL_BREAK, () -> SoundEvents.METAL_STEP, PIPE_PLACE_SOUND,
+            () -> SoundEvents.METAL_HIT, () -> SoundEvents.METAL_FALL);
+
+<<<<<<< HEAD
+    private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, MODID);
+    public static final RegistryObject<MobEffect> SMOKE_EFFECT = EFFECTS.register("smoke", SmokeEffect::new);
+    public static final RegistryObject<SoundEvent> COUGH_SOUND = sound("entity.cough");
+
+    public static final List<RegistryObject<Item>> EXHAUST_ITEMS = List.of(
+            exhaust("exhaust_pipe_thin", 1.5, 1),
+            exhaust("exhaust_pipe_medium", 2.5, 2),
+            exhaust("exhaust_pipe_thick", 3.5, 3),
+            exhaust("exhaust_pipe_huge", 5, 4));
+    /** Old adapter: kept so that existing worlds do not lose blocks. Pipes no longer need it. */
+    public static final RegistryObject<Item> OLD_ADAPTER = exhaust("exhaust_adapter", 3.5, 4);
+
+    public static final List<RegistryObject<Item>> ITEM_PIPES = List.of(
+            itemPipe("item_pipe_thin", 1.5, 1),
+            itemPipe("item_pipe_medium", 2.5, 4),
+            itemPipe("item_pipe_thick", 3.5, 16),
+            itemPipe("item_pipe_huge", 5, 64));
+    public static final List<RegistryObject<Item>> CABLES = List.of(
+            cable("cable_thin", 1),
+            cable("cable_medium", 2),
+            cable("cable_thick", 3),
+            cable("cable_huge", 4));
+
+    private static RegistryObject<Item> exhaust(String name, double radius, int capacity) {
+        return withItem(name, () -> new ExhaustPipeBlock(connectorProperties(PIPE_SOUND_TYPE), radius, capacity));
+    }
+
+    private static RegistryObject<Item> itemPipe(String name, double radius, int throughput) {
+        return withItem(name, () -> new ItemPipeBlock(connectorProperties(PIPE_SOUND_TYPE), radius, throughput));
+    }
+
+    private static RegistryObject<Item> cable(String name, double radius) {
+        return withItem(name, () -> new CableBlock(connectorProperties(SoundType.WOOL), radius));
+    }
+
+    private static BlockBehaviour.Properties connectorProperties(SoundType sound) {
+        return BlockBehaviour.Properties.of()
+=======
+    public static final List<RegistryObject<Item>> EXHAUST_ITEMS = List.of(
+            exhaust("exhaust_pipe_thin", 2, 1, false),
+            exhaust("exhaust_pipe_medium", 3, 2, false),
+            exhaust("exhaust_pipe_thick", 5, 3, false),
+            exhaust("exhaust_pipe_huge", 7, 4, false),
+            exhaust("exhaust_adapter", 5, 4, true));
+
+    private static RegistryObject<Item> exhaust(String name, int radius, int capacity, boolean adapter) {
+        RegistryObject<Block> block = BLOCKS.register(name, () -> new ExhaustPipeBlock(BlockBehaviour.Properties.of()
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(3.0F, 6.0F)
+                .noOcclusion()
+<<<<<<< HEAD
+                .sound(sound);
+    }
+
+    private static RegistryObject<Item> withItem(String name, Supplier<Block> factory) {
+        RegistryObject<Block> block = BLOCKS.register(name, factory);
+        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    }
+
+    public static final RegistryObject<Item> GAS_MASK = ITEMS.register("gas_mask", GasMaskItem::new);
+
+=======
+                .sound(PIPE_SOUND_TYPE), radius, capacity, adapter));
+        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+    }
+
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     public static final RegistryObject<Item> STEEL_INGOT = ITEMS.register("steel_ingot",
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> FIRE_CLAY = ITEMS.register("fire_clay",
@@ -95,6 +189,16 @@ public class IndustrialMod {
                         output.accept(FIRE_BRICK.get());
                         output.accept(FIRE_BRICK_BLOCK_ITEM.get());
                         output.accept(STEEL_INGOT.get());
+                        output.accept(STEEL_BLOCK_ITEM.get());
+                        output.accept(STEEL_SWORD.get());
+<<<<<<< HEAD
+                        output.accept(GAS_MASK.get());
+                        EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
+                        ITEM_PIPES.forEach(item -> output.accept(item.get()));
+                        CABLES.forEach(item -> output.accept(item.get()));
+=======
+                        EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
                     })
                     .build());
 
@@ -106,5 +210,9 @@ public class IndustrialMod {
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
+<<<<<<< HEAD
+        EFFECTS.register(bus);
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
 }

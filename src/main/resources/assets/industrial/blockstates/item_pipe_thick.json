@@ -1,0 +1,2044 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "north": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm"
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "north": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug"
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "south": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "south": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "west": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "west": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "east": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "east": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "up": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "up": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "down": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "false",
+    "down": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "south": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "south": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "south": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "south": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "west": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "west": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "east": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "east": "pipe|machine",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_core"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "pipe|machine",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "pipe|machine",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "north": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v1"
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "north": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v1"
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "south": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "south": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "west": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "west": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "east": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "east": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "up": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v1",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "up": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v1",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "down": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "false",
+    "down": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "south": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "south": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "south": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "south": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "west": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "west": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "east": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "east": "pipe|machine",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_core_v1"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "pipe|machine",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "pipe|machine",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v1"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "north": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v2"
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "north": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v2"
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "south": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "south": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "west": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "west": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "east": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "east": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "up": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v2",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "up": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v2",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "down": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "false",
+    "down": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "south": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "south": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "south": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "south": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "west": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "west": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "east": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "east": "pipe|machine",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_core_v2"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "pipe|machine",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "pipe|machine",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v2"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "false",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "north": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v3"
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "north": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v3"
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "south": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "south": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "west": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "west": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "east": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "east": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "up": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v3",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "up": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v3",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "down": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "extract": "true",
+    "down": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "south": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "south": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "south": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "south": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "west": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "west": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "east": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "east": "pipe|machine",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_core_v3"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "pipe|machine",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "pipe|machine",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v3"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "none"
+     },
+     {
+      "style": "0",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v3",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "north": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v4"
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "north": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v4"
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "south": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "south": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "west": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "west": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "east": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "east": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "up": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v4",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "up": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v4",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "down": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "extract": "true",
+    "down": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "south": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "south": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "south": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "south": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "west": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "west": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "east": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "east": "pipe|machine",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_core_v4"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "pipe|machine",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "pipe|machine",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v4"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "none"
+     },
+     {
+      "style": "1",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v4",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "north": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v5"
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "north": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v5"
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "south": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "south": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "west": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "west": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "east": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "east": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "up": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v5",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "up": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v5",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "down": "pipe"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_arm_v5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "extract": "true",
+    "down": "machine"
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_plug_v5",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "south": "pipe|machine",
+      "west": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "south": "pipe|machine",
+      "east": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "south": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "south": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "west": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "west": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "east": "pipe|machine",
+      "up": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "east": "pipe|machine",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_core_v5"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "pipe|machine",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "pipe|machine",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "pipe|machine",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v5"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "pipe|machine",
+      "east": "none",
+      "up": "none",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "pipe|machine",
+      "up": "none",
+      "down": "none"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "pipe|machine"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "pipe|machine",
+      "down": "none"
+     },
+     {
+      "style": "2",
+      "extract": "true",
+      "north": "none",
+      "south": "none",
+      "west": "none",
+      "east": "none",
+      "up": "none",
+      "down": "pipe|machine"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/item_pipe_thick_straight_v5",
+    "x": 90
+   }
+  }
+ ]
+}

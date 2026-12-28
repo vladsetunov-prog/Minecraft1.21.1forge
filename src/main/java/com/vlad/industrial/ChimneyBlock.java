@@ -70,6 +70,7 @@ public class ChimneyBlock extends BaseEntityBlock {
             Containers.dropContents(level, pos, furnace);
         }
         super.onRemove(state, level, pos, newState, moved);
+        FurnaceBlockEntity.updateLights(level, pos, false);
         BlockPos center = pos.below();
         for (Direction side : Direction.Plane.HORIZONTAL) {
             if (level.getBlockState(center.relative(side)).is(IndustrialMod.CONTROLLER.get())) {

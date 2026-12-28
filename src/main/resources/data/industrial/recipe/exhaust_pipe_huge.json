@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "###",
+  "# #",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "industrial:steel_ingot"
+  }
+ },
+ "result": {
+  "id": "industrial:exhaust_pipe_huge",
+  "count": 4
+ }
+}

@@ -3,7 +3,11 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
-version = '0.2.0'
+<<<<<<< HEAD
+version = '0.7.0'
+=======
+version = '0.5.3'
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 group = 'com.vlad.industrial'
 base { archivesName = 'industrial-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -13,7 +17,13 @@ minecraft {
     reobf = false
 }
 
+repositories {
+    maven { url = 'https://maven.blamejared.com/' }
+}
+
 dependencies {
+    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.21.0.247'
+    compileOnly 'mezz.jei:jei-1.21.1-forge-api:19.21.0.247'
     minecraft 'net.minecraftforge:forge:1.21.1-52.1.0'
 }
 

@@ -1,7 +1,27 @@
 {
-  "values": [
-    "industrial:fire_brick_block",
-    "industrial:furnace_controller",
-    "industrial:furnace_chimney"
-  ]
+ "values": [
+  "industrial:fire_brick_block",
+  "industrial:furnace_controller",
+  "industrial:furnace_chimney",
+  "industrial:steel_block",
+  "industrial:exhaust_pipe_thin",
+  "industrial:exhaust_pipe_medium",
+  "industrial:exhaust_pipe_thick",
+  "industrial:exhaust_pipe_huge",
+<<<<<<< HEAD
+  "industrial:exhaust_adapter",
+  "industrial:item_pipe_thin",
+  "industrial:item_pipe_medium",
+  "industrial:item_pipe_thick",
+  "industrial:item_pipe_huge",
+  "industrial:cable_thin",
+  "industrial:cable_medium",
+  "industrial:cable_thick",
+  "industrial:cable_huge"
+ ]
 }
+=======
+  "industrial:exhaust_adapter"
+ ]
+}
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f

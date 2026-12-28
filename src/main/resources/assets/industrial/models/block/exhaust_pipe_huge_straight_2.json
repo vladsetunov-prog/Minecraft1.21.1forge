@@ -1,0 +1,12 @@
+{
+ "parent": "industrial:block/exhaust_pipe_huge_straight",
+ "textures": {
+  "body": "industrial:block/exhaust_pipe_huge_2",
+  "flange": "industrial:block/exhaust_pipe_huge_2_flange",
+  "plate": "industrial:block/exhaust_pipe_huge_2_plate",
+  "joint": "industrial:block/exhaust_pipe_huge_2_joint",
+  "hole": "industrial:block/exhaust_pipe_huge_2_hole",
+  "bolt": "industrial:block/exhaust_pipe_huge_2_bolt",
+  "particle": "industrial:block/exhaust_pipe_huge_2"
+ }
+}

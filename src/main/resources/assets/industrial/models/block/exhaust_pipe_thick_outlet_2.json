@@ -1,0 +1,12 @@
+{
+ "parent": "industrial:block/exhaust_pipe_thick_outlet",
+ "textures": {
+  "body": "industrial:block/exhaust_pipe_thick_2",
+  "flange": "industrial:block/exhaust_pipe_thick_2_flange",
+  "plate": "industrial:block/exhaust_pipe_thick_2_plate",
+  "joint": "industrial:block/exhaust_pipe_thick_2_joint",
+  "hole": "industrial:block/exhaust_pipe_thick_2_hole",
+  "bolt": "industrial:block/exhaust_pipe_thick_2_bolt",
+  "particle": "industrial:block/exhaust_pipe_thick_2"
+ }
+}

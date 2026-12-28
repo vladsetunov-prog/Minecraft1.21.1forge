@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SGS",
+  "SGS"
+ ],
+ "key": {
+  "S": {
+   "item": "industrial:steel_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  }
+ },
+ "result": {
+  "id": "industrial:item_pipe_huge",
+  "count": 8
+ }
+}

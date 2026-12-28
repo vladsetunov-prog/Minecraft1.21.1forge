@@ -1,0 +1,12 @@
+{
+ "parent": "industrial:block/exhaust_pipe_medium_arm",
+ "textures": {
+  "body": "industrial:block/exhaust_pipe_medium_1",
+  "flange": "industrial:block/exhaust_pipe_medium_1_flange",
+  "plate": "industrial:block/exhaust_pipe_medium_1_plate",
+  "joint": "industrial:block/exhaust_pipe_medium_1_joint",
+  "hole": "industrial:block/exhaust_pipe_medium_1_hole",
+  "bolt": "industrial:block/exhaust_pipe_medium_1_bolt",
+  "particle": "industrial:block/exhaust_pipe_medium_1"
+ }
+}

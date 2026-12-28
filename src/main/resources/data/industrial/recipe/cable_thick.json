@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "KKK",
+  "CCC",
+  "KKK"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "K": {
+   "item": "minecraft:dried_kelp"
+  }
+ },
+ "result": {
+  "id": "industrial:cable_thick",
+  "count": 8
+ }
+}

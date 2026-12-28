@@ -25,7 +25,7 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
         part(graphics, 0, 0, 0, 0, 176, 166);
         // The grille glows while coal burns, the arrow shows smelting progress.
         if (menu.burnTime() > 0) {
-            part(graphics, 21, 56, 176, 20, 18, 10);
+            part(graphics, 22, 56, 176, 20, 16, 10);
         }
         int progress = menu.progress() * 22 / FurnaceBlockEntity.COOK_TIME;
         if (progress > 0) {
@@ -33,10 +33,10 @@ public class FurnaceScreen extends AbstractContainerScreen<FurnaceMenu> {
         }
     }
 
-    /** The texture is drawn at 4x resolution: 1024x1024 pixels for a 256x256 GUI sheet. */
+    /** The texture is drawn at double resolution: 512x512 pixels for a 256x256 GUI sheet. */
     private void part(GuiGraphics graphics, int x, int y, int u, int v, int width, int height) {
         graphics.blit(TEXTURE, leftPos + x, topPos + y, width, height,
-                u * 4.0F, v * 4.0F, width * 4, height * 4, 1024, 1024);
+                u * 2.0F, v * 2.0F, width * 2, height * 2, 512, 512);
     }
 
     @Override

@@ -1,0 +1,123 @@
+{
+ "textures": {
+<<<<<<< HEAD
+  "body": "industrial:block/exhaust_pipe_huge_0",
+  "flange": "industrial:block/exhaust_pipe_huge_0_flange",
+  "plate": "industrial:block/exhaust_pipe_huge_0_plate",
+  "joint": "industrial:block/exhaust_pipe_huge_0_joint",
+  "hole": "industrial:block/exhaust_pipe_huge_0_hole",
+  "bolt": "industrial:block/exhaust_pipe_huge_0_bolt",
+  "particle": "industrial:block/exhaust_pipe_huge_0"
+=======
+  "body": "industrial:block/exhaust_pipe_huge",
+  "flange": "industrial:block/exhaust_pipe_huge_flange",
+  "mouth": "industrial:block/exhaust_pipe_huge_plate",
+  "hole": "industrial:block/exhaust_hole",
+  "particle": "industrial:block/exhaust_pipe_huge",
+  "joint": "industrial:block/exhaust_pipe_huge_joint",
+  "plate": "industrial:block/exhaust_pipe_huge_plate"
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+ },
+ "elements": [
+  {
+   "from": [
+<<<<<<< HEAD
+    2.5,
+    2.5,
+    2.5
+   ],
+   "to": [
+    13.5,
+    13.5,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#joint",
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ]
+    },
+    "south": {
+     "texture": "#joint",
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ]
+    },
+    "east": {
+     "texture": "#joint",
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ]
+    },
+    "west": {
+     "texture": "#joint",
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ]
+    },
+    "up": {
+     "texture": "#joint",
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#joint",
+     "uv": [
+      2.5,
+      2.5,
+      13.5,
+      13.5
+     ],
+     "rotation": 90
+=======
+    1,
+    1,
+    1
+   ],
+   "to": [
+    15,
+    15,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#joint"
+    },
+    "south": {
+     "texture": "#joint"
+    },
+    "east": {
+     "texture": "#joint"
+    },
+    "west": {
+     "texture": "#joint"
+    },
+    "up": {
+     "texture": "#joint"
+    },
+    "down": {
+     "texture": "#joint"
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    }
+   }
+  }
+ ]
+}

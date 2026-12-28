@@ -1,0 +1,135 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "body": "industrial:block/item_pipe_medium_0",
+  "flange": "industrial:block/item_pipe_medium_0_flange",
+  "plate": "industrial:block/item_pipe_medium_0_plate",
+  "joint": "industrial:block/item_pipe_medium_0_joint",
+  "bolt": "industrial:block/item_pipe_medium_0_bolt",
+  "particle": "industrial:block/item_pipe_medium_0"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    4.5,
+    0
+   ],
+   "to": [
+    11.5,
+    11.5,
+    2
+   ],
+   "faces": {
+    "east": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      4.5,
+      2,
+      11.5
+     ]
+    },
+    "west": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      4.5,
+      2,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      4.5,
+      2,
+      11.5
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      4.5,
+      2,
+      11.5
+     ],
+     "rotation": 90
+    },
+    "north": {
+     "texture": "#plate",
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "#plate",
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    5.5,
+    2
+   ],
+   "to": [
+    10.5,
+    10.5,
+    14
+   ],
+   "faces": {
+    "east": {
+     "texture": "#body",
+     "uv": [
+      2,
+      5.5,
+      14,
+      10.5
+     ]
+    },
+    "west": {
+     "texture": "#body",
+     "uv": [
+      2,
+      5.5,
+      14,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "#body",
+     "uv": [
+      2,
+      5.5,
+      14,
+      10.5
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#body",
+     "uv": [
+      2,
+      5.5,
+      14,
+      10.5
+     ],
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

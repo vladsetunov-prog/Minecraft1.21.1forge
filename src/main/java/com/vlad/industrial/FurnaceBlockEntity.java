@@ -7,6 +7,10 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
+<<<<<<< HEAD
+import net.minecraft.world.Container;
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -14,7 +18,9 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -105,6 +111,7 @@ public class FurnaceBlockEntity extends BaseContainerBlockEntity {
 
         boolean lit = furnace.burnTime > 0;
         furnace.updateLit(level, pos, lit);
+        updateLights(level, pos, lit);
         if (lit) {
             if (furnace.soundTimer <= 0) {
                 level.playSound(null, pos.below(), IndustrialMod.FURNACE_BURN_SOUND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -116,6 +123,25 @@ public class FurnaceBlockEntity extends BaseContainerBlockEntity {
         }
         if (changed) {
             furnace.setChanged();
+        }
+    }
+
+    /**
+     * A block that emits light loses smooth lighting and looks different from the bricks around it,
+     * so the light comes from invisible light blocks placed in front of the controllers.
+     */
+    public static void updateLights(Level level, BlockPos chimney, boolean lit) {
+        for (Direction side : Direction.Plane.HORIZONTAL) {
+            BlockPos front = chimney.below().relative(side, 2);
+            if (!level.isLoaded(front)) {
+                continue;
+            }
+            BlockState state = level.getBlockState(front);
+            if (lit && state.isAir()) {
+                level.setBlock(front, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, 13), 3);
+            } else if (!lit && state.is(Blocks.LIGHT)) {
+                level.setBlock(front, Blocks.AIR.defaultBlockState(), 3);
+            }
         }
     }
 
@@ -154,7 +180,8 @@ public class FurnaceBlockEntity extends BaseContainerBlockEntity {
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, FurnaceBlockEntity furnace) {
-        if (state.getValue(BlockStateProperties.LIT) && level.random.nextFloat() < 0.11F) {
+        if (state.getValue(BlockStateProperties.LIT) && level.random.nextFloat() < 0.11F
+                && !ExhaustPipeBlock.attachedTo(level, pos.below())) {
             for (int i = 0; i < level.random.nextInt(2) + 2; i++) {
                 CampfireBlock.makeParticles(level, pos, false, false);
             }
@@ -163,13 +190,19 @@ public class FurnaceBlockEntity extends BaseContainerBlockEntity {
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        if (slot == INPUT) {
-            return stack.is(Items.IRON_INGOT);
-        }
-        return slot != OUTPUT && isFuel(stack);
+        // Automation only: the GUI slots have their own checks.
+        return slot == INPUT && stack.is(Items.IRON_INGOT);
     }
 
     @Override
+<<<<<<< HEAD
+    public boolean canTakeItem(Container target, int slot, ItemStack stack) {
+        return slot == OUTPUT;
+    }
+
+    @Override
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     public int getContainerSize() {
         return SIZE;
     }

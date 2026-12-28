@@ -1,20 +1,28 @@
 {
-  "block.fire_brick": {
-    "subtitle": "subtitles.industrial.fire_brick",
-    "sounds": [
-      "industrial:block/fire_brick"
-    ]
-  },
-  "block.fire_brick_place": {
-    "subtitle": "subtitles.industrial.fire_brick",
-    "sounds": [
-      "industrial:block/fire_brick_place"
-    ]
-  },
-  "block.furnace_burn": {
-    "subtitle": "subtitles.industrial.furnace_burn",
-    "sounds": [
-      "industrial:block/furnace_burn"
-    ]
-  }
+ "block.furnace_burn": {
+  "subtitle": "subtitles.industrial.furnace_burn",
+  "sounds": [
+   "industrial:block/furnace_burn"
+  ]
+ },
+ "block.pipe_place": {
+  "subtitle": "subtitles.industrial.pipe_place",
+  "sounds": [
+   "industrial:block/pipe_place"
+  ]
+<<<<<<< HEAD
+ },
+ "entity.cough": {
+  "subtitle": "subtitles.industrial.cough",
+  "sounds": [
+   "industrial:entity/cough1",
+   "industrial:entity/cough2",
+   "industrial:entity/cough3",
+   "industrial:entity/cough4",
+   "industrial:entity/cough5",
+   "industrial:entity/cough6"
+  ]
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+ }
 }

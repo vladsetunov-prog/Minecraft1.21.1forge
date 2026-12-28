@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "industrial:exhaust_pipe_medium"
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ]
+  }
+ ]
+<<<<<<< HEAD
+}
+=======
+}
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f

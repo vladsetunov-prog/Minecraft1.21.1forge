@@ -1,0 +1,11 @@
+{
+ "parent": "industrial:block/item_pipe_thin_arm",
+ "textures": {
+  "body": "industrial:block/item_pipe_thin_1",
+  "flange": "industrial:block/item_pipe_thin_1_flange",
+  "plate": "industrial:block/item_pipe_thin_1_plate",
+  "joint": "industrial:block/item_pipe_thin_1_joint",
+  "bolt": "industrial:block/item_pipe_thin_1_bolt",
+  "particle": "industrial:block/item_pipe_thin_1"
+ }
+}

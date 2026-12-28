@@ -1,0 +1,82 @@
+{
+ "textures": {
+  "body": "industrial:block/item_pipe_thick_0",
+  "flange": "industrial:block/item_pipe_thick_0_flange",
+  "plate": "industrial:block/item_pipe_thick_0_plate",
+  "joint": "industrial:block/item_pipe_thick_0_joint",
+  "bolt": "industrial:block/item_pipe_thick_0_bolt",
+  "particle": "industrial:block/item_pipe_thick_0"
+ },
+ "elements": [
+  {
+   "from": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "to": [
+    12.0,
+    12.0,
+    12.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#joint",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "#joint",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "#joint",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "#joint",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "#joint",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      12.0
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#joint",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      12.0
+     ],
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

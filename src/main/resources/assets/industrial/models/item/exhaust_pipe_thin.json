@@ -1,0 +1,370 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+<<<<<<< HEAD
+  "body": "industrial:block/exhaust_pipe_thin_0",
+  "flange": "industrial:block/exhaust_pipe_thin_0_flange",
+  "plate": "industrial:block/exhaust_pipe_thin_0_plate",
+  "joint": "industrial:block/exhaust_pipe_thin_0_joint",
+  "hole": "industrial:block/exhaust_pipe_thin_0_hole",
+  "bolt": "industrial:block/exhaust_pipe_thin_0_bolt",
+  "particle": "industrial:block/exhaust_pipe_thin_0"
+=======
+  "body": "industrial:block/exhaust_pipe_thin",
+  "flange": "industrial:block/exhaust_pipe_thin_flange",
+  "mouth": "industrial:block/exhaust_pipe_thin_plate",
+  "hole": "industrial:block/exhaust_hole",
+  "particle": "industrial:block/exhaust_pipe_thin",
+  "joint": "industrial:block/exhaust_pipe_thin_joint",
+  "plate": "industrial:block/exhaust_pipe_thin_plate"
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+ },
+ "elements": [
+  {
+   "from": [
+<<<<<<< HEAD
+    5.5,
+    5.5,
+    0
+   ],
+   "to": [
+    10.5,
+    10.5,
+    2
+   ],
+   "faces": {
+    "east": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      5.5,
+      2,
+      10.5
+     ]
+    },
+    "west": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      5.5,
+      2,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      5.5,
+      2,
+      10.5
+=======
+    6,
+    6,
+    0
+   ],
+   "to": [
+    10,
+    10,
+    16
+   ],
+   "faces": {
+    "east": {
+     "texture": "#body",
+     "uv": [
+      0,
+      6,
+      16,
+      10
+     ]
+    },
+    "west": {
+     "texture": "#body",
+     "uv": [
+      0,
+      6,
+      16,
+      10
+     ]
+    },
+    "up": {
+     "texture": "#body",
+     "uv": [
+      0,
+      6,
+      16,
+      10
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ],
+     "rotation": 90
+    },
+    "down": {
+<<<<<<< HEAD
+     "texture": "#flange",
+     "uv": [
+      0,
+      5.5,
+      2,
+      10.5
+=======
+     "texture": "#body",
+     "uv": [
+      0,
+      6,
+      16,
+      10
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ],
+     "rotation": 90
+    },
+    "north": {
+<<<<<<< HEAD
+     "texture": "#plate",
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ]
+    },
+    "south": {
+     "texture": "#plate",
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ]
+=======
+     "texture": "#joint"
+    },
+    "south": {
+     "texture": "#joint"
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    }
+   }
+  },
+  {
+   "from": [
+<<<<<<< HEAD
+    6.5,
+    6.5,
+    2
+   ],
+   "to": [
+    9.5,
+    9.5,
+    14
+   ],
+   "faces": {
+    "east": {
+     "texture": "#body",
+     "uv": [
+      2,
+      6.5,
+      14,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "#body",
+     "uv": [
+      2,
+      6.5,
+      14,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "#body",
+     "uv": [
+      2,
+      6.5,
+      14,
+      9.5
+=======
+    5,
+    5,
+    0
+   ],
+   "to": [
+    11,
+    11,
+    2
+   ],
+   "faces": {
+    "east": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      5,
+      2,
+      11
+     ]
+    },
+    "west": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      5,
+      2,
+      11
+     ]
+    },
+    "up": {
+     "texture": "#flange",
+     "uv": [
+      0,
+      5,
+      2,
+      11
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ],
+     "rotation": 90
+    },
+    "down": {
+<<<<<<< HEAD
+     "texture": "#body",
+     "uv": [
+      2,
+      6.5,
+      14,
+      9.5
+     ],
+     "rotation": 90
+=======
+     "texture": "#flange",
+     "uv": [
+      0,
+      5,
+      2,
+      11
+     ],
+     "rotation": 90
+    },
+    "north": {
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    }
+   }
+  },
+  {
+   "from": [
+<<<<<<< HEAD
+    5.5,
+    5.5,
+    14
+   ],
+   "to": [
+    10.5,
+    10.5,
+=======
+    5,
+    5,
+    14
+   ],
+   "to": [
+    11,
+    11,
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    16
+   ],
+   "faces": {
+    "east": {
+     "texture": "#flange",
+     "uv": [
+<<<<<<< HEAD
+      0,
+      5.5,
+      2,
+      10.5
+=======
+      2,
+      5,
+      0,
+      11
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ]
+    },
+    "west": {
+     "texture": "#flange",
+     "uv": [
+<<<<<<< HEAD
+      0,
+      5.5,
+      2,
+      10.5
+=======
+      2,
+      5,
+      0,
+      11
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ]
+    },
+    "up": {
+     "texture": "#flange",
+     "uv": [
+<<<<<<< HEAD
+      0,
+      5.5,
+      2,
+      10.5
+=======
+      2,
+      5,
+      0,
+      11
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#flange",
+     "uv": [
+<<<<<<< HEAD
+      0,
+      5.5,
+      2,
+      10.5
+=======
+      2,
+      5,
+      0,
+      11
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+     ],
+     "rotation": 90
+    },
+    "north": {
+<<<<<<< HEAD
+     "texture": "#plate",
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ]
+    },
+    "south": {
+     "texture": "#plate",
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ]
+=======
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    }
+   }
+  }
+ ]
+}

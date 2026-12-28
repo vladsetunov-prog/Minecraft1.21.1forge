@@ -1,0 +1,36 @@
+{
+<<<<<<< HEAD
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "industrial:exhaust_adapter"
+  }
+ ],
+ "result": {
+  "id": "industrial:exhaust_pipe_medium",
+  "count": 1
+ }
+}
+=======
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " # ",
+  "#S#",
+  " # "
+ ],
+ "key": {
+  "#": {
+   "item": "minecraft:iron_ingot"
+  },
+  "S": {
+   "item": "industrial:steel_ingot"
+  }
+ },
+ "result": {
+  "id": "industrial:exhaust_adapter",
+  "count": 2
+ }
+}
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f

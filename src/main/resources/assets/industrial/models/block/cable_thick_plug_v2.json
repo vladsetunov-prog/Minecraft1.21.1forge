@@ -1,0 +1,11 @@
+{
+ "parent": "industrial:block/cable_thick_plug",
+ "textures": {
+  "body": "industrial:block/cable_thick_2",
+  "flange": "industrial:block/cable_thick_2_flange",
+  "plate": "industrial:block/cable_thick_2_plate",
+  "joint": "industrial:block/cable_thick_2_joint",
+  "bolt": "industrial:block/cable_thick_2_bolt",
+  "particle": "industrial:block/cable_thick_2"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "textures": {
+  "body": "industrial:block/cable_thin_0",
+  "flange": "industrial:block/cable_thin_0_flange",
+  "plate": "industrial:block/cable_thin_0_plate",
+  "joint": "industrial:block/cable_thin_0_joint",
+  "bolt": "industrial:block/cable_thin_0_bolt",
+  "particle": "industrial:block/cable_thin_0"
+ },
+ "elements": [
+  {
+   "from": [
+    6.5,
+    6.5,
+    6.5
+   ],
+   "to": [
+    9.5,
+    9.5,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#joint",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "#joint",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "#joint",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "#joint",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "#joint",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ],
+     "rotation": 90
+    },
+    "down": {
+     "texture": "#joint",
+     "uv": [
+      6.5,
+      6.5,
+      9.5,
+      9.5
+     ],
+     "rotation": 90
+    }
+   }
+  }
+ ]
+}

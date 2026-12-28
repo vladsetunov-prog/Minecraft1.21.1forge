@@ -1,0 +1,1057 @@
+{
+ "multipart": [
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "north": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm"
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "outlet": "north"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet"
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "south": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "outlet": "south"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+    "west": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+    "outlet": "west"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "east": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "outlet": "east"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+    "west": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "outlet": "west"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "up": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "outlet": "up"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "down": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+<<<<<<< HEAD
+    "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+    "outlet": "down"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "true",
+      "west": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "true",
+      "east": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "true",
+      "up": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "true",
+      "down": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "south": "true",
+      "west": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "south": "true",
+      "east": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "south": "true",
+      "up": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "south": "true",
+      "down": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "west": "true",
+      "up": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "west": "true",
+      "down": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "east": "true",
+      "up": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "east": "true",
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_core"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "true",
+      "south": "true",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "true",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "south"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "true",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "north"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "true",
+      "east": "true",
+      "up": "false",
+      "down": "false"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "true",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "east"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "true",
+      "up": "false",
+      "down": "false",
+      "outlet": "west"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "true",
+      "down": "true"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "true",
+      "down": "false",
+      "outlet": "down"
+     },
+     {
+<<<<<<< HEAD
+      "style": "0",
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "true",
+      "outlet": "up"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight",
+    "x": 90
+   }
+<<<<<<< HEAD
+  },
+  {
+   "when": {
+    "style": "1",
+    "north": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_1"
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "outlet": "north"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_1"
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "south": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "outlet": "south"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "west": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "outlet": "west"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "east": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "outlet": "east"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "up": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_1",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "outlet": "up"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_1",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "down": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "1",
+    "outlet": "down"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false"
+     },
+     {
+      "style": "1",
+      "north": "true",
+      "west": "true"
+     },
+     {
+      "style": "1",
+      "north": "true",
+      "east": "true"
+     },
+     {
+      "style": "1",
+      "north": "true",
+      "up": "true"
+     },
+     {
+      "style": "1",
+      "north": "true",
+      "down": "true"
+     },
+     {
+      "style": "1",
+      "south": "true",
+      "west": "true"
+     },
+     {
+      "style": "1",
+      "south": "true",
+      "east": "true"
+     },
+     {
+      "style": "1",
+      "south": "true",
+      "up": "true"
+     },
+     {
+      "style": "1",
+      "south": "true",
+      "down": "true"
+     },
+     {
+      "style": "1",
+      "west": "true",
+      "up": "true"
+     },
+     {
+      "style": "1",
+      "west": "true",
+      "down": "true"
+     },
+     {
+      "style": "1",
+      "east": "true",
+      "up": "true"
+     },
+     {
+      "style": "1",
+      "east": "true",
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_core_1"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "north": "true",
+      "south": "true",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false"
+     },
+     {
+      "style": "1",
+      "north": "true",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "south"
+     },
+     {
+      "style": "1",
+      "north": "false",
+      "south": "true",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "north"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight_1"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "true",
+      "east": "true",
+      "up": "false",
+      "down": "false"
+     },
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "true",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "east"
+     },
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "true",
+      "up": "false",
+      "down": "false",
+      "outlet": "west"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "true",
+      "down": "true"
+     },
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "true",
+      "down": "false",
+      "outlet": "down"
+     },
+     {
+      "style": "1",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "true",
+      "outlet": "up"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight_1",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "north": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_2"
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "outlet": "north"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_2"
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "south": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "outlet": "south"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "west": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "outlet": "west"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "east": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "outlet": "east"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "up": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_2",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "outlet": "up"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_2",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "down": "true"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_arm_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "style": "2",
+    "outlet": "down"
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_outlet_2",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false"
+     },
+     {
+      "style": "2",
+      "north": "true",
+      "west": "true"
+     },
+     {
+      "style": "2",
+      "north": "true",
+      "east": "true"
+     },
+     {
+      "style": "2",
+      "north": "true",
+      "up": "true"
+     },
+     {
+      "style": "2",
+      "north": "true",
+      "down": "true"
+     },
+     {
+      "style": "2",
+      "south": "true",
+      "west": "true"
+     },
+     {
+      "style": "2",
+      "south": "true",
+      "east": "true"
+     },
+     {
+      "style": "2",
+      "south": "true",
+      "up": "true"
+     },
+     {
+      "style": "2",
+      "south": "true",
+      "down": "true"
+     },
+     {
+      "style": "2",
+      "west": "true",
+      "up": "true"
+     },
+     {
+      "style": "2",
+      "west": "true",
+      "down": "true"
+     },
+     {
+      "style": "2",
+      "east": "true",
+      "up": "true"
+     },
+     {
+      "style": "2",
+      "east": "true",
+      "down": "true"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_core_2"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "north": "true",
+      "south": "true",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false"
+     },
+     {
+      "style": "2",
+      "north": "true",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "south"
+     },
+     {
+      "style": "2",
+      "north": "false",
+      "south": "true",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "north"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight_2"
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "true",
+      "east": "true",
+      "up": "false",
+      "down": "false"
+     },
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "true",
+      "east": "false",
+      "up": "false",
+      "down": "false",
+      "outlet": "east"
+     },
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "true",
+      "up": "false",
+      "down": "false",
+      "outlet": "west"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "OR": [
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "true",
+      "down": "true"
+     },
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "true",
+      "down": "false",
+      "outlet": "down"
+     },
+     {
+      "style": "2",
+      "north": "false",
+      "south": "false",
+      "west": "false",
+      "east": "false",
+      "up": "false",
+      "down": "true",
+      "outlet": "up"
+     }
+    ]
+   },
+   "apply": {
+    "model": "industrial:block/exhaust_pipe_medium_straight_2",
+    "x": 90
+   }
+=======
+>>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+  }
+ ]
+}
