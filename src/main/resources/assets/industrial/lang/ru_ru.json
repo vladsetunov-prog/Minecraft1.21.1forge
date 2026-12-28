@@ -17,7 +17,6 @@
  "block.industrial.exhaust_pipe_medium": "Средняя выхлопная труба",
  "block.industrial.exhaust_pipe_thick": "Толстая выхлопная труба",
  "block.industrial.exhaust_pipe_huge": "Сверхтолстая выхлопная труба",
-<<<<<<< HEAD
  "block.industrial.exhaust_adapter": "Старый переходник",
  "subtitles.industrial.pipe_place": "Труба установлена",
  "block.industrial.item_pipe_thin": "Тонкая предметная труба",
@@ -33,9 +32,7 @@
  "effect.industrial.smoke": "Задымление",
  "death.attack.industrial.smoke": "%1$s задохнулся в дыму",
  "subtitles.industrial.cough": "Кто-то кашляет",
- "item.industrial.gas_mask": "Противогаз из коровьей кожи"
-=======
- "block.industrial.exhaust_adapter": "Переходник выхлопных труб",
- "subtitles.industrial.pipe_place": "Труба установлена"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+ "item.industrial.gas_mask": "Противогаз из коровьей кожи",
+ "message.industrial.smoke_level": "Дым в помещении: %s%%",
+ "message.industrial.smoke_immune": "Дым в помещении: %s%% (в творческом режиме не действует)"
 }

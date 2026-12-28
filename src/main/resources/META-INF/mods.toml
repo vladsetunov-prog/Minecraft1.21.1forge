@@ -4,11 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="industrial"
-<<<<<<< HEAD
-version="0.7.0"
-=======
-version="0.5.3"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+version="0.7.1"
 displayName="Industrial"
 description="Industrial mod: blast furnace materials."
 

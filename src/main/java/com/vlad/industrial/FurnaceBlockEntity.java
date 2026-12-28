@@ -7,10 +7,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
-<<<<<<< HEAD
 import net.minecraft.world.Container;
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -195,14 +192,11 @@ public class FurnaceBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-<<<<<<< HEAD
     public boolean canTakeItem(Container target, int slot, ItemStack stack) {
         return slot == OUTPUT;
     }
 
     @Override
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     public int getContainerSize() {
         return SIZE;
     }

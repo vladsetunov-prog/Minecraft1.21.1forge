@@ -1,6 +1,5 @@
 {
  "textures": {
-<<<<<<< HEAD
   "body": "industrial:block/exhaust_adapter_0",
   "flange": "industrial:block/exhaust_adapter_0_flange",
   "plate": "industrial:block/exhaust_adapter_0_plate",
@@ -8,20 +7,10 @@
   "hole": "industrial:block/exhaust_adapter_0_hole",
   "bolt": "industrial:block/exhaust_adapter_0_bolt",
   "particle": "industrial:block/exhaust_adapter_0"
-=======
-  "body": "industrial:block/exhaust_adapter",
-  "flange": "industrial:block/exhaust_adapter_flange",
-  "mouth": "industrial:block/exhaust_adapter_plate",
-  "hole": "industrial:block/exhaust_hole",
-  "particle": "industrial:block/exhaust_adapter",
-  "joint": "industrial:block/exhaust_adapter_joint",
-  "plate": "industrial:block/exhaust_adapter_plate"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
  },
  "elements": [
   {
    "from": [
-<<<<<<< HEAD
     4.5,
     4.5,
     4.0
@@ -30,91 +19,45 @@
     11.5,
     11.5,
     12.0
-=======
-    3,
-    3,
-    3
-   ],
-   "to": [
-    13,
-    13,
-    13
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
    ],
    "faces": {
     "east": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       4.0,
       4.5,
       12.0,
       11.5
-=======
-      3,
-      3,
-      13,
-      13
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "west": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       4.0,
       4.5,
       12.0,
       11.5
-=======
-      3,
-      3,
-      13,
-      13
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "up": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       4.0,
       4.5,
       12.0,
       11.5
-=======
-      3,
-      3,
-      13,
-      13
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ],
      "rotation": 90
     },
     "down": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       4.0,
       4.5,
       12.0,
       11.5
      ],
      "rotation": 90
-=======
-      3,
-      3,
-      13,
-      13
-     ],
-     "rotation": 90
-    },
-    "north": {
-     "texture": "#joint"
-    },
-    "south": {
-     "texture": "#joint"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   }

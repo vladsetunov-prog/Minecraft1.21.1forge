@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -46,7 +47,7 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber(modid = IndustrialMod.MODID)
 public final class SmokeSystem {
-    private static final int MAX_ROOM = 1500;
+    private static final int MAX_ROOM = 3000;
     private static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(IndustrialMod.MODID, "smoke"));
 
@@ -147,6 +148,14 @@ public final class SmokeSystem {
                 }
             }
             fallback = pos.above();
+            if (!passable(level, fallback)) {
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    if (passable(level, center.relative(side, 2))) {
+                        fallback = center.relative(side, 2);
+                        break;
+                    }
+                }
+            }
             power = 4;
         } else if (state.getBlock() instanceof AbstractFurnaceBlock) {
             if (!state.getValue(BlockStateProperties.LIT)) {
@@ -155,6 +164,14 @@ public final class SmokeSystem {
             blocks.add(pos);
             fallback = passable(level, pos.above()) ? pos.above()
                     : pos.relative(state.getValue(BlockStateProperties.HORIZONTAL_FACING));
+            if (!passable(level, fallback)) {
+                for (Direction side : Direction.values()) {
+                    if (passable(level, pos.relative(side))) {
+                        fallback = pos.relative(side);
+                        break;
+                    }
+                }
+            }
             power = state.is(Blocks.FURNACE) ? 1 : 2;
         } else {
             return;
@@ -182,7 +199,7 @@ public final class SmokeSystem {
                 }
                 result.add(room);
             }
-            double inflow = Math.max(0.4, Math.min(8.0, power * 150.0 / room.cells.size() / exits.size()));
+            double inflow = Math.max(2.0, Math.min(12.0, power * 600.0 / room.cells.size() / exits.size()));
             room.density = Math.min(100, room.density + inflow);
         }
     }
@@ -240,13 +257,18 @@ public final class SmokeSystem {
 
     private static void breathe(ServerLevel level, ServerPlayer player, List<Room> rooms) {
         Lungs lungs = PLAYERS.computeIfAbsent(player.getUUID(), id -> new Lungs());
-        if (!player.isAlive() || player.isCreative() || player.isSpectator()) {
-            lungs.exposure = 0;
-            return;
-        }
         BlockPos head = BlockPos.containing(player.getEyePosition());
         double density = rooms.stream().filter(r -> r.cells.contains(head)).mapToDouble(r -> r.density)
                 .max().orElse(0);
+        boolean immune = player.isCreative() || player.isSpectator();
+        if (player.isAlive() && density >= 1) {
+            player.displayClientMessage(Component.translatable(
+                    immune ? "message.industrial.smoke_immune" : "message.industrial.smoke_level", (int) density), true);
+        }
+        if (!player.isAlive() || immune) {
+            lungs.exposure = 0;
+            return;
+        }
         ItemStack mask = player.getItemBySlot(EquipmentSlot.HEAD);
         if (mask.getItem() instanceof GasMaskItem) {
             // Full protection; the filter wears out by one point per second spent in thick smoke.
@@ -258,7 +280,7 @@ public final class SmokeSystem {
             return;
         }
         lungs.exposure = density > 15
-                ? Math.min(105, lungs.exposure + density / 25)
+                ? Math.min(105, lungs.exposure + density / 12)
                 : Math.max(0, lungs.exposure - 5);
 
         int stage = (int) Math.min(10, Math.max(density, lungs.exposure) / 10);

@@ -3,11 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
-<<<<<<< HEAD
-version = '0.7.0'
-=======
-version = '0.5.3'
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+version = '0.7.1'
 group = 'com.vlad.industrial'
 base { archivesName = 'industrial-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)

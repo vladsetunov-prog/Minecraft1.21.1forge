@@ -17,7 +17,6 @@
  "block.industrial.exhaust_pipe_medium": "Medium Exhaust Pipe",
  "block.industrial.exhaust_pipe_thick": "Thick Exhaust Pipe",
  "block.industrial.exhaust_pipe_huge": "Huge Exhaust Pipe",
-<<<<<<< HEAD
  "block.industrial.exhaust_adapter": "Old Pipe Adapter",
  "subtitles.industrial.pipe_place": "Pipe placed",
  "block.industrial.item_pipe_thin": "Thin Item Pipe",
@@ -33,9 +32,7 @@
  "effect.industrial.smoke": "Smoke",
  "death.attack.industrial.smoke": "%1$s suffocated in the smoke",
  "subtitles.industrial.cough": "Someone coughs",
- "item.industrial.gas_mask": "Cowhide Gas Mask"
-=======
- "block.industrial.exhaust_adapter": "Exhaust Pipe Adapter",
- "subtitles.industrial.pipe_place": "Pipe placed"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
+ "item.industrial.gas_mask": "Cowhide Gas Mask",
+ "message.industrial.smoke_level": "Smoke in the room: %s%%",
+ "message.industrial.smoke_immune": "Smoke in the room: %s%% (no effect in creative)"
 }

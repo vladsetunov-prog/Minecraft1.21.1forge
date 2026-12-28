@@ -1,10 +1,7 @@
 package com.vlad.industrial;
 
 import java.util.List;
-<<<<<<< HEAD
 import java.util.function.Supplier;
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -12,10 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraftforge.common.util.ForgeSoundType;
-<<<<<<< HEAD
 import net.minecraft.world.effect.MobEffect;
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -101,7 +95,6 @@ public class IndustrialMod {
             () -> SoundEvents.METAL_BREAK, () -> SoundEvents.METAL_STEP, PIPE_PLACE_SOUND,
             () -> SoundEvents.METAL_HIT, () -> SoundEvents.METAL_FALL);
 
-<<<<<<< HEAD
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, MODID);
     public static final RegistryObject<MobEffect> SMOKE_EFFECT = EFFECTS.register("smoke", SmokeEffect::new);
     public static final RegistryObject<SoundEvent> COUGH_SOUND = sound("entity.cough");
@@ -139,22 +132,10 @@ public class IndustrialMod {
 
     private static BlockBehaviour.Properties connectorProperties(SoundType sound) {
         return BlockBehaviour.Properties.of()
-=======
-    public static final List<RegistryObject<Item>> EXHAUST_ITEMS = List.of(
-            exhaust("exhaust_pipe_thin", 2, 1, false),
-            exhaust("exhaust_pipe_medium", 3, 2, false),
-            exhaust("exhaust_pipe_thick", 5, 3, false),
-            exhaust("exhaust_pipe_huge", 7, 4, false),
-            exhaust("exhaust_adapter", 5, 4, true));
-
-    private static RegistryObject<Item> exhaust(String name, int radius, int capacity, boolean adapter) {
-        RegistryObject<Block> block = BLOCKS.register(name, () -> new ExhaustPipeBlock(BlockBehaviour.Properties.of()
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
                 .mapColor(MapColor.METAL)
                 .requiresCorrectToolForDrops()
                 .strength(3.0F, 6.0F)
                 .noOcclusion()
-<<<<<<< HEAD
                 .sound(sound);
     }
 
@@ -165,12 +146,6 @@ public class IndustrialMod {
 
     public static final RegistryObject<Item> GAS_MASK = ITEMS.register("gas_mask", GasMaskItem::new);
 
-=======
-                .sound(PIPE_SOUND_TYPE), radius, capacity, adapter));
-        return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-    }
-
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     public static final RegistryObject<Item> STEEL_INGOT = ITEMS.register("steel_ingot",
             () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> FIRE_CLAY = ITEMS.register("fire_clay",
@@ -191,14 +166,10 @@ public class IndustrialMod {
                         output.accept(STEEL_INGOT.get());
                         output.accept(STEEL_BLOCK_ITEM.get());
                         output.accept(STEEL_SWORD.get());
-<<<<<<< HEAD
                         output.accept(GAS_MASK.get());
                         EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
                         ITEM_PIPES.forEach(item -> output.accept(item.get()));
                         CABLES.forEach(item -> output.accept(item.get()));
-=======
-                        EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
                     })
                     .build());
 
@@ -210,9 +181,6 @@ public class IndustrialMod {
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
-<<<<<<< HEAD
         EFFECTS.register(bus);
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
 }

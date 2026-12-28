@@ -7,13 +7,10 @@ import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-<<<<<<< HEAD
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -74,7 +71,6 @@ public class ExhaustPipeBlock extends Block {
 
     private final double radius;
     private final int capacity;
-<<<<<<< HEAD
     private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
 
     public static final IntegerProperty STYLE = IntegerProperty.create("style", 0, 2);
@@ -84,17 +80,6 @@ public class ExhaustPipeBlock extends Block {
         this.radius = radius;
         this.capacity = capacity;
         BlockState state = stateDefinition.any().setValue(OUTLET, Outlet.NONE).setValue(STYLE, 0);
-=======
-    private final boolean adapter;
-    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
-
-    public ExhaustPipeBlock(Properties properties, int radius, int capacity, boolean adapter) {
-        super(properties);
-        this.radius = radius;
-        this.capacity = capacity;
-        this.adapter = adapter;
-        BlockState state = stateDefinition.any().setValue(OUTLET, Outlet.NONE);
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
         for (Direction direction : Direction.values()) {
             state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), false);
         }
@@ -104,32 +89,18 @@ public class ExhaustPipeBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(BlockStateProperties.NORTH, BlockStateProperties.EAST, BlockStateProperties.SOUTH,
-<<<<<<< HEAD
                 BlockStateProperties.WEST, BlockStateProperties.UP, BlockStateProperties.DOWN, OUTLET, STYLE);
     }
 
     static boolean isFurnace(BlockState state) {
-=======
-                BlockStateProperties.WEST, BlockStateProperties.UP, BlockStateProperties.DOWN, OUTLET);
-    }
-
-    private static boolean isFurnace(BlockState state) {
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
         Block block = state.getBlock();
         return block instanceof AbstractFurnaceBlock || block instanceof ControllerBlock
                 || block instanceof ChimneyBlock || block instanceof FireBrickBlock;
     }
 
     private boolean connects(BlockState other) {
-<<<<<<< HEAD
         // Any two sizes join directly, no adapter needed.
         return other.getBlock() instanceof ExhaustPipeBlock || isFurnace(other);
-=======
-        if (other.getBlock() instanceof ExhaustPipeBlock pipe) {
-            return adapter || pipe.adapter || pipe == this;
-        }
-        return isFurnace(other);
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
 
     private static boolean has(BlockState state, Direction direction) {
@@ -221,7 +192,6 @@ public class ExhaustPipeBlock extends Block {
             return;
         }
 
-<<<<<<< HEAD
         Network network = walk(level, pos);
         // Only one pipe per network emits, so several connections never multiply the smoke.
         if (network.leader() != pos.asLong()) {
@@ -266,31 +236,6 @@ public class ExhaustPipeBlock extends Block {
             for (Direction direction : Direction.values()) {
                 BlockPos next = current.relative(direction);
                 if (!has(state, direction) || seen.size() >= MAX_PIPES || !level.isLoaded(next)) {
-=======
-        Map<BlockPos, Integer> sources = new HashMap<>();
-        Map<BlockPos, Integer> limit = new HashMap<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        List<BlockPos> outlets = new ArrayList<>();
-        Set<BlockPos> seen = new HashSet<>();
-        queue.add(pos);
-        seen.add(pos);
-        limit.put(pos, capacity);
-        while (!queue.isEmpty()) {
-            BlockPos current = queue.poll();
-            BlockState currentState = level.getBlockState(current);
-            Map<BlockPos, Integer> here = furnacesAt(level, current);
-            // Only one pipe per network emits, so several connections never multiply the smoke.
-            if (!here.isEmpty() && current.asLong() < pos.asLong()) {
-                return;
-            }
-            sources.putAll(here);
-            if (currentState.getValue(OUTLET) != Outlet.NONE) {
-                outlets.add(current);
-            }
-            for (Direction direction : Direction.values()) {
-                BlockPos next = current.relative(direction);
-                if (!has(currentState, direction) || seen.size() >= MAX_PIPES || !level.isLoaded(next)) {
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
                     continue;
                 }
                 if (level.getBlockState(next).getBlock() instanceof ExhaustPipeBlock pipe && seen.add(next)) {
@@ -299,7 +244,6 @@ public class ExhaustPipeBlock extends Block {
                 }
             }
         }
-<<<<<<< HEAD
         return new Network(sources, ends, leader);
     }
 
@@ -337,16 +281,6 @@ public class ExhaustPipeBlock extends Block {
             level.setBlock(pos, state.cycle(STYLE), 2);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-=======
-
-        int power = sources.values().stream().mapToInt(Integer::intValue).sum();
-        int count = Math.min(outlets.size(), MAX_OUTLETS);
-        for (int i = 0; i < count; i++) {
-            BlockPos end = outlets.get(i);
-            int strength = Math.min(limit.get(end), Math.max(1, (power + count - 1) / count));
-            smoke(level, end, level.getBlockState(end).getValue(OUTLET).direction(), strength, random);
-        }
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
 
     private static void smoke(ServerLevel level, BlockPos pos, Direction out, int strength, RandomSource random) {
@@ -403,12 +337,8 @@ public class ExhaustPipeBlock extends Block {
     private VoxelShape buildShape(BlockState state) {
         double min = 8 - radius;
         double max = 8 + radius;
-<<<<<<< HEAD
         double joint = radius + 0.5;
         VoxelShape shape = Block.box(8 - joint, 8 - joint, 8 - joint, 8 + joint, 8 + joint, 8 + joint);
-=======
-        VoxelShape shape = Block.box(min, min, min, max, max, max);
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
         Direction outlet = state.getValue(OUTLET).direction();
         for (Direction d : Direction.values()) {
             if (has(state, d) || d == outlet) {
