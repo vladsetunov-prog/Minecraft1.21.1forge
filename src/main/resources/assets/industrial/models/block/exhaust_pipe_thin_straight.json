@@ -1,6 +1,5 @@
 {
  "textures": {
-<<<<<<< HEAD
   "body": "industrial:block/exhaust_pipe_thin_0",
   "flange": "industrial:block/exhaust_pipe_thin_0_flange",
   "plate": "industrial:block/exhaust_pipe_thin_0_plate",
@@ -8,20 +7,10 @@
   "hole": "industrial:block/exhaust_pipe_thin_0_hole",
   "bolt": "industrial:block/exhaust_pipe_thin_0_bolt",
   "particle": "industrial:block/exhaust_pipe_thin_0"
-=======
-  "body": "industrial:block/exhaust_pipe_thin",
-  "flange": "industrial:block/exhaust_pipe_thin_flange",
-  "mouth": "industrial:block/exhaust_pipe_thin_plate",
-  "hole": "industrial:block/exhaust_hole",
-  "particle": "industrial:block/exhaust_pipe_thin",
-  "joint": "industrial:block/exhaust_pipe_thin_joint",
-  "plate": "industrial:block/exhaust_pipe_thin_plate"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
  },
  "elements": [
   {
    "from": [
-<<<<<<< HEAD
     6.5,
     6.5,
     6.0
@@ -30,91 +19,45 @@
     9.5,
     9.5,
     10.0
-=======
-    6,
-    6,
-    6
-   ],
-   "to": [
-    10,
-    10,
-    10
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
    ],
    "faces": {
     "east": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       6.0,
       6.5,
       10.0,
       9.5
-=======
-      6,
-      6,
-      10,
-      10
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "west": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       6.0,
       6.5,
       10.0,
       9.5
-=======
-      6,
-      6,
-      10,
-      10
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "up": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       6.0,
       6.5,
       10.0,
       9.5
-=======
-      6,
-      6,
-      10,
-      10
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ],
      "rotation": 90
     },
     "down": {
      "texture": "#body",
      "uv": [
-<<<<<<< HEAD
       6.0,
       6.5,
       10.0,
       9.5
      ],
      "rotation": 90
-=======
-      6,
-      6,
-      10,
-      10
-     ],
-     "rotation": 90
-    },
-    "north": {
-     "texture": "#joint"
-    },
-    "south": {
-     "texture": "#joint"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   }

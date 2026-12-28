@@ -10,7 +10,6 @@
   "sounds": [
    "industrial:block/pipe_place"
   ]
-<<<<<<< HEAD
  },
  "entity.cough": {
   "subtitle": "subtitles.industrial.cough",
@@ -22,7 +21,5 @@
    "industrial:entity/cough5",
    "industrial:entity/cough6"
   ]
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
  }
 }

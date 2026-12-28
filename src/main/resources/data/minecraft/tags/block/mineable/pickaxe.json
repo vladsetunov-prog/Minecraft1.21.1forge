@@ -8,7 +8,6 @@
   "industrial:exhaust_pipe_medium",
   "industrial:exhaust_pipe_thick",
   "industrial:exhaust_pipe_huge",
-<<<<<<< HEAD
   "industrial:exhaust_adapter",
   "industrial:item_pipe_thin",
   "industrial:item_pipe_medium",
@@ -20,8 +19,3 @@
   "industrial:cable_huge"
  ]
 }
-=======
-  "industrial:exhaust_adapter"
- ]
-}
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f

@@ -1,6 +1,5 @@
 {
  "textures": {
-<<<<<<< HEAD
   "body": "industrial:block/exhaust_pipe_thin_0",
   "flange": "industrial:block/exhaust_pipe_thin_0_flange",
   "plate": "industrial:block/exhaust_pipe_thin_0_plate",
@@ -8,20 +7,10 @@
   "hole": "industrial:block/exhaust_pipe_thin_0_hole",
   "bolt": "industrial:block/exhaust_pipe_thin_0_bolt",
   "particle": "industrial:block/exhaust_pipe_thin_0"
-=======
-  "body": "industrial:block/exhaust_pipe_thin",
-  "flange": "industrial:block/exhaust_pipe_thin_flange",
-  "mouth": "industrial:block/exhaust_pipe_thin_plate",
-  "hole": "industrial:block/exhaust_hole",
-  "particle": "industrial:block/exhaust_pipe_thin",
-  "joint": "industrial:block/exhaust_pipe_thin_joint",
-  "plate": "industrial:block/exhaust_pipe_thin_plate"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
  },
  "elements": [
   {
    "from": [
-<<<<<<< HEAD
     6.0,
     6.0,
     6.0
@@ -87,35 +76,6 @@
       10.0
      ],
      "rotation": 90
-=======
-    6,
-    6,
-    6
-   ],
-   "to": [
-    10,
-    10,
-    10
-   ],
-   "faces": {
-    "north": {
-     "texture": "#joint"
-    },
-    "south": {
-     "texture": "#joint"
-    },
-    "east": {
-     "texture": "#joint"
-    },
-    "west": {
-     "texture": "#joint"
-    },
-    "up": {
-     "texture": "#joint"
-    },
-    "down": {
-     "texture": "#joint"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   }

@@ -1,6 +1,5 @@
 {
  "textures": {
-<<<<<<< HEAD
   "body": "industrial:block/exhaust_pipe_huge_0",
   "flange": "industrial:block/exhaust_pipe_huge_0_flange",
   "plate": "industrial:block/exhaust_pipe_huge_0_plate",
@@ -8,20 +7,10 @@
   "hole": "industrial:block/exhaust_pipe_huge_0_hole",
   "bolt": "industrial:block/exhaust_pipe_huge_0_bolt",
   "particle": "industrial:block/exhaust_pipe_huge_0"
-=======
-  "body": "industrial:block/exhaust_pipe_huge",
-  "flange": "industrial:block/exhaust_pipe_huge_flange",
-  "mouth": "industrial:block/exhaust_pipe_huge_plate",
-  "hole": "industrial:block/exhaust_hole",
-  "particle": "industrial:block/exhaust_pipe_huge",
-  "joint": "industrial:block/exhaust_pipe_huge_joint",
-  "plate": "industrial:block/exhaust_pipe_huge_plate"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
  },
  "elements": [
   {
    "from": [
-<<<<<<< HEAD
     3,
     3,
     2
@@ -30,61 +19,33 @@
     13,
     13,
     2.5
-=======
-    1,
-    1,
-    2
-   ],
-   "to": [
-    15,
-    15,
-    1
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
    ],
    "faces": {
     "east": {
      "texture": "#body",
      "uv": [
       2,
-<<<<<<< HEAD
       3,
       2.5,
       13
-=======
-      1,
-      1,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "west": {
      "texture": "#body",
      "uv": [
       2,
-<<<<<<< HEAD
       3,
       2.5,
       13
-=======
-      1,
-      1,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "up": {
      "texture": "#body",
      "uv": [
       2,
-<<<<<<< HEAD
       3,
       2.5,
       13
-=======
-      1,
-      1,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ],
      "rotation": 90
     },
@@ -92,7 +53,6 @@
      "texture": "#body",
      "uv": [
       2,
-<<<<<<< HEAD
       3,
       2.5,
       13
@@ -121,32 +81,14 @@
       12.5,
       12.5
      ]
-=======
-      1,
-      1,
-      15
-     ],
-     "rotation": 90
-    },
-    "north": {
-     "texture": "#joint"
-    },
-    "south": {
-     "texture": "#joint"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   },
   {
    "from": [
     2,
-<<<<<<< HEAD
     12.5,
     0
-=======
-    2,
-    1
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
    ],
    "to": [
     14,
@@ -155,7 +97,6 @@
    ],
    "faces": {
     "north": {
-<<<<<<< HEAD
      "texture": "#plate",
      "uv": [
       2,
@@ -210,30 +151,11 @@
       14
      ],
      "rotation": 90
-=======
-     "texture": "#hole"
-    },
-    "south": {
-     "texture": "#hole"
-    },
-    "east": {
-     "texture": "#hole"
-    },
-    "west": {
-     "texture": "#hole"
-    },
-    "up": {
-     "texture": "#hole"
-    },
-    "down": {
-     "texture": "#hole"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   },
   {
    "from": [
-<<<<<<< HEAD
     2,
     2,
     0
@@ -299,73 +221,11 @@
       14
      ],
      "rotation": 90
-=======
-    0,
-    0,
-    0
-   ],
-   "to": [
-    16,
-    2,
-    3
-   ],
-   "faces": {
-    "north": {
-     "texture": "#mouth"
-    },
-    "south": {
-     "texture": "#mouth"
-    },
-    "east": {
-     "texture": "#mouth"
-    },
-    "west": {
-     "texture": "#mouth"
-    },
-    "up": {
-     "texture": "#mouth"
-    },
-    "down": {
-     "texture": "#mouth"
     }
    }
   },
   {
    "from": [
-    0,
-    14,
-    0
-   ],
-   "to": [
-    16,
-    16,
-    3
-   ],
-   "faces": {
-    "north": {
-     "texture": "#mouth"
-    },
-    "south": {
-     "texture": "#mouth"
-    },
-    "east": {
-     "texture": "#mouth"
-    },
-    "west": {
-     "texture": "#mouth"
-    },
-    "up": {
-     "texture": "#mouth"
-    },
-    "down": {
-     "texture": "#mouth"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
-    }
-   }
-  },
-  {
-   "from": [
-<<<<<<< HEAD
     2,
     3.5,
     0
@@ -431,41 +291,11 @@
       3.5
      ],
      "rotation": 90
-=======
-    0,
-    2,
-    0
-   ],
-   "to": [
-    2,
-    14,
-    3
-   ],
-   "faces": {
-    "north": {
-     "texture": "#mouth"
-    },
-    "south": {
-     "texture": "#mouth"
-    },
-    "east": {
-     "texture": "#mouth"
-    },
-    "west": {
-     "texture": "#mouth"
-    },
-    "up": {
-     "texture": "#mouth"
-    },
-    "down": {
-     "texture": "#mouth"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   },
   {
    "from": [
-<<<<<<< HEAD
     12.5,
     3.5,
     0
@@ -531,35 +361,6 @@
       14
      ],
      "rotation": 90
-=======
-    14,
-    2,
-    0
-   ],
-   "to": [
-    16,
-    14,
-    3
-   ],
-   "faces": {
-    "north": {
-     "texture": "#mouth"
-    },
-    "south": {
-     "texture": "#mouth"
-    },
-    "east": {
-     "texture": "#mouth"
-    },
-    "west": {
-     "texture": "#mouth"
-    },
-    "up": {
-     "texture": "#mouth"
-    },
-    "down": {
-     "texture": "#mouth"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   }

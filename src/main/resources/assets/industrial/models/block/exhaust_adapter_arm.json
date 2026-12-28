@@ -1,6 +1,5 @@
 {
  "textures": {
-<<<<<<< HEAD
   "body": "industrial:block/exhaust_adapter_0",
   "flange": "industrial:block/exhaust_adapter_0_flange",
   "plate": "industrial:block/exhaust_adapter_0_plate",
@@ -8,20 +7,10 @@
   "hole": "industrial:block/exhaust_adapter_0_hole",
   "bolt": "industrial:block/exhaust_adapter_0_bolt",
   "particle": "industrial:block/exhaust_adapter_0"
-=======
-  "body": "industrial:block/exhaust_adapter",
-  "flange": "industrial:block/exhaust_adapter_flange",
-  "mouth": "industrial:block/exhaust_adapter_plate",
-  "hole": "industrial:block/exhaust_hole",
-  "particle": "industrial:block/exhaust_adapter",
-  "joint": "industrial:block/exhaust_adapter_joint",
-  "plate": "industrial:block/exhaust_adapter_plate"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
  },
  "elements": [
   {
    "from": [
-<<<<<<< HEAD
     4.5,
     4.5,
     2
@@ -81,73 +70,6 @@
    "to": [
     12.5,
     12.5,
-=======
-    3,
-    3,
-    0
-   ],
-   "to": [
-    13,
-    13,
-    3
-   ],
-   "faces": {
-    "east": {
-     "texture": "#body",
-     "uv": [
-      0,
-      3,
-      3,
-      13
-     ]
-    },
-    "west": {
-     "texture": "#body",
-     "uv": [
-      0,
-      3,
-      3,
-      13
-     ]
-    },
-    "up": {
-     "texture": "#body",
-     "uv": [
-      0,
-      3,
-      3,
-      13
-     ],
-     "rotation": 90
-    },
-    "down": {
-     "texture": "#body",
-     "uv": [
-      0,
-      3,
-      3,
-      13
-     ],
-     "rotation": 90
-    },
-    "north": {
-     "texture": "#joint"
-    },
-    "south": {
-     "texture": "#joint"
-    }
-   }
-  },
-  {
-   "from": [
-    1,
-    1,
-    0
-   ],
-   "to": [
-    15,
-    15,
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     2
    ],
    "faces": {
@@ -155,45 +77,27 @@
      "texture": "#flange",
      "uv": [
       0,
-<<<<<<< HEAD
       3.5,
       2,
       12.5
-=======
-      1,
-      2,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "west": {
      "texture": "#flange",
      "uv": [
       0,
-<<<<<<< HEAD
       3.5,
       2,
       12.5
-=======
-      1,
-      2,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ]
     },
     "up": {
      "texture": "#flange",
      "uv": [
       0,
-<<<<<<< HEAD
       3.5,
       2,
       12.5
-=======
-      1,
-      2,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ],
      "rotation": 90
     },
@@ -201,20 +105,13 @@
      "texture": "#flange",
      "uv": [
       0,
-<<<<<<< HEAD
       3.5,
       2,
       12.5
-=======
-      1,
-      2,
-      15
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
      ],
      "rotation": 90
     },
     "north": {
-<<<<<<< HEAD
      "texture": "#plate",
      "uv": [
       3.5,
@@ -511,12 +408,6 @@
       3.5
      ],
      "rotation": 90
-=======
-     "texture": "#plate"
-    },
-    "south": {
-     "texture": "#plate"
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     }
    }
   }

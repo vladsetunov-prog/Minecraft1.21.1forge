@@ -2,10 +2,7 @@
  "multipart": [
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "north": "true"
    },
    "apply": {
@@ -14,10 +11,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "outlet": "north"
    },
    "apply": {
@@ -26,10 +20,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "south": "true"
    },
    "apply": {
@@ -39,10 +30,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "outlet": "south"
    },
    "apply": {
@@ -52,7 +40,6 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
     "west": "true"
    },
@@ -74,8 +61,6 @@
   {
    "when": {
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "east": "true"
    },
    "apply": {
@@ -85,10 +70,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "outlet": "east"
    },
    "apply": {
@@ -98,28 +80,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
-    "west": "true"
-   },
-   "apply": {
-    "model": "industrial:block/exhaust_pipe_thin_arm",
-    "y": 270
-   }
-  },
-  {
-   "when": {
-    "outlet": "west"
-   },
-   "apply": {
-    "model": "industrial:block/exhaust_pipe_thin_outlet",
-    "y": 270
-   }
-  },
-  {
-   "when": {
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "up": "true"
    },
    "apply": {
@@ -129,10 +90,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "outlet": "up"
    },
    "apply": {
@@ -142,10 +100,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "down": "true"
    },
    "apply": {
@@ -155,10 +110,7 @@
   },
   {
    "when": {
-<<<<<<< HEAD
     "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
     "outlet": "down"
    },
    "apply": {
@@ -170,10 +122,7 @@
    "when": {
     "OR": [
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "false",
@@ -182,98 +131,62 @@
       "down": "false"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "true",
       "west": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "true",
       "east": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "true",
       "up": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "true",
       "down": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "south": "true",
       "west": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "south": "true",
       "east": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "south": "true",
       "up": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "south": "true",
       "down": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "west": "true",
       "up": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "west": "true",
       "down": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "east": "true",
       "up": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "east": "true",
       "down": "true"
      }
@@ -287,10 +200,7 @@
    "when": {
     "OR": [
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "true",
       "south": "true",
       "west": "false",
@@ -299,10 +209,7 @@
       "down": "false"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "true",
       "south": "false",
       "west": "false",
@@ -312,10 +219,7 @@
       "outlet": "south"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "true",
       "west": "false",
@@ -334,10 +238,7 @@
    "when": {
     "OR": [
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "true",
@@ -346,10 +247,7 @@
       "down": "false"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "true",
@@ -359,10 +257,7 @@
       "outlet": "east"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "false",
@@ -382,10 +277,7 @@
    "when": {
     "OR": [
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "false",
@@ -394,10 +286,7 @@
       "down": "true"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "false",
@@ -407,10 +296,7 @@
       "outlet": "down"
      },
      {
-<<<<<<< HEAD
       "style": "0",
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
       "north": "false",
       "south": "false",
       "west": "false",
@@ -425,7 +311,6 @@
     "model": "industrial:block/exhaust_pipe_thin_straight",
     "x": 90
    }
-<<<<<<< HEAD
   },
   {
    "when": {
@@ -1050,8 +935,6 @@
     "model": "industrial:block/exhaust_pipe_thin_straight_2",
     "x": 90
    }
-=======
->>>>>>> fd97fbed4b490672bd7863ba82bb18b4b87e894f
   }
  ]
 }
