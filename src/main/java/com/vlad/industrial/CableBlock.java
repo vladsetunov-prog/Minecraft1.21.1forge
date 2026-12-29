@@ -1,6 +1,8 @@
 package com.vlad.industrial;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -8,7 +10,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-/** Decorative power cable: it connects, but carries no energy yet. */
+/** Power cable. The generator walks the network itself, so cables need no block entity. */
 public class CableBlock extends LinkedBlock {
     public CableBlock(Properties properties, double radius) {
         super(properties, radius);
@@ -19,7 +21,18 @@ public class CableBlock extends LinkedBlock {
         if (state.getBlock() instanceof CableBlock) {
             return Link.PIPE;
         }
-        return ExhaustPipeBlock.isFurnace(state) ? Link.MACHINE : Link.NONE;
+        if (ExhaustPipeBlock.isFurnace(state)) {
+            return Link.MACHINE;
+        }
+        var entity = level.getBlockEntity(neighbour);
+        if (entity != null) {
+            for (Direction side : Direction.values()) {
+                if (entity.getCapability(ForgeCapabilities.ENERGY, side).isPresent()) {
+                    return Link.MACHINE;
+                }
+            }
+        }
+        return Link.NONE;
     }
 
     @Override

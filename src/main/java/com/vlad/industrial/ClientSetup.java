@@ -1,7 +1,17 @@
 package com.vlad.industrial;
 
+import com.vlad.industrial.stirling.StirlingRenderer;
+import com.vlad.industrial.stirling.StirlingScreen;
+import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.block.BlockModelShaper;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
@@ -13,6 +23,38 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(IndustrialMod.FURNACE_MENU.get(), FurnaceScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(IndustrialMod.FURNACE_MENU.get(), FurnaceScreen::new);
+            MenuScreens.register(IndustrialMod.STIRLING_MENU.get(), StirlingScreen::new);
+        });
+    }
+
+    @SubscribeEvent
+    public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(IndustrialMod.STIRLING_ENTITY.get(), context -> new StirlingRenderer());
+    }
+
+    @SubscribeEvent
+    public static void onModels(ModelEvent.ModifyBakingResult event) {
+        for (BlockState state : IndustrialMod.CAMO_EXHAUST.get().getStateDefinition().getPossibleStates()) {
+            ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
+            BakedModel model = event.getModels().get(location);
+            if (model != null) {
+                event.getModels().put(location, new CamoModel(model));
+            }
+        }
+    }
+
+    /** Tinted disguises such as grass keep their colour. */
+    @SubscribeEvent
+    public static void onColors(RegisterColorHandlersEvent.Block event) {
+        BlockColor color = (state, level, pos, tint) -> {
+            if (level != null && pos != null && level.getBlockEntity(pos) instanceof CamoBlockEntity camo
+                    && camo.mimic() != null) {
+                return event.getBlockColors().getColor(camo.mimic(), level, pos, tint);
+            }
+            return -1;
+        };
+        event.register(color, IndustrialMod.CAMO_EXHAUST.get());
     }
 }

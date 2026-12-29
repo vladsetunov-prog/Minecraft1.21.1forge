@@ -4,7 +4,7 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="industrial"
-version="0.7.1"
+version="0.8.0"
 displayName="Industrial"
 description="Industrial mod: blast furnace materials."
 
@@ -19,5 +19,12 @@ side="BOTH"
 modId="minecraft"
 mandatory=true
 versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.industrial]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.9,)"
 ordering="NONE"
 side="BOTH"

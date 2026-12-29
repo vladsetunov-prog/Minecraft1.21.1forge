@@ -3,6 +3,9 @@ package com.vlad.industrial;
 import java.util.List;
 import java.util.function.Supplier;
 
+import com.vlad.industrial.stirling.StirlingBlock;
+import com.vlad.industrial.stirling.StirlingBlockEntity;
+import com.vlad.industrial.stirling.StirlingMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -19,6 +22,8 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -56,6 +61,12 @@ public class IndustrialMod {
                     .requiresCorrectToolForDrops()
                     .strength(2.0F, 6.0F)
                     .sound(SoundType.TUFF_BRICKS)));
+
+    public static final RegistryObject<Item> FIRE_BRICK_SLAB = withItem("fire_brick_slab",
+            () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(FIRE_BRICK_BLOCK.get())));
+    public static final RegistryObject<Item> FIRE_BRICK_STAIRS = withItem("fire_brick_stairs",
+            () -> new StairBlock(FIRE_BRICK_BLOCK.get().defaultBlockState(),
+                    BlockBehaviour.Properties.ofFullCopy(FIRE_BRICK_BLOCK.get())));
 
     private static BlockBehaviour.Properties furnaceProperties() {
         return BlockBehaviour.Properties.of()
@@ -155,6 +166,33 @@ public class IndustrialMod {
     public static final RegistryObject<Item> FIRE_BRICK_BLOCK_ITEM = ITEMS.register("fire_brick_block",
             () -> new BlockItem(FIRE_BRICK_BLOCK.get(), new Item.Properties()));
 
+    public static final RegistryObject<SoundEvent> STIRLING_SOUND = sound("block.stirling_run");
+    public static final RegistryObject<Block> STIRLING = BLOCKS.register("stirling_engine",
+            () -> new StirlingBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 6.0F)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)
+                    .sound(SoundType.METAL)));
+    public static final RegistryObject<Item> STIRLING_ITEM = ITEMS.register("stirling_engine",
+            () -> new BlockItem(STIRLING.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<StirlingBlockEntity>> STIRLING_ENTITY = BLOCK_ENTITIES.register(
+            "stirling_engine",
+            () -> BlockEntityType.Builder.of(StirlingBlockEntity::new, STIRLING.get()).build(null));
+    public static final RegistryObject<MenuType<StirlingMenu>> STIRLING_MENU = MENUS.register("stirling_engine",
+            () -> new MenuType<>(StirlingMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
+    public static final RegistryObject<Block> CAMO_EXHAUST = BLOCKS.register("camo_exhaust",
+            () -> new CamoExhaustBlock(connectorProperties(SoundType.METAL)));
+    public static final RegistryObject<Item> CAMO_EXHAUST_ITEM = ITEMS.register("camo_exhaust",
+            () -> new BlockItem(CAMO_EXHAUST.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<CamoBlockEntity>> CAMO_ENTITY = BLOCK_ENTITIES.register(
+            "camo_exhaust", () -> BlockEntityType.Builder.of(CamoBlockEntity::new, CAMO_EXHAUST.get()).build(null));
+
+    public static final RegistryObject<Item> WRENCH = ITEMS.register("wrench", WrenchItem::new);
+    public static final RegistryObject<Item> SCRAPER = ITEMS.register("scraper", ScraperItem::new);
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.industrial"))
@@ -163,10 +201,16 @@ public class IndustrialMod {
                         output.accept(FIRE_CLAY.get());
                         output.accept(FIRE_BRICK.get());
                         output.accept(FIRE_BRICK_BLOCK_ITEM.get());
+                        output.accept(FIRE_BRICK_SLAB.get());
+                        output.accept(FIRE_BRICK_STAIRS.get());
                         output.accept(STEEL_INGOT.get());
                         output.accept(STEEL_BLOCK_ITEM.get());
                         output.accept(STEEL_SWORD.get());
                         output.accept(GAS_MASK.get());
+                        output.accept(WRENCH.get());
+                        output.accept(SCRAPER.get());
+                        output.accept(STIRLING_ITEM.get());
+                        output.accept(CAMO_EXHAUST_ITEM.get());
                         EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
                         ITEM_PIPES.forEach(item -> output.accept(item.get()));
                         CABLES.forEach(item -> output.accept(item.get()));
@@ -182,5 +226,6 @@ public class IndustrialMod {
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
         EFFECTS.register(bus);
+        Net.register();
     }
 }

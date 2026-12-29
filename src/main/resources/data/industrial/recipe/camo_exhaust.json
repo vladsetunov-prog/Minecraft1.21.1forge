@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SPS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "industrial:steel_ingot"
+    },
+    "P": {
+      "item": "industrial:exhaust_pipe_medium"
+    }
+  },
+  "result": {
+    "id": "industrial:camo_exhaust",
+    "count": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SPS",
+    "CFC",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "industrial:steel_ingot"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "B": {
+      "item": "industrial:fire_brick_block"
+    }
+  },
+  "result": {
+    "id": "industrial:stirling_engine",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "industrial:fire_brick_block"
+  },
+  "result": {
+    "id": "industrial:fire_brick_slab",
+    "count": 2
+  }
+}

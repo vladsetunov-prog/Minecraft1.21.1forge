@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS ",
+    " T ",
+    " T "
+  ],
+  "key": {
+    "S": {
+      "item": "industrial:steel_ingot"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "industrial:scraper",
+    "count": 1
+  }
+}

@@ -3,7 +3,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
 }
 
-version = '0.7.1'
+version = '0.8.0'
 group = 'com.vlad.industrial'
 base { archivesName = 'industrial-1.21.1' }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -15,12 +15,14 @@ minecraft {
 
 repositories {
     maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
 }
 
 dependencies {
     compileOnly 'mezz.jei:jei-1.21.1-common-api:19.21.0.247'
     compileOnly 'mezz.jei:jei-1.21.1-forge-api:19.21.0.247'
     minecraft 'net.minecraftforge:forge:1.21.1-52.1.0'
+    implementation 'software.bernie.geckolib:geckolib-forge-1.21.1:4.9.6'
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

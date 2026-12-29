@@ -1,5 +1,7 @@
 package com.vlad.industrial;
 
+import com.vlad.industrial.stirling.StirlingBlock;
+import com.vlad.industrial.stirling.StirlingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -95,7 +97,8 @@ public class ExhaustPipeBlock extends Block {
     static boolean isFurnace(BlockState state) {
         Block block = state.getBlock();
         return block instanceof AbstractFurnaceBlock || block instanceof ControllerBlock
-                || block instanceof ChimneyBlock || block instanceof FireBrickBlock;
+                || block instanceof ChimneyBlock || block instanceof FireBrickBlock
+                || block instanceof StirlingBlock;
     }
 
     private boolean connects(BlockState other) {
@@ -125,7 +128,9 @@ public class ExhaustPipeBlock extends Block {
         BlockState state = defaultBlockState();
         for (Direction direction : Direction.values()) {
             BlockState other = context.getLevel().getBlockState(context.getClickedPos().relative(direction));
-            state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), connects(other));
+            boolean cut = CutData.isCut(context.getLevel(), context.getClickedPos().relative(direction),
+                    direction.getOpposite());
+            state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), !cut && connects(other));
         }
         return withOutlet(state);
     }
@@ -134,7 +139,12 @@ public class ExhaustPipeBlock extends Block {
     protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level,
                                      BlockPos pos, BlockPos facingPos) {
         level.scheduleTick(pos, this, PERIOD);
-        return withOutlet(state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(facing), connects(facingState)));
+        // A replaced neighbour forgets the disconnection.
+        if (facingState.isAir() && CutData.isCut(level, pos, facing) && level instanceof ServerLevel server) {
+            CutData.set(server, pos, facing, false);
+        }
+        boolean connected = !CutData.isCut(level, pos, facing) && connects(facingState);
+        return withOutlet(state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(facing), connected));
     }
 
     @Override
@@ -142,6 +152,14 @@ public class ExhaustPipeBlock extends Block {
         if (!level.isClientSide) {
             level.scheduleTick(pos, this, PERIOD);
         }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock())) {
+            CutData.forget(level, pos);
+        }
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     /** Active furnaces touching this pipe: position of the furnace and its smoke strength. */
@@ -157,6 +175,11 @@ public class ExhaustPipeBlock extends Block {
             if (block instanceof AbstractFurnaceBlock) {
                 if (state.getValue(BlockStateProperties.LIT)) {
                     found.put(next, block == Blocks.FURNACE ? 1 : 2);
+                }
+            } else if (block instanceof StirlingBlock) {
+                StirlingBlockEntity engine = StirlingBlock.master(level, next, state);
+                if (engine != null && engine.isLit()) {
+                    found.put(engine.getBlockPos(), 2);
                 }
             } else if (isFurnace(state)) {
                 // Any block of a blast furnace counts, so look for its chimney nearby.

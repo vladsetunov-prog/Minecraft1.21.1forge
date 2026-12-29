@@ -1,5 +1,7 @@
 package com.vlad.industrial;
 
+import com.vlad.industrial.stirling.StirlingBlock;
+import com.vlad.industrial.stirling.StirlingBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,6 +17,9 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -28,7 +33,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -36,67 +43,307 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 /**
- * Smoke in closed rooms. Once a second: find working furnaces near players, see where their smoke comes out,
- * fill closed rooms with it and apply the effects. Room smoke is not saved with the world.
+ * Smoke in closed rooms. Rooms are cached with their walls. Each tick a limited number of cached blocks is
+ * re-checked and a limited number of blocks is flood-filled; a long fill continues on the next tick.
+ * Once a second: add smoke from working furnaces and engines, vent open rooms, leave soot, apply the effects.
+ * Room smoke is not saved with the world; soot is (SootData).
  */
 @Mod.EventBusSubscriber(modid = IndustrialMod.MODID)
 public final class SmokeSystem {
     private static final int MAX_ROOM = 3000;
+    private static final int FLOOD_BUDGET = 500;
+    private static final int CHECK_BUDGET = 600;
     private static final ResourceKey<DamageType> DAMAGE = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath(IndustrialMod.MODID, "smoke"));
 
     private static final class Room {
-        private final Set<BlockPos> cells;
-        private double density;
+        final Set<BlockPos> cells;
+        final Set<BlockPos> walls;
+        /** Walls and then cells, re-checked in a rolling window. */
+        final List<BlockPos> watch = new ArrayList<>();
+        final List<BlockPos> doors = new ArrayList<>();
+        final List<BlockPos> openings = new ArrayList<>();
+        AABB bounds;
+        double density;
+        int cursor;
+        boolean dirty;
+        boolean leaking;
 
-        private Room(Set<BlockPos> cells) {
+        Room(Set<BlockPos> cells, Set<BlockPos> walls) {
             this.cells = cells;
+            this.walls = walls;
         }
     }
 
-    private static final class Lungs {
-        private double exposure;
-        private int nextCough;
+    /** A flood fill in progress. */
+    private static final class Fill {
+        final BlockPos start;
+        final Set<BlockPos> cells = new HashSet<>();
+        final Set<BlockPos> walls = new HashSet<>();
+        final ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+
+        Fill(BlockPos start) {
+            this.start = start;
+            cells.add(start);
+            queue.add(start);
+        }
     }
 
-    private static final Map<ServerLevel, List<Room>> ROOMS = new HashMap<>();
-    private static final Map<UUID, Lungs> PLAYERS = new HashMap<>();
-    private static int timer;
+    private static final class World {
+        final List<Room> rooms = new ArrayList<>();
+        final LinkedHashSet<BlockPos> requests = new LinkedHashSet<>();
+        /** Smoke waiting for its room to be filled. */
+        final Map<BlockPos, Double> pending = new HashMap<>();
+        Fill fill;
+    }
+
+    private static final class Lungs {
+        double exposure;
+        int nextCough;
+        int seen;
+    }
+
+    private static final Map<ServerLevel, World> WORLDS = new HashMap<>();
+    private static final Map<UUID, Lungs> LUNGS = new HashMap<>();
+    private static int ticks;
     private static int seconds;
 
     private SmokeSystem() {
     }
 
     @SubscribeEvent
+    public static void onStopped(ServerStoppedEvent event) {
+        WORLDS.clear();
+        LUNGS.clear();
+    }
+
+    @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent.Post event) {
-        if (++timer < 20) {
-            return;
+        boolean second = ++ticks % 20 == 0;
+        if (second) {
+            seconds++;
         }
-        timer = 0;
-        seconds++;
-        ROOMS.keySet().removeIf(level -> level.getServer() != event.getServer());
         for (ServerLevel level : event.getServer().getAllLevels()) {
+            World world = WORLDS.computeIfAbsent(level, key -> new World());
             if (level.players().isEmpty()) {
                 continue;
             }
-            List<Room> rooms = updateRooms(level);
-            ROOMS.put(level, rooms);
-            rooms.forEach(room -> showSmoke(level, room));
-            for (ServerPlayer player : level.players()) {
-                breathe(level, player, rooms);
+            verify(level, world);
+            fill(level, world);
+            if (second) {
+                sources(level, world);
+                for (Room room : new ArrayList<>(world.rooms)) {
+                    vent(level, world, room);
+                    showSmoke(level, room);
+                    soot(level, room);
+                    mobs(level, room);
+                }
+                for (ServerPlayer player : level.players()) {
+                    breathe(level, player, world);
+                }
+            }
+        }
+        if (second) {
+            // Lungs of entities that are out of smoke recover and are then forgotten.
+            LUNGS.values().removeIf(lungs -> {
+                if (lungs.seen == seconds) {
+                    return false;
+                }
+                lungs.exposure -= 5;
+                return lungs.exposure <= 0;
+            });
+        }
+    }
+
+    private static boolean passable(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock) {
+            return state.getValue(BlockStateProperties.OPEN);
+        }
+        if (state.getBlock() instanceof SlabBlock || state.getBlock() instanceof StairBlock
+                || state.getBlock() instanceof IronBarsBlock && !state.is(Blocks.IRON_BARS)) {
+            return false;
+        }
+        return !state.isCollisionShapeFullBlock(level, pos);
+    }
+
+    private static boolean door(ServerLevel level, BlockPos pos) {
+        BlockState state = level.getBlockState(pos);
+        return state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock;
+    }
+
+    private static void check(ServerLevel level, Room room, BlockPos pos) {
+        if (!level.isLoaded(pos)) {
+            return;
+        }
+        boolean open = passable(level, pos);
+        if (room.walls.contains(pos) && open) {
+            // Reported once: a leaking room must not be filled again and again.
+            if (!room.openings.contains(pos)) {
+                room.openings.add(pos);
+                room.dirty = true;
+            }
+        } else if (!open && room.cells.remove(pos)) {
+            room.dirty = true;
+        }
+    }
+
+    private static void verify(ServerLevel level, World world) {
+        if (world.rooms.isEmpty()) {
+            return;
+        }
+        int share = Math.max(1, CHECK_BUDGET / world.rooms.size());
+        for (Room room : world.rooms) {
+            if (ticks % 5 == 0) {
+                for (BlockPos pos : room.doors) {
+                    check(level, room, pos);
+                }
+            }
+            for (int i = 0; i < Math.min(share, room.watch.size()); i++) {
+                check(level, room, room.watch.get(room.cursor++ % room.watch.size()));
+            }
+            // A closed opening makes the room worth filling again.
+            if (room.openings.removeIf(pos -> level.isLoaded(pos) && !passable(level, pos))) {
+                room.dirty = true;
+            }
+            if (room.dirty) {
+                BlockPos start = null;
+                for (BlockPos cell : room.cells) {
+                    if (level.isLoaded(cell) && passable(level, cell)) {
+                        start = cell;
+                        break;
+                    }
+                }
+                if (start != null) {
+                    world.requests.add(start);
+                    room.dirty = false;
+                }
             }
         }
     }
 
-    private static List<Room> updateRooms(ServerLevel level) {
-        List<Room> old = ROOMS.getOrDefault(level, List.of());
-        List<Room> result = new ArrayList<>();
+    private static Room roomAt(World world, BlockPos pos) {
+        for (Room room : world.rooms) {
+            if (!room.leaking && room.cells.contains(pos)) {
+                return room;
+            }
+        }
+        return null;
+    }
+
+    /** Advances the current fill by at most FLOOD_BUDGET cells. */
+    private static void fill(ServerLevel level, World world) {
+        if (world.fill == null) {
+            var next = world.requests.iterator();
+            if (!next.hasNext()) {
+                return;
+            }
+            BlockPos start = next.next();
+            next.remove();
+            if (!level.isLoaded(start) || !passable(level, start)) {
+                world.pending.remove(start);
+                return;
+            }
+            world.fill = new Fill(start);
+        }
+        Fill fill = world.fill;
+        for (int i = 0; i < FLOOD_BUDGET && !fill.queue.isEmpty(); i++) {
+            BlockPos pos = fill.queue.poll();
+            if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) {
+                escaped(world, fill);
+                return;
+            }
+            for (Direction direction : Direction.values()) {
+                BlockPos next = pos.relative(direction);
+                if (fill.cells.contains(next) || fill.walls.contains(next)) {
+                    continue;
+                }
+                if (!level.isLoaded(next) || fill.cells.size() > MAX_ROOM) {
+                    escaped(world, fill);
+                    return;
+                }
+                if (passable(level, next)) {
+                    fill.cells.add(next);
+                    fill.queue.add(next);
+                } else {
+                    fill.walls.add(next);
+                }
+            }
+        }
+        if (fill.queue.isEmpty()) {
+            closed(level, world, fill);
+        }
+    }
+
+    /** The space is open to the outside: rooms that are part of it start leaking. */
+    private static void escaped(World world, Fill fill) {
+        for (Room room : world.rooms) {
+            if (room.cells.contains(fill.start)) {
+                room.leaking = true;
+            }
+        }
+        world.pending.remove(fill.start);
+        world.fill = null;
+    }
+
+    /** Smoke of all old rooms inside the new space is spread evenly over it. */
+    private static void closed(ServerLevel level, World world, Fill fill) {
+        Room room = new Room(fill.cells, fill.walls);
+        double mass = 0;
+        List<Room> replaced = new ArrayList<>();
+        for (Room old : world.rooms) {
+            long common = old.cells.stream().filter(fill.cells::contains).count();
+            if (common > 0) {
+                mass += old.density * common;
+                replaced.add(old);
+            }
+        }
+        world.rooms.removeAll(replaced);
+        Double waiting = world.pending.remove(fill.start);
+        room.density = Math.min(100, mass / fill.cells.size() + (waiting == null ? 0 : waiting));
+        room.watch.addAll(room.walls);
+        room.watch.addAll(room.cells);
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+        for (BlockPos pos : room.watch) {
+            if (door(level, pos)) {
+                room.doors.add(pos);
+            }
+            minX = Math.min(minX, pos.getX());
+            minY = Math.min(minY, pos.getY());
+            minZ = Math.min(minZ, pos.getZ());
+            maxX = Math.max(maxX, pos.getX());
+            maxY = Math.max(maxY, pos.getY());
+            maxZ = Math.max(maxZ, pos.getZ());
+        }
+        room.bounds = new AABB(minX, minY, minZ, maxX + 1, maxY + 1, maxZ + 1);
+        world.rooms.add(room);
+        // A wall built through a room leaves a second part: fill that one too.
+        for (Room old : replaced) {
+            for (BlockPos cell : old.cells) {
+                if (!fill.cells.contains(cell) && !fill.walls.contains(cell) && passable(level, cell)) {
+                    Room rest = new Room(new HashSet<>(old.cells), new HashSet<>());
+                    rest.cells.removeAll(fill.cells);
+                    rest.watch.addAll(rest.cells);
+                    rest.density = old.density;
+                    rest.bounds = old.bounds;
+                    rest.dirty = true;
+                    world.rooms.add(rest);
+                    break;
+                }
+            }
+        }
+        world.fill = null;
+    }
+
+    private static void sources(ServerLevel level, World world) {
         Set<BlockPos> done = new HashSet<>();
         for (ServerPlayer player : level.players()) {
             int cx = player.chunkPosition().x;
@@ -109,29 +356,15 @@ public final class SmokeSystem {
                     }
                     for (BlockEntity entity : new ArrayList<>(chunk.getBlockEntities().values())) {
                         if (done.add(entity.getBlockPos())) {
-                            addSource(level, entity, old, result);
+                            addSource(level, world, entity);
                         }
                     }
                 }
             }
         }
-        // Rooms without a working furnace slowly clear, opened rooms clear fast.
-        for (Room room : old) {
-            if (result.stream().anyMatch(other -> other.cells.stream().anyMatch(room.cells::contains))) {
-                continue;
-            }
-            BlockPos start = room.cells.stream().filter(cell -> passable(level, cell)).findFirst().orElse(null);
-            Set<BlockPos> cells = start == null ? null : flood(level, start);
-            Room next = new Room(cells == null ? room.cells : cells);
-            next.density = room.density - (cells == null ? 15 : 1);
-            if (next.density > 0) {
-                result.add(next);
-            }
-        }
-        return result;
     }
 
-    private static void addSource(ServerLevel level, BlockEntity entity, List<Room> old, List<Room> result) {
+    private static void addSource(ServerLevel level, World world, BlockEntity entity) {
         BlockState state = entity.getBlockState();
         BlockPos pos = entity.getBlockPos();
         Set<BlockPos> blocks = new HashSet<>();
@@ -157,6 +390,20 @@ public final class SmokeSystem {
                 }
             }
             power = 4;
+        } else if (entity instanceof StirlingBlockEntity engine) {
+            if (state.getValue(StirlingBlock.PART) != StirlingBlock.MASTER || !engine.isLit()) {
+                return;
+            }
+            Direction facing = state.getValue(StirlingBlock.FACING);
+            for (int part = 0; part < 12; part++) {
+                blocks.add(StirlingBlock.partPos(pos, facing, part));
+            }
+            // Above the stack.
+            fallback = StirlingBlock.offset(pos, facing, -1, 2, 1);
+            if (!passable(level, fallback)) {
+                fallback = StirlingBlock.offset(pos, facing, -1, 0, -1);
+            }
+            power = 2;
         } else if (state.getBlock() instanceof AbstractFurnaceBlock) {
             if (!state.getValue(BlockStateProperties.LIT)) {
                 return;
@@ -184,69 +431,59 @@ public final class SmokeSystem {
             if (!passable(level, exit)) {
                 continue;
             }
-            Room room = result.stream().filter(r -> r.cells.contains(exit)).findFirst().orElse(null);
-            if (room == null) {
-                Set<BlockPos> cells = flood(level, exit);
-                if (cells == null) {
-                    continue;
-                }
-                room = new Room(cells);
-                for (Room before : old) {
-                    if (before.cells.stream().anyMatch(cells::contains)) {
-                        double share = Math.min(1.0, (double) before.cells.size() / cells.size());
-                        room.density = Math.max(room.density, before.density * share);
-                    }
-                }
-                result.add(room);
+            Room room = roomAt(world, exit);
+            int size = room == null ? 100 : room.cells.size();
+            double inflow = Math.max(2.0, Math.min(12.0, power * 600.0 / size / exits.size()));
+            if (room != null) {
+                room.density = Math.min(100, room.density + inflow);
+            } else if (level.getHeight(Heightmap.Types.MOTION_BLOCKING, exit.getX(), exit.getZ()) > exit.getY()) {
+                // Under a roof: find the room. Under the open sky the smoke is simply gone.
+                world.pending.put(exit, inflow);
+                world.requests.add(exit);
             }
-            double inflow = Math.max(2.0, Math.min(12.0, power * 600.0 / room.cells.size() / exits.size()));
-            room.density = Math.min(100, room.density + inflow);
         }
     }
 
-    private static boolean passable(ServerLevel level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        if (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock) {
-            return state.getValue(BlockStateProperties.OPEN);
+    private static void vent(ServerLevel level, World world, Room room) {
+        if (room.leaking) {
+            room.density = room.density * 0.75 - 4;
+        } else {
+            room.density -= 0.5;
         }
-        if (state.getBlock() instanceof SlabBlock || state.getBlock() instanceof StairBlock
-                || state.getBlock() instanceof IronBarsBlock && !state.is(Blocks.IRON_BARS)) {
-            return false;
+        if (room.density <= 0) {
+            // An empty closed room is kept only while something still fills it.
+            world.rooms.remove(room);
+            return;
         }
-        return !state.isCollisionShapeFullBlock(level, pos);
-    }
-
-    /** All air connected to the start, or null if the smoke escapes: open sky, unloaded area or a huge space. */
-    private static Set<BlockPos> flood(ServerLevel level, BlockPos start) {
-        Set<BlockPos> cells = new HashSet<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        cells.add(start);
-        queue.add(start);
-        while (!queue.isEmpty()) {
-            BlockPos pos = queue.poll();
-            if (pos.getY() >= level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ())) {
-                return null;
-            }
-            for (Direction direction : Direction.values()) {
-                BlockPos next = pos.relative(direction);
-                if (cells.contains(next)) {
+        for (BlockPos opening : room.openings) {
+            for (Direction side : Direction.values()) {
+                BlockPos inside = opening.relative(side);
+                if (!room.cells.contains(inside)) {
                     continue;
                 }
-                if (!level.isLoaded(next) || cells.size() > MAX_ROOM) {
-                    return null;
+                Direction out = side.getOpposite();
+                for (int i = 0; i < 6; i++) {
+                    // With count 0 the offsets are the direction of flight.
+                    level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                            opening.getX() + 0.2 + level.random.nextDouble() * 0.6,
+                            opening.getY() + 0.3 + level.random.nextDouble() * 0.6,
+                            opening.getZ() + 0.2 + level.random.nextDouble() * 0.6,
+                            0, out.getStepX(), out.getStepY() + 0.2, out.getStepZ(), 0.08);
                 }
-                if (passable(level, next)) {
-                    cells.add(next);
-                    queue.add(next);
-                }
+                break;
             }
         }
-        return cells;
     }
 
     private static void showSmoke(ServerLevel level, Room room) {
+        if (room.cells.isEmpty()) {
+            return;
+        }
+        int count = (int) Math.min(80, room.cells.size() * room.density / 250);
+        if (count <= 0) {
+            return;
+        }
         List<BlockPos> cells = new ArrayList<>(room.cells);
-        int count = (int) Math.min(80, cells.size() * room.density / 250);
         for (int i = 0; i < count; i++) {
             BlockPos cell = cells.get(level.random.nextInt(cells.size()));
             level.sendParticles(room.density > 45 && i % 2 == 0 ? ParticleTypes.LARGE_SMOKE
@@ -255,10 +492,68 @@ public final class SmokeSystem {
         }
     }
 
-    private static void breathe(ServerLevel level, ServerPlayer player, List<Room> rooms) {
-        Lungs lungs = PLAYERS.computeIfAbsent(player.getUUID(), id -> new Lungs());
+    private static void soot(ServerLevel level, Room room) {
+        if (seconds % 5 != 0 || room.leaking || room.density < 30 || room.walls.isEmpty()) {
+            return;
+        }
+        int attempts = room.density > 60 ? 12 : 6;
+        for (int i = 0; i < attempts; i++) {
+            BlockPos wall = room.watch.get(level.random.nextInt(room.walls.size()));
+            Direction face = Direction.getRandom(level.random);
+            if (room.cells.contains(wall.relative(face)) && level.isLoaded(wall)
+                    && level.getBlockState(wall).isFaceSturdy(level, wall, face)) {
+                SootData.get(level).add(wall, face);
+            }
+        }
+    }
+
+    private static DamageSource damage(ServerLevel level) {
+        return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(DAMAGE));
+    }
+
+    private static void cough(ServerLevel level, LivingEntity entity, Lungs lungs) {
+        if (lungs.exposure >= 30 && seconds >= lungs.nextCough) {
+            level.playSound(null, entity.getX(), entity.getEyeY(), entity.getZ(), IndustrialMod.COUGH_SOUND.get(),
+                    SoundSource.NEUTRAL, 1.0F, 0.9F + level.random.nextFloat() * 0.2F);
+            level.sendParticles(ParticleTypes.SMOKE, entity.getX(), entity.getEyeY(), entity.getZ(),
+                    5, 0.1, 0.05, 0.1, 0.02);
+            lungs.nextCough = seconds + 4 + level.random.nextInt(3);
+        }
+    }
+
+    /** Villagers cough and suffer like players; animals only take slow damage. */
+    private static void mobs(ServerLevel level, Room room) {
+        if (room.density <= 15 || room.bounds == null) {
+            return;
+        }
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, room.bounds,
+                e -> e.isAlive() && (e instanceof Animal || e instanceof AbstractVillager))) {
+            if (!room.cells.contains(BlockPos.containing(entity.getEyePosition()))) {
+                continue;
+            }
+            Lungs lungs = LUNGS.computeIfAbsent(entity.getUUID(), id -> new Lungs());
+            if (lungs.seen == seconds) {
+                continue;
+            }
+            lungs.seen = seconds;
+            lungs.exposure = Math.min(105, lungs.exposure + room.density / 12);
+            if (entity instanceof AbstractVillager) {
+                cough(level, entity, lungs);
+                if (lungs.exposure >= 100) {
+                    entity.hurt(damage(level), 2.0F);
+                }
+            } else if (lungs.exposure >= 60 && seconds % 2 == 0) {
+                entity.hurt(damage(level), 1.0F);
+            }
+        }
+    }
+
+    private static void breathe(ServerLevel level, ServerPlayer player, World world) {
+        Lungs lungs = LUNGS.computeIfAbsent(player.getUUID(), id -> new Lungs());
+        lungs.seen = seconds;
         BlockPos head = BlockPos.containing(player.getEyePosition());
-        double density = rooms.stream().filter(r -> r.cells.contains(head)).mapToDouble(r -> r.density)
+        double density = world.rooms.stream().filter(r -> r.cells.contains(head)).mapToDouble(r -> r.density)
                 .max().orElse(0);
         boolean immune = player.isCreative() || player.isSpectator();
         if (player.isAlive() && density >= 1) {
@@ -292,19 +587,13 @@ public final class SmokeSystem {
             }
             player.addEffect(new MobEffectInstance(effect, 60, stage - 1, false, false, true));
         }
-        if (lungs.exposure >= 30 && seconds >= lungs.nextCough) {
-            // Played in the world at the player, so everyone nearby hears it from the right place.
-            level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), IndustrialMod.COUGH_SOUND.get(),
-                    SoundSource.PLAYERS, 1.0F, 0.9F + level.random.nextFloat() * 0.2F);
-            lungs.nextCough = seconds + 4 + level.random.nextInt(3);
-        }
+        cough(level, player, lungs);
         if (lungs.exposure >= 60) {
             player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0, false, false, false));
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0, false, false, false));
         }
         if (lungs.exposure >= 100 && density > 15) {
-            player.hurt(new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                    .getHolderOrThrow(DAMAGE)), 2.0F);
+            player.hurt(damage(level), 2.0F);
         }
     }
 }

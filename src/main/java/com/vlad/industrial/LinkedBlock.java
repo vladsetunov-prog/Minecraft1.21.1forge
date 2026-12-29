@@ -2,6 +2,8 @@ package com.vlad.industrial;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -67,7 +69,8 @@ public abstract class LinkedBlock extends Block {
         for (Direction direction : Direction.values()) {
             BlockPos next = context.getClickedPos().relative(direction);
             state = state.setValue(LINKS.get(direction),
-                    linkTo(context.getLevel(), next, context.getLevel().getBlockState(next)));
+                    CutData.isCut(context.getLevel(), next, direction.getOpposite()) ? Link.NONE
+                            : linkTo(context.getLevel(), next, context.getLevel().getBlockState(next)));
         }
         return state;
     }
@@ -75,7 +78,19 @@ public abstract class LinkedBlock extends Block {
     @Override
     protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level,
                                      BlockPos pos, BlockPos facingPos) {
-        return state.setValue(LINKS.get(facing), linkTo(level, facingPos, facingState));
+        if (facingState.isAir() && CutData.isCut(level, pos, facing) && level instanceof ServerLevel server) {
+            CutData.set(server, pos, facing, false);
+        }
+        return state.setValue(LINKS.get(facing),
+                CutData.isCut(level, pos, facing) ? Link.NONE : linkTo(level, facingPos, facingState));
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        if (!state.is(newState.getBlock())) {
+            CutData.forget(level, pos);
+        }
+        super.onRemove(state, level, pos, newState, moved);
     }
 
     @Override

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "industrial:block/fire_brick_slab"
+    },
+    "type=top": {
+      "model": "industrial:block/fire_brick_slab_top"
+    },
+    "type=double": {
+      "model": "industrial:block/fire_brick_block"
+    }
+  }
+}
