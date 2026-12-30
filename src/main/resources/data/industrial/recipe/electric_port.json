@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "industrial:steel_ingot"
+    },
+    "C": {
+      "item": "industrial:cable_medium"
+    }
+  },
+  "result": {
+    "id": "industrial:electric_port",
+    "count": 1
+  }
+}

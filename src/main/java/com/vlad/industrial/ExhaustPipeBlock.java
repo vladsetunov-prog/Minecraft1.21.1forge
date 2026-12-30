@@ -2,6 +2,9 @@ package com.vlad.industrial;
 
 import com.vlad.industrial.stirling.StirlingBlock;
 import com.vlad.industrial.stirling.StirlingBlockEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -294,16 +297,11 @@ public class ExhaustPipeBlock extends Block {
         return exits;
     }
 
+    /** Only a brush changes the texture. */
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (!level.isClientSide) {
-            level.setBlock(pos, state.cycle(STYLE), 2);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        return Brushing.restyle(stack, state, STYLE, level, pos, player, hand);
     }
 
     private static void smoke(ServerLevel level, BlockPos pos, Direction out, int strength, RandomSource random) {

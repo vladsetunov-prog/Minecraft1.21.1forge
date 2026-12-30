@@ -27,5 +27,38 @@
     "sounds": [
       "industrial:block/stirling_run"
     ]
+  },
+  "entity.villager_panic": {
+    "subtitle": "subtitles.industrial.villager_panic",
+    "sounds": [
+      "industrial:entity/villager_panic1",
+      "industrial:entity/villager_panic2",
+      "industrial:entity/villager_panic3",
+      "industrial:entity/villager_panic4",
+      "industrial:entity/villager_panic5",
+      "industrial:entity/villager_panic6"
+    ]
+  },
+  "entity.villager_door": {
+    "subtitle": "subtitles.industrial.villager_door",
+    "sounds": [
+      "industrial:entity/villager_door1",
+      "industrial:entity/villager_door2"
+    ]
+  },
+  "item.gas_mask_breath": {
+    "subtitle": "subtitles.industrial.gas_mask_breath",
+    "sounds": [
+      {
+        "name": "industrial:item/gas_mask_breath",
+        "stream": true
+      }
+    ]
+  },
+  "block.smoke_detector": {
+    "subtitle": "subtitles.industrial.smoke_detector",
+    "sounds": [
+      "industrial:block/smoke_detector"
+    ]
   }
 }

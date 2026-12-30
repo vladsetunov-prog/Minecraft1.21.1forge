@@ -9,12 +9,16 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Mod.EventBusSubscriber(modid = IndustrialMod.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ClientSetup {
@@ -36,13 +40,21 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void onModels(ModelEvent.ModifyBakingResult event) {
-        for (BlockState state : IndustrialMod.CAMO_EXHAUST.get().getStateDefinition().getPossibleStates()) {
+        List<BlockState> camouflaged = new ArrayList<>(
+                IndustrialMod.CAMO_EXHAUST.get().getStateDefinition().getPossibleStates());
+        camouflaged.addAll(IndustrialMod.ELECTRIC_PORT.get().getStateDefinition().getPossibleStates());
+        for (BlockState state : camouflaged) {
             ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
             BakedModel model = event.getModels().get(location);
             if (model != null) {
                 event.getModels().put(location, new CamoModel(model));
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onKeys(RegisterKeyMappingsEvent event) {
+        event.register(GasMaskClient.WIPE);
     }
 
     /** Tinted disguises such as grass keep their colour. */
@@ -55,6 +67,6 @@ public final class ClientSetup {
             }
             return -1;
         };
-        event.register(color, IndustrialMod.CAMO_EXHAUST.get());
+        event.register(color, IndustrialMod.CAMO_EXHAUST.get(), IndustrialMod.ELECTRIC_PORT.get());
     }
 }

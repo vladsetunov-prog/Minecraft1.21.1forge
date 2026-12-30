@@ -57,5 +57,16 @@
   "gui.industrial.stirling.water_tip": "Water: %s / %s mB",
   "gui.industrial.stirling.temperature_tip": "Temperature: %s°C",
   "gui.industrial.stirling.energy_tip": "%s / %s FE (+%s FE/t)",
-  "gui.industrial.stirling.fuel_tip": "Burn time left: %s s"
+  "gui.industrial.stirling.fuel_tip": "Burn time left: %s s",
+  "block.industrial.electric_port": "Electric Port",
+  "block.industrial.electric_lamp": "Electric Lamp",
+  "block.industrial.smoke_detector": "Smoke Detector",
+  "death.attack.industrial.smoke_sleep": "%1$s suffocated in smoke while sleeping",
+  "key.industrial.wipe_mask": "Wipe gas mask lenses",
+  "key.categories.industrial": "Industrial",
+  "message.industrial.mask_wiped": "Lenses wiped",
+  "subtitles.industrial.villager_panic": "Villager screams in panic",
+  "subtitles.industrial.villager_door": "Villager: \"Open the door!\"",
+  "subtitles.industrial.gas_mask_breath": "Gas mask breathing",
+  "subtitles.industrial.smoke_detector": "Smoke detector beeps"
 }

@@ -57,5 +57,16 @@
   "gui.industrial.stirling.water_tip": "Вода: %s / %s mB",
   "gui.industrial.stirling.temperature_tip": "Температура: %s°C",
   "gui.industrial.stirling.energy_tip": "%s / %s FE (+%s FE/t)",
-  "gui.industrial.stirling.fuel_tip": "Осталось горения: %s с"
+  "gui.industrial.stirling.fuel_tip": "Осталось горения: %s с",
+  "block.industrial.electric_port": "Электрический порт",
+  "block.industrial.electric_lamp": "Электролампа",
+  "block.industrial.smoke_detector": "Датчик дыма",
+  "death.attack.industrial.smoke_sleep": "%1$s задохнулся в дыму во сне",
+  "key.industrial.wipe_mask": "Протереть линзы противогаза",
+  "key.categories.industrial": "Индастриал",
+  "message.industrial.mask_wiped": "Линзы протёрты",
+  "subtitles.industrial.villager_panic": "Житель в панике кричит",
+  "subtitles.industrial.villager_door": "Житель: «Откройте дверь!»",
+  "subtitles.industrial.gas_mask_breath": "Дыхание в противогазе",
+  "subtitles.industrial.smoke_detector": "Пищит датчик дыма"
 }

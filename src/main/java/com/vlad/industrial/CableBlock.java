@@ -1,5 +1,8 @@
 package com.vlad.industrial;
 
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -21,6 +24,13 @@ public class CableBlock extends LinkedBlock {
         if (state.getBlock() instanceof CableBlock) {
             return Link.PIPE;
         }
+        if (state.getBlock() instanceof ElectricPortBlock) {
+            return Link.MACHINE;
+        }
+        // A lamp hangs on a port; a cable does not plug into its glass.
+        if (state.getBlock() instanceof ElectricLampBlock) {
+            return Link.NONE;
+        }
         if (ExhaustPipeBlock.isFurnace(state)) {
             return Link.MACHINE;
         }
@@ -35,15 +45,10 @@ public class CableBlock extends LinkedBlock {
         return Link.NONE;
     }
 
+    /** Only a brush changes the texture. */
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-                                               BlockHitResult hit) {
-        if (!player.getMainHandItem().isEmpty()) {
-            return InteractionResult.PASS;
-        }
-        if (!level.isClientSide) {
-            level.setBlock(pos, state.cycle(STYLE), 2);
-        }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        return Brushing.restyle(stack, state, STYLE, level, pos, player, hand);
     }
 }

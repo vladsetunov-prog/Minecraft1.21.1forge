@@ -13,6 +13,7 @@ import net.minecraftforge.client.ChunkRenderTypeSet;
 import net.minecraftforge.client.model.IDynamicBakedModel;
 import net.minecraftforge.client.model.data.ModelData;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /** Draws the model of the mimicked block, or its own one without a disguise. */
@@ -31,15 +32,31 @@ public class CamoModel implements IDynamicBakedModel {
     public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random, ModelData data,
                                     RenderType type) {
         BlockState mimic = data.get(CamoBlockEntity.MIMIC);
-        return mimic == null ? own.getQuads(state, side, random, ModelData.EMPTY, type)
-                : modelOf(mimic).getQuads(mimic, side, random, ModelData.EMPTY, type);
+        if (mimic == null) {
+            return own.getQuads(state, side, random, ModelData.EMPTY, type);
+        }
+        List<BakedQuad> quads = new ArrayList<>();
+        BakedModel model = modelOf(mimic);
+        if (type == null || model.getRenderTypes(mimic, random, ModelData.EMPTY).contains(type)) {
+            quads.addAll(model.getQuads(mimic, side, random, ModelData.EMPTY, type));
+        }
+        // The disguise paints the body only: the holes of the port stay on top.
+        if (type == null || type == RenderType.cutout()) {
+            for (BakedQuad quad : own.getQuads(state, side, random, ModelData.EMPTY, null)) {
+                if (quad.getSprite().contents().name().getPath().endsWith("_holes")) {
+                    quads.add(quad);
+                }
+            }
+        }
+        return quads;
     }
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         BlockState mimic = data.get(CamoBlockEntity.MIMIC);
         return mimic == null ? own.getRenderTypes(state, random, ModelData.EMPTY)
-                : modelOf(mimic).getRenderTypes(mimic, random, ModelData.EMPTY);
+                : ChunkRenderTypeSet.union(modelOf(mimic).getRenderTypes(mimic, random, ModelData.EMPTY),
+                ChunkRenderTypeSet.of(RenderType.cutout()));
     }
 
     @Override

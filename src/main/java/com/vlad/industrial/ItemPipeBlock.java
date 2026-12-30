@@ -1,5 +1,7 @@
 package com.vlad.industrial;
 
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -69,17 +71,20 @@ public class ItemPipeBlock extends LinkedBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            if (player.isShiftKeyDown()) {
-                level.setBlock(pos, state.cycle(STYLE), 2);
-            } else {
-                BlockState next = state.cycle(EXTRACT);
-                level.setBlock(pos, next, 2);
-                level.scheduleTick(pos, this, PERIOD);
-                player.displayClientMessage(Component.translatable(next.getValue(EXTRACT)
-                        ? "message.industrial.pipe_extract" : "message.industrial.pipe_insert"), true);
-            }
+            BlockState next = state.cycle(EXTRACT);
+            level.setBlock(pos, next, 2);
+            level.scheduleTick(pos, this, PERIOD);
+            player.displayClientMessage(Component.translatable(next.getValue(EXTRACT)
+                    ? "message.industrial.pipe_extract" : "message.industrial.pipe_insert"), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Only a brush changes the texture. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                              Player player, InteractionHand hand, BlockHitResult hit) {
+        return Brushing.restyle(stack, state, STYLE, level, pos, player, hand);
     }
 
     private record Target(Container container, Direction face) {

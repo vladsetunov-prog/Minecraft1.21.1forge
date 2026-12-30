@@ -44,6 +44,12 @@ public class CamoExhaustBlock extends ExhaustPipeBlock implements EntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hit) {
+        return disguise(stack, level, pos, player, hand, hit);
+    }
+
+    /** Puts the look of the held block on a port. */
+    static ItemInteractionResult disguise(ItemStack stack, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
         if (!(stack.getItem() instanceof BlockItem item)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }

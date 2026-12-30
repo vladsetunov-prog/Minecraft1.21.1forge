@@ -20,5 +20,10 @@ public final class Net {
                 .decoder(SootPacket::decode)
                 .consumerMainThread(SootPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(MaskPacket.class, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(MaskPacket::encode)
+                .decoder(MaskPacket::decode)
+                .consumerMainThread(MaskPacket::handle)
+                .add();
     }
 }

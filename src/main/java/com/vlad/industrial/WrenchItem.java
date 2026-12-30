@@ -40,7 +40,8 @@ public class WrenchItem extends Item {
         }
         Block block = state.getBlock();
         boolean handled = block instanceof LinkedBlock || block instanceof ExhaustPipeBlock
-                || block instanceof StirlingBlock || rotated(state) != state;
+                || block instanceof StirlingBlock || block instanceof ElectricPortBlock && player.isShiftKeyDown()
+                || rotated(state) != state;
         if (!handled) {
             return InteractionResult.PASS;
         }
@@ -51,7 +52,7 @@ public class WrenchItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        if (block instanceof CamoExhaustBlock && player.isShiftKeyDown()) {
+        if ((block instanceof CamoExhaustBlock || block instanceof ElectricPortBlock) && player.isShiftKeyDown()) {
             if (level.getBlockEntity(pos) instanceof CamoBlockEntity camo) {
                 camo.setMimic(null);
             }
@@ -82,7 +83,7 @@ public class WrenchItem extends Item {
                 || state.hasProperty(BlockStateProperties.EXTENDED) && state.getValue(BlockStateProperties.EXTENDED)
                 || state.hasProperty(BlockStateProperties.CHEST_TYPE)
                 && state.getValue(BlockStateProperties.CHEST_TYPE) != ChestType.SINGLE
-                || state.getBlock() instanceof StirlingBlock || state.is(net.minecraft.world.level.block.Blocks.PISTON_HEAD)) {
+                || state.getBlock() instanceof StirlingBlock || state.getBlock() instanceof DeviceBlock || state.is(net.minecraft.world.level.block.Blocks.PISTON_HEAD)) {
             return state;
         }
         if (state.hasProperty(BlockStateProperties.FACING)) {

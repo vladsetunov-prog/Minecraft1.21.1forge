@@ -20,6 +20,9 @@
     "industrial:fire_brick_slab",
     "industrial:fire_brick_stairs",
     "industrial:stirling_engine",
-    "industrial:camo_exhaust"
+    "industrial:camo_exhaust",
+    "industrial:electric_port",
+    "industrial:electric_lamp",
+    "industrial:smoke_detector"
   ]
 }

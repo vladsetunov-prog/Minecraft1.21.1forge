@@ -195,7 +195,9 @@ public class StirlingBlock extends BaseEntityBlock implements WorldlyContainerHo
         if (random.nextDouble() < 0.1) {
             level.playLocalSound(x, y, z, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 1.0F, false);
         }
-        level.addParticle(ParticleTypes.SMOKE, x, y, z, 0, 0, 0);
+        if (!engine.isPiped()) {
+            level.addParticle(ParticleTypes.SMOKE, x, y, z, 0, 0, 0);
+        }
         level.addParticle(ParticleTypes.FLAME, x, y, z, 0, 0, 0);
     }
 

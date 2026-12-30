@@ -55,6 +55,11 @@ public class IndustrialMod {
                 () -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(MODID, name)));
     }
 
+    public static final RegistryObject<SoundEvent> VILLAGER_PANIC_SOUND = sound("entity.villager_panic");
+    public static final RegistryObject<SoundEvent> VILLAGER_DOOR_SOUND = sound("entity.villager_door");
+    public static final RegistryObject<SoundEvent> MASK_SOUND = sound("item.gas_mask_breath");
+    public static final RegistryObject<SoundEvent> DETECTOR_SOUND = sound("block.smoke_detector");
+
     public static final RegistryObject<Block> FIRE_BRICK_BLOCK = BLOCKS.register("fire_brick_block",
             () -> new FireBrickBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.SAND)
@@ -187,8 +192,35 @@ public class IndustrialMod {
             () -> new CamoExhaustBlock(connectorProperties(SoundType.METAL)));
     public static final RegistryObject<Item> CAMO_EXHAUST_ITEM = ITEMS.register("camo_exhaust",
             () -> new BlockItem(CAMO_EXHAUST.get(), new Item.Properties()));
+    public static final RegistryObject<Block> ELECTRIC_PORT = BLOCKS.register("electric_port",
+            () -> new ElectricPortBlock(connectorProperties(SoundType.METAL)));
+    public static final RegistryObject<Item> ELECTRIC_PORT_ITEM = ITEMS.register("electric_port",
+            () -> new BlockItem(ELECTRIC_PORT.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<CamoBlockEntity>> CAMO_ENTITY = BLOCK_ENTITIES.register(
-            "camo_exhaust", () -> BlockEntityType.Builder.of(CamoBlockEntity::new, CAMO_EXHAUST.get()).build(null));
+            "camo_exhaust", () -> BlockEntityType.Builder.of(CamoBlockEntity::new, CAMO_EXHAUST.get(),
+                    ELECTRIC_PORT.get()).build(null));
+
+    public static final RegistryObject<Block> ELECTRIC_LAMP = BLOCKS.register("electric_lamp",
+            () -> new ElectricLampBlock(deviceProperties(SoundType.LANTERN)
+                    .lightLevel(state -> state.getValue(DeviceBlock.POWERED) ? 15 : 0)));
+    public static final RegistryObject<Item> ELECTRIC_LAMP_ITEM = ITEMS.register("electric_lamp",
+            () -> new BlockItem(ELECTRIC_LAMP.get(), new Item.Properties()));
+    public static final RegistryObject<Block> SMOKE_DETECTOR = BLOCKS.register("smoke_detector",
+            () -> new SmokeDetectorBlock(deviceProperties(SoundType.METAL)));
+    public static final RegistryObject<Item> SMOKE_DETECTOR_ITEM = ITEMS.register("smoke_detector",
+            () -> new BlockItem(SMOKE_DETECTOR.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<DeviceBlockEntity>> DEVICE_ENTITY = BLOCK_ENTITIES.register(
+            "device", () -> BlockEntityType.Builder.of(DeviceBlockEntity::new, ELECTRIC_LAMP.get(),
+                    SMOKE_DETECTOR.get()).build(null));
+
+    private static BlockBehaviour.Properties deviceProperties(SoundType sound) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .strength(1.0F, 3.0F)
+                .noOcclusion()
+                .pushReaction(PushReaction.DESTROY)
+                .sound(sound);
+    }
 
     public static final RegistryObject<Item> WRENCH = ITEMS.register("wrench", WrenchItem::new);
     public static final RegistryObject<Item> SCRAPER = ITEMS.register("scraper", ScraperItem::new);
@@ -211,6 +243,9 @@ public class IndustrialMod {
                         output.accept(SCRAPER.get());
                         output.accept(STIRLING_ITEM.get());
                         output.accept(CAMO_EXHAUST_ITEM.get());
+                        output.accept(ELECTRIC_PORT_ITEM.get());
+                        output.accept(ELECTRIC_LAMP_ITEM.get());
+                        output.accept(SMOKE_DETECTOR_ITEM.get());
                         EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
                         ITEM_PIPES.forEach(item -> output.accept(item.get()));
                         CABLES.forEach(item -> output.accept(item.get()));

@@ -1,9 +1,12 @@
 package com.vlad.industrial.stirling;
 
 import com.vlad.industrial.CutData;
+import com.vlad.industrial.DeviceBlock;
 import com.vlad.industrial.IndustrialMod;
 import com.vlad.industrial.LinkedBlock;
 import com.vlad.industrial.CableBlock;
+import com.vlad.industrial.ElectricPortBlock;
+import com.vlad.industrial.ExhaustPipeBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -29,6 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ContainerOpenersCounter;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +54,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -118,7 +123,7 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
     };
 
     private int burnLeft, burnTotal, energy, water, temperature = AMBIENT, rate, coolTick;
-    private boolean lit, running;
+    private boolean lit, running, piped;
     private int openCount;
     private boolean everOpened;
     private int clientRunTicks;
@@ -223,6 +228,10 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
         return fuelInput;
     }
 
+    public boolean isPiped() {
+        return piped;
+    }
+
     public boolean isLit() {
         return lit;
     }
@@ -287,6 +296,15 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
         charge();
         if (level.getGameTime() % 20 == 0) {
             receivers = findReceivers(level, pos, state.getValue(StirlingBlock.FACING));
+            Set<BlockPos> parts = new HashSet<>();
+            for (int part = 0; part < 12; part++) {
+                parts.add(StirlingBlock.partPos(pos, state.getValue(StirlingBlock.FACING), part));
+            }
+            boolean nowPiped = !ExhaustPipeBlock.exits(level, parts).isEmpty();
+            if (piped != nowPiped) {
+                piped = nowPiped;
+                level.sendBlockUpdated(pos, state, state, 3);
+            }
         }
         push(level);
 
@@ -347,32 +365,65 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
             if (!level.isLoaded(next) || CutData.isCut(level, port, out)) {
                 continue;
             }
-            if (level.getBlockState(next).getBlock() instanceof CableBlock) {
+            Block block = level.getBlockState(next).getBlock();
+            if (block instanceof CableBlock) {
                 if (!CutData.isCut(level, next, out.getOpposite()) && seen.add(next)) {
                     queue.add(next);
                 }
             } else {
                 found.add(new Receiver(next, out.getOpposite()));
+                if (block instanceof ElectricPortBlock && seen.add(next)) {
+                    queue.add(next);
+                }
             }
         }
         while (!queue.isEmpty() && seen.size() <= 256) {
-            BlockPos cable = queue.poll();
-            BlockState here = level.getBlockState(cable);
+            BlockPos node = queue.poll();
+            BlockState here = level.getBlockState(node);
+            boolean port = here.getBlock() instanceof ElectricPortBlock;
             for (Direction direction : Direction.values()) {
-                LinkedBlock.Link link = here.getValue(LinkedBlock.LINKS.get(direction));
-                BlockPos next = cable.relative(direction);
-                if (link == LinkedBlock.Link.NONE || !level.isLoaded(next)) {
+                BlockPos next = node.relative(direction);
+                if (!level.isLoaded(next)) {
                     continue;
                 }
-                if (link == LinkedBlock.Link.PIPE) {
-                    if (level.getBlockState(next).getBlock() instanceof CableBlock && seen.add(next)) {
-                        queue.add(next);
+                BlockState there = level.getBlockState(next);
+                if (port) {
+                    // A port passes power to everything it touches.
+                    if (there.getBlock() instanceof CableBlock) {
+                        if (there.getValue(LinkedBlock.LINKS.get(direction.getOpposite())) != LinkedBlock.Link.NONE
+                                && seen.add(next)) {
+                            queue.add(next);
+                        }
+                        continue;
                     }
-                } else if (!(level.getBlockState(next).getBlock() instanceof StirlingBlock)) {
+                } else {
+                    LinkedBlock.Link link = here.getValue(LinkedBlock.LINKS.get(direction));
+                    if (link == LinkedBlock.Link.NONE) {
+                        continue;
+                    }
+                    if (link == LinkedBlock.Link.PIPE) {
+                        if (there.getBlock() instanceof CableBlock && seen.add(next)) {
+                            queue.add(next);
+                        }
+                        continue;
+                    }
+                }
+                if (there.getBlock() instanceof StirlingBlock) {
+                    continue;
+                }
+                if (there.getBlock() instanceof ElectricPortBlock) {
+                    if (seen.add(next)) {
+                        queue.add(next);
+                        found.add(new Receiver(next, direction.getOpposite()));
+                    }
+                } else {
                     found.add(new Receiver(next, direction.getOpposite()));
                 }
             }
         }
+        // Lamps and detectors need very little, so they are served before batteries and machines.
+        found.sort(Comparator.comparing(
+                receiver -> !(level.getBlockState(receiver.pos()).getBlock() instanceof DeviceBlock)));
         return found;
     }
 
@@ -404,12 +455,12 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
             // The sound is one 1.6 s cycle of the stirling_run animation.
             if (engine.clientRunTicks++ % 32 == 0) {
                 level.playLocalSound(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
-                        IndustrialMod.STIRLING_SOUND.get(), SoundSource.BLOCKS, 0.6F, 1.0F, false);
+                        IndustrialMod.STIRLING_SOUND.get(), SoundSource.BLOCKS, 0.5F, 1.0F, false);
             }
         } else {
             engine.clientRunTicks = 0;
         }
-        if (engine.lit && level.random.nextInt(3) == 0) {
+        if (engine.lit && !engine.piped && level.random.nextInt(3) == 0) {
             // Smoke from the stack: model point (-20, 31, 12.5).
             Direction facing = state.getValue(StirlingBlock.FACING);
             Direction right = facing.getClockWise();
@@ -459,6 +510,7 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
         temperature = tag.contains("Temperature") ? tag.getInt("Temperature") : AMBIENT;
         lit = tag.getBoolean("Lit");
         running = tag.getBoolean("Running");
+        piped = tag.getBoolean("Piped");
         if (tag.contains("Open")) {
             openCount = tag.getInt("Open");
         }
@@ -469,6 +521,7 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("Lit", lit);
         tag.putBoolean("Running", running);
+        tag.putBoolean("Piped", piped);
         tag.putInt("Open", openers.getOpenerCount());
         return tag;
     }
