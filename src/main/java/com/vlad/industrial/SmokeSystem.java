@@ -187,6 +187,10 @@ public final class SmokeSystem {
         if (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock) {
             return state.getValue(BlockStateProperties.OPEN);
         }
+        // Its collision is thinner than a block, but a shut blast door is airtight.
+        if (state.getBlock() instanceof BlastDoorBlock) {
+            return state.getValue(BlastDoorBlock.OPEN);
+        }
         if (state.getBlock() instanceof SlabBlock || state.getBlock() instanceof StairBlock
                 || state.getBlock() instanceof IronBarsBlock && !state.is(Blocks.IRON_BARS)) {
             return false;
@@ -196,7 +200,8 @@ public final class SmokeSystem {
 
     private static boolean door(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock;
+        return state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock
+                || state.getBlock() instanceof BlastDoorBlock;
     }
 
     private static void check(ServerLevel level, Room room, BlockPos pos) {

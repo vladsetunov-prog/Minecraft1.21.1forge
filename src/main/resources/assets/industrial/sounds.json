@@ -60,5 +60,11 @@
     "sounds": [
       "industrial:block/smoke_detector"
     ]
+  },
+  "block.blast_door": {
+    "subtitle": "subtitles.industrial.blast_door",
+    "sounds": [
+      "industrial:block/blast_door"
+    ]
   }
 }

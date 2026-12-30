@@ -77,5 +77,8 @@ public class ChimneyBlock extends BaseEntityBlock {
                 level.setBlock(center.relative(side), IndustrialMod.FIRE_BRICK_BLOCK.get().defaultBlockState(), 3);
             }
         }
+        if (!level.isClientSide) {
+            FurnaceStructure.refresh(level, center);
+        }
     }
 }

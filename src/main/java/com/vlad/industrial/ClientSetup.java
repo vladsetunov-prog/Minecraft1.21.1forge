@@ -36,6 +36,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(IndustrialMod.STIRLING_ENTITY.get(), context -> new StirlingRenderer());
+        event.registerBlockEntityRenderer(IndustrialMod.BLAST_DOOR_ENTITY.get(), context -> new BlastDoorRenderer());
     }
 
     @SubscribeEvent

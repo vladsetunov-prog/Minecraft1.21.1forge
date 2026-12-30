@@ -61,12 +61,14 @@ public class WrenchItem extends Item {
         } else if (block instanceof StirlingBlock) {
             if (player.isShiftKeyDown()) {
                 level.destroyBlock(StirlingBlock.masterPos(pos, state), !player.isCreative(), player);
-            } else if (StirlingBlock.isPowerPort(state, context.getClickedFace())) {
-                Direction side = context.getClickedFace();
-                boolean cut = !CutData.isCut(level, pos, side);
-                CutData.set(level, pos, side, cut);
-                level.updateNeighborsAt(pos, block);
-                tell(player, cut ? "disconnected" : "connected");
+            } else if (CutData.isCut(level, pos, context.getClickedFace())) {
+                // A cut stored on the engine itself, made by an older version.
+                CutData.set(level, pos, context.getClickedFace(), false);
+                state.updateNeighbourShapes(level, pos, 3);
+                tell(player, "connected");
+            } else if (level.getBlockState(pos.relative(context.getClickedFace())).getBlock() instanceof CableBlock) {
+                // The cut is kept on the cable, so its arm disappears too.
+                toggle(level, pos.relative(context.getClickedFace()), context.getClickedFace().getOpposite(), player);
             } else {
                 // Elsewhere on the engine the click opens its screen as usual.
                 return InteractionResult.PASS;

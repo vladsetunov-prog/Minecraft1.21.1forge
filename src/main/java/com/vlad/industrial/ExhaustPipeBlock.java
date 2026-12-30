@@ -97,16 +97,17 @@ public class ExhaustPipeBlock extends Block {
                 BlockStateProperties.WEST, BlockStateProperties.UP, BlockStateProperties.DOWN, OUTLET, STYLE);
     }
 
-    static boolean isFurnace(BlockState state) {
+    /** A machine that pipes and cables plug into. A fire brick counts only as part of a built blast furnace. */
+    static boolean isFurnace(BlockGetter level, BlockPos pos, BlockState state) {
         Block block = state.getBlock();
         return block instanceof AbstractFurnaceBlock || block instanceof ControllerBlock
-                || block instanceof ChimneyBlock || block instanceof FireBrickBlock
-                || block instanceof StirlingBlock;
+                || block instanceof ChimneyBlock || block instanceof StirlingBlock
+                || block instanceof FireBrickBlock && FurnaceStructure.isPartOfFurnace(level, pos);
     }
 
-    private boolean connects(BlockState other) {
+    private boolean connects(BlockGetter level, BlockPos pos, BlockState other) {
         // Any two sizes join directly, no adapter needed.
-        return other.getBlock() instanceof ExhaustPipeBlock || isFurnace(other);
+        return other.getBlock() instanceof ExhaustPipeBlock || isFurnace(level, pos, other);
     }
 
     private static boolean has(BlockState state, Direction direction) {
@@ -133,7 +134,8 @@ public class ExhaustPipeBlock extends Block {
             BlockState other = context.getLevel().getBlockState(context.getClickedPos().relative(direction));
             boolean cut = CutData.isCut(context.getLevel(), context.getClickedPos().relative(direction),
                     direction.getOpposite());
-            state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), !cut && connects(other));
+            state = state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(direction), !cut
+                    && connects(context.getLevel(), context.getClickedPos().relative(direction), other));
         }
         return withOutlet(state);
     }
@@ -146,7 +148,7 @@ public class ExhaustPipeBlock extends Block {
         if (facingState.isAir() && CutData.isCut(level, pos, facing) && level instanceof ServerLevel server) {
             CutData.set(server, pos, facing, false);
         }
-        boolean connected = !CutData.isCut(level, pos, facing) && connects(facingState);
+        boolean connected = !CutData.isCut(level, pos, facing) && connects(level, facingPos, facingState);
         return withOutlet(state.setValue(PipeBlock.PROPERTY_BY_DIRECTION.get(facing), connected));
     }
 
@@ -163,6 +165,20 @@ public class ExhaustPipeBlock extends Block {
             CutData.forget(level, pos);
         }
         super.onRemove(state, level, pos, newState, moved);
+    }
+
+    /** Connections saved by older versions (to loose fire bricks) correct themselves over time. */
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        BlockState updated = Block.updateFromNeighbourShapes(state, level, pos);
+        if (updated != state && updated.is(this)) {
+            level.setBlock(pos, updated, 3);
+        }
     }
 
     /** Active furnaces touching this pipe: position of the furnace and its smoke strength. */
@@ -184,7 +200,7 @@ public class ExhaustPipeBlock extends Block {
                 if (engine != null && engine.isLit()) {
                     found.put(engine.getBlockPos(), 2);
                 }
-            } else if (isFurnace(state)) {
+            } else if (isFurnace(level, next, state)) {
                 // Any block of a blast furnace counts, so look for its chimney nearby.
                 for (BlockPos near : BlockPos.betweenClosed(next.offset(-1, 0, -1), next.offset(1, 2, 1))) {
                     if (!level.isLoaded(near)) {
@@ -208,7 +224,8 @@ public class ExhaustPipeBlock extends Block {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         boolean touchesFurnace = false;
         for (Direction direction : Direction.values()) {
-            touchesFurnace |= has(state, direction) && isFurnace(level.getBlockState(pos.relative(direction)));
+            touchesFurnace |= has(state, direction) && isFurnace(level, pos.relative(direction),
+                    level.getBlockState(pos.relative(direction)));
         }
         if (!touchesFurnace) {
             return;

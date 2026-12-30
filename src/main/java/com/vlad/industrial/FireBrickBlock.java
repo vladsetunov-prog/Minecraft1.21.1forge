@@ -17,6 +17,15 @@ public class FireBrickBlock extends Block implements WorldlyContainerHolder {
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean moved) {
         if (!level.isClientSide && !oldState.is(this)) {
             FurnaceStructure.tryForm(level, pos);
+            FurnaceStructure.refreshAround(level, pos);
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
+        super.onRemove(state, level, pos, newState, moved);
+        if (!level.isClientSide && !newState.is(this)) {
+            FurnaceStructure.refreshAround(level, pos);
         }
     }
 

@@ -222,6 +222,21 @@ public class IndustrialMod {
                 .sound(sound);
     }
 
+    public static final RegistryObject<SoundEvent> BLAST_DOOR_SOUND = sound("block.blast_door");
+    public static final RegistryObject<Block> BLAST_DOOR_LARGE = BLOCKS.register("blast_door_large",
+            () -> new BlastDoorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(30.0F, 1200.0F)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.BLOCK)
+                    .sound(SoundType.NETHERITE_BLOCK)));
+    public static final RegistryObject<Item> BLAST_DOOR_LARGE_ITEM = ITEMS.register("blast_door_large",
+            () -> new BlockItem(BLAST_DOOR_LARGE.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<BlastDoorBlockEntity>> BLAST_DOOR_ENTITY = BLOCK_ENTITIES.register(
+            "blast_door", () -> BlockEntityType.Builder.of(BlastDoorBlockEntity::new, BLAST_DOOR_LARGE.get())
+                    .build(null));
+
     public static final RegistryObject<Item> WRENCH = ITEMS.register("wrench", WrenchItem::new);
     public static final RegistryObject<Item> SCRAPER = ITEMS.register("scraper", ScraperItem::new);
 
@@ -246,6 +261,7 @@ public class IndustrialMod {
                         output.accept(ELECTRIC_PORT_ITEM.get());
                         output.accept(ELECTRIC_LAMP_ITEM.get());
                         output.accept(SMOKE_DETECTOR_ITEM.get());
+                        output.accept(BLAST_DOOR_LARGE_ITEM.get());
                         EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
                         ITEM_PIPES.forEach(item -> output.accept(item.get()));
                         CABLES.forEach(item -> output.accept(item.get()));

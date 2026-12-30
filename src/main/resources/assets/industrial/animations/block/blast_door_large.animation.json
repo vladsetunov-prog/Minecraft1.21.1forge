@@ -1,0 +1,151 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "closed": {
+   "animation_length": 1,
+   "bones": {
+    "door": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wheel": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "opened": {
+   "animation_length": 1,
+   "bones": {
+    "door": {
+     "rotation": {
+      "0.0": [
+       0,
+       -100,
+       0
+      ]
+     }
+    },
+    "wheel": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       360
+      ]
+     }
+    }
+   },
+   "loop": true
+  },
+  "open": {
+   "animation_length": 4.4,
+   "bones": {
+    "door": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.6": [
+       0,
+       0,
+       0
+      ],
+      "2.2": [
+       0,
+       -8,
+       0
+      ],
+      "4.4": [
+       0,
+       -100,
+       0
+      ]
+     }
+    },
+    "wheel": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.6": [
+       0,
+       0,
+       360
+      ],
+      "4.4": [
+       0,
+       0,
+       360
+      ]
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
+  },
+  "close": {
+   "animation_length": 4.4,
+   "bones": {
+    "door": {
+     "rotation": {
+      "0.0": [
+       0,
+       -100,
+       0
+      ],
+      "2.8": [
+       0,
+       -30,
+       0
+      ],
+      "3.6": [
+       0,
+       -10,
+       0
+      ],
+      "4.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wheel": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       360
+      ],
+      "3.0": [
+       0,
+       0,
+       360
+      ],
+      "4.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "loop": "hold_on_last_frame"
+  }
+ }
+}

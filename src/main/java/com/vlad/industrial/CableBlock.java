@@ -31,7 +31,7 @@ public class CableBlock extends LinkedBlock {
         if (state.getBlock() instanceof ElectricLampBlock) {
             return Link.NONE;
         }
-        if (ExhaustPipeBlock.isFurnace(state)) {
+        if (ExhaustPipeBlock.isFurnace(level, neighbour, state)) {
             return Link.MACHINE;
         }
         var entity = level.getBlockEntity(neighbour);
@@ -43,6 +43,20 @@ public class CableBlock extends LinkedBlock {
             }
         }
         return Link.NONE;
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected void randomTick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+                              net.minecraft.util.RandomSource random) {
+        BlockState updated = net.minecraft.world.level.block.Block.updateFromNeighbourShapes(state, level, pos);
+        if (updated != state && updated.is(this)) {
+            level.setBlock(pos, updated, 3);
+        }
     }
 
     /** Only a brush changes the texture. */

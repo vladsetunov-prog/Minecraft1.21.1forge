@@ -126,7 +126,6 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
     private boolean lit, running, piped;
     private int openCount;
     private boolean everOpened;
-    private int clientRunTicks;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -230,6 +229,10 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
 
     public boolean isPiped() {
         return piped;
+    }
+
+    public boolean isRunning() {
+        return running;
     }
 
     public boolean isLit() {
@@ -353,27 +356,31 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
         });
     }
 
-    /** Machines behind the power socket, directly or through cables. Refreshed once a second. */
+    /** Machines touching any face of the engine, directly or through cables. Refreshed once a second. */
     private List<Receiver> findReceivers(Level level, BlockPos master, Direction facing) {
-        Direction out = facing.getClockWise();
         List<Receiver> found = new ArrayList<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         Set<BlockPos> seen = new HashSet<>();
-        for (int dz = 0; dz <= 1; dz++) {
-            BlockPos port = StirlingBlock.offset(master, facing, 1, 0, dz);
-            BlockPos next = port.relative(out);
-            if (!level.isLoaded(next) || CutData.isCut(level, port, out)) {
-                continue;
-            }
-            Block block = level.getBlockState(next).getBlock();
-            if (block instanceof CableBlock) {
-                if (!CutData.isCut(level, next, out.getOpposite()) && seen.add(next)) {
-                    queue.add(next);
+        Set<BlockPos> own = new HashSet<>();
+        for (int part = 0; part < 12; part++) {
+            own.add(StirlingBlock.partPos(master, facing, part));
+        }
+        for (BlockPos part : own) {
+            for (Direction out : Direction.values()) {
+                BlockPos next = part.relative(out);
+                if (own.contains(next) || !level.isLoaded(next) || CutData.isCut(level, part, out)) {
+                    continue;
                 }
-            } else {
-                found.add(new Receiver(next, out.getOpposite()));
-                if (block instanceof ElectricPortBlock && seen.add(next)) {
-                    queue.add(next);
+                Block block = level.getBlockState(next).getBlock();
+                if (block instanceof CableBlock) {
+                    if (!CutData.isCut(level, next, out.getOpposite()) && seen.add(next)) {
+                        queue.add(next);
+                    }
+                } else if (seen.add(next)) {
+                    found.add(new Receiver(next, out.getOpposite()));
+                    if (block instanceof ElectricPortBlock) {
+                        queue.add(next);
+                    }
                 }
             }
         }
@@ -452,13 +459,7 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, StirlingBlockEntity engine) {
         if (engine.running) {
-            // The sound is one 1.6 s cycle of the stirling_run animation.
-            if (engine.clientRunTicks++ % 32 == 0) {
-                level.playLocalSound(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
-                        IndustrialMod.STIRLING_SOUND.get(), SoundSource.BLOCKS, 0.5F, 1.0F, false);
-            }
-        } else {
-            engine.clientRunTicks = 0;
+            com.vlad.industrial.StirlingSounds.keepPlaying(engine);
         }
         if (engine.lit && !engine.piped && level.random.nextInt(3) == 0) {
             // Smoke from the stack: model point (-20, 31, 12.5).
@@ -534,9 +535,9 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
         BlockState state = getBlockState();
-        if (!remove && level != null && capability == ForgeCapabilities.ENERGY && side != null
-                && StirlingBlock.isPowerPort(state, side)) {
-            if (level != null && CutData.isCut(level, worldPosition, side)) {
+        // Power leaves through any face of any part.
+        if (!remove && level != null && capability == ForgeCapabilities.ENERGY && side != null) {
+            if (CutData.isCut(level, worldPosition, side)) {
                 return LazyOptional.empty();
             }
             StirlingBlockEntity master = StirlingBlock.master(level, worldPosition, state);

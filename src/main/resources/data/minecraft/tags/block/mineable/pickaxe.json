@@ -23,6 +23,7 @@
     "industrial:camo_exhaust",
     "industrial:electric_port",
     "industrial:electric_lamp",
-    "industrial:smoke_detector"
+    "industrial:smoke_detector",
+    "industrial:blast_door_large"
   ]
 }

@@ -77,12 +77,6 @@ public class StirlingBlock extends BaseEntityBlock implements WorldlyContainerHo
         return level.getBlockEntity(masterPos(pos, state)) instanceof StirlingBlockEntity engine ? engine : null;
     }
 
-    /** The flat power socket is on the right face of both bottom parts of the right column. */
-    public static boolean isPowerPort(BlockState state, Direction side) {
-        int part = state.getValue(PART);
-        return (part == 2 || part == 5) && side == state.getValue(FACING).getClockWise();
-    }
-
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction facing = context.getHorizontalDirection().getOpposite();

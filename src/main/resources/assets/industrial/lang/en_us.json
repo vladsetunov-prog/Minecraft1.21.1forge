@@ -68,5 +68,7 @@
   "subtitles.industrial.villager_panic": "Villager screams in panic",
   "subtitles.industrial.villager_door": "Villager: \"Open the door!\"",
   "subtitles.industrial.gas_mask_breath": "Gas mask breathing",
-  "subtitles.industrial.smoke_detector": "Smoke detector beeps"
+  "subtitles.industrial.smoke_detector": "Smoke detector beeps",
+  "block.industrial.blast_door_large": "Large Blast Door",
+  "subtitles.industrial.blast_door": "Blast door grinds"
 }

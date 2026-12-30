@@ -68,5 +68,7 @@
   "subtitles.industrial.villager_panic": "Житель в панике кричит",
   "subtitles.industrial.villager_door": "Житель: «Откройте дверь!»",
   "subtitles.industrial.gas_mask_breath": "Дыхание в противогазе",
-  "subtitles.industrial.smoke_detector": "Пищит датчик дыма"
+  "subtitles.industrial.smoke_detector": "Пищит датчик дыма",
+  "block.industrial.blast_door_large": "Большая гермодверь",
+  "subtitles.industrial.blast_door": "Гремит гермодверь"
 }
