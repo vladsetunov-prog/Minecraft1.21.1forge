@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Vanilla furnaces, smokers and blast furnaces stop without oxygen. */
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class FurnaceOxygenMixin {
+    // Forge 1.21.1 uses Mojmap at runtime (reobf=false), so the target name is used verbatim.
     @Inject(method = "serverTick", at = @At("HEAD"), cancellable = true, remap = false)
     private static void industrial$needsAir(Level level, BlockPos pos, BlockState state,
                                             AbstractFurnaceBlockEntity furnace, CallbackInfo info) {
