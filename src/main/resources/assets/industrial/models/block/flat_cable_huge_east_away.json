@@ -1,0 +1,40 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "#t"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    4,
+    4
+   ],
+   "to": [
+    16,
+    12,
+    12
+   ],
+   "faces": {
+    "down": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

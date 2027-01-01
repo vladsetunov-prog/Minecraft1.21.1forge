@@ -47,8 +47,10 @@ public class BlastDoorBlockEntity extends BlockEntity implements GeoBlockEntity 
 
     private void start(boolean open) {
         target = open;
-        moving = MOVE_TICKS;
-        level.playSound(null, worldPosition.above(), IndustrialMod.BLAST_DOOR_SOUND.get(), SoundSource.BLOCKS,
+        boolean small = ((BlastDoorBlock) getBlockState().getBlock()).width == 1;
+        moving = small ? 48 : MOVE_TICKS;
+        level.playSound(null, worldPosition.above(), (small ? IndustrialMod.SMALL_DOOR_SOUND : IndustrialMod.BLAST_DOOR_SOUND).get(),
+                SoundSource.BLOCKS,
                 1.2F, 1.0F);
         sync();
     }
@@ -63,8 +65,9 @@ public class BlastDoorBlockEntity extends BlockEntity implements GeoBlockEntity 
             return;
         }
         Direction facing = state.getValue(BlastDoorBlock.FACING);
-        for (int part = 0; part < 9; part++) {
-            BlockPos at = BlastDoorBlock.partPos(pos, facing, part);
+        BlastDoorBlock block = (BlastDoorBlock) state.getBlock();
+        for (int part = 0; part < block.parts(); part++) {
+            BlockPos at = block.partPos(pos, facing, part);
             BlockState here = level.getBlockState(at);
             if (here.is(state.getBlock())) {
                 level.setBlock(at, here.setValue(BlastDoorBlock.OPEN, door.target), 18);
@@ -78,8 +81,9 @@ public class BlastDoorBlockEntity extends BlockEntity implements GeoBlockEntity 
 
     private boolean occupied() {
         Direction facing = getBlockState().getValue(BlastDoorBlock.FACING);
-        AABB doorway = new AABB(worldPosition).minmax(new AABB(BlastDoorBlock.partPos(worldPosition, facing, 0)))
-                .minmax(new AABB(BlastDoorBlock.partPos(worldPosition, facing, 8)));
+        BlastDoorBlock block = (BlastDoorBlock) getBlockState().getBlock();
+        AABB doorway = new AABB(block.partPos(worldPosition, facing, 0))
+                .minmax(new AABB(block.partPos(worldPosition, facing, block.parts() - 1)));
         double inset = 0.125;
         doorway = facing.getAxis() == Direction.Axis.Z ? doorway.deflate(0.25, 0, inset) : doorway.deflate(inset, 0, 0.25);
         return !level.getEntitiesOfClass(LivingEntity.class, doorway, e -> !e.isSpectator()).isEmpty();
@@ -88,7 +92,7 @@ public class BlastDoorBlockEntity extends BlockEntity implements GeoBlockEntity 
     @Override
     public boolean triggerEvent(int id, int param) {
         if (id == SHAKE_EVENT) {
-            if (level != null && level.isClientSide) {
+            if (level != null && level.isClientSide && ((BlastDoorBlock) getBlockState().getBlock()).width == 3) {
                 DoorShake.start(worldPosition.above());
             }
             return true;

@@ -1,0 +1,29 @@
+{
+ "type": "industrial:assembling",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "industrial:steel_ingot"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:copper_ingot"
+   },
+   "count": 4
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:redstone"
+   },
+   "count": 2
+  }
+ ],
+ "result": {
+  "id": "industrial:electric_port",
+  "count": 1
+ },
+ "time": 160,
+ "energy_per_tick": 20
+}

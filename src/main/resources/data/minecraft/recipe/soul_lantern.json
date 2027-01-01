@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SGS",
+  "GTG",
+  "SIS"
+ ],
+ "key": {
+  "S": {
+   "item": "industrial:steel_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "T": {
+   "item": "minecraft:soul_torch"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "id": "minecraft:soul_lantern",
+  "count": 1
+ }
+}

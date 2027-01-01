@@ -1,0 +1,6 @@
+{
+ "parent": "industrial:block/flat_cable_thick_down_west_flat",
+ "textures": {
+  "t": "industrial:block/cable_thick_1"
+ }
+}

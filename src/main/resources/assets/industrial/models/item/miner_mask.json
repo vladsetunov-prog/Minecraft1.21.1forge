@@ -1,0 +1,192 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "textures": {
+   "c": "industrial:item/miner_mask_model",
+   "particle": "industrial:item/miner_mask_model"
+  },
+  "elements": [
+   {
+    "from": [
+     3.5,
+     4,
+     2.5
+    ],
+    "to": [
+     12.5,
+     9,
+     3.5
+    ],
+    "faces": {
+     "down": {
+      "texture": "#c"
+     },
+     "up": {
+      "texture": "#c"
+     },
+     "north": {
+      "texture": "#c"
+     },
+     "south": {
+      "texture": "#c"
+     },
+     "west": {
+      "texture": "#c"
+     },
+     "east": {
+      "texture": "#c"
+     }
+    }
+   },
+   {
+    "from": [
+     2.8,
+     7,
+     3.5
+    ],
+    "to": [
+     3.5,
+     8,
+     12.5
+    ],
+    "faces": {
+     "down": {
+      "texture": "#c"
+     },
+     "up": {
+      "texture": "#c"
+     },
+     "north": {
+      "texture": "#c"
+     },
+     "south": {
+      "texture": "#c"
+     },
+     "west": {
+      "texture": "#c"
+     },
+     "east": {
+      "texture": "#c"
+     }
+    }
+   },
+   {
+    "from": [
+     12.5,
+     7,
+     3.5
+    ],
+    "to": [
+     13.2,
+     8,
+     12.5
+    ],
+    "faces": {
+     "down": {
+      "texture": "#c"
+     },
+     "up": {
+      "texture": "#c"
+     },
+     "north": {
+      "texture": "#c"
+     },
+     "south": {
+      "texture": "#c"
+     },
+     "west": {
+      "texture": "#c"
+     },
+     "east": {
+      "texture": "#c"
+     }
+    }
+   },
+   {
+    "from": [
+     3.5,
+     7,
+     12.5
+    ],
+    "to": [
+     12.5,
+     8,
+     13.2
+    ],
+    "faces": {
+     "down": {
+      "texture": "#c"
+     },
+     "up": {
+      "texture": "#c"
+     },
+     "north": {
+      "texture": "#c"
+     },
+     "south": {
+      "texture": "#c"
+     },
+     "west": {
+      "texture": "#c"
+     },
+     "east": {
+      "texture": "#c"
+     }
+    }
+   }
+  ],
+  "display": {
+   "head": {
+    "scale": [
+     1.6,
+     1.6,
+     1.6
+    ]
+   },
+   "thirdperson_righthand": {
+    "rotation": [
+     75,
+     45,
+     0
+    ],
+    "translation": [
+     0,
+     2.5,
+     0
+    ],
+    "scale": [
+     0.375,
+     0.375,
+     0.375
+    ]
+   },
+   "firstperson_righthand": {
+    "rotation": [
+     0,
+     135,
+     0
+    ],
+    "scale": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "industrial:item/miner_mask"
+   }
+  },
+  "ground": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "industrial:item/miner_mask"
+   }
+  }
+ }
+}

@@ -1,5 +1,7 @@
 package com.vlad.industrial;
 
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -143,7 +145,13 @@ public class IndustrialMod {
     }
 
     private static RegistryObject<Item> cable(String name, double radius) {
-        return withItem(name, () -> new CableBlock(connectorProperties(SoundType.WOOL), radius));
+        RegistryObject<Block> block = BLOCKS.register(name,
+                () -> new CableBlock(connectorProperties(SoundType.WOOL), radius));
+        RegistryObject<Item>[] item = new RegistryObject[1];
+        RegistryObject<Block> flat = BLOCKS.register("flat_" + name, () -> new FlatCableBlock(
+                connectorProperties(SoundType.WOOL), radius, () -> new ItemStack(item[0].get())));
+        item[0] = ITEMS.register(name, () -> new CableItem(block.get(), flat, new Item.Properties()));
+        return item[0];
     }
 
     private static BlockBehaviour.Properties connectorProperties(SoundType sound) {
@@ -196,9 +204,13 @@ public class IndustrialMod {
             () -> new ElectricPortBlock(connectorProperties(SoundType.METAL)));
     public static final RegistryObject<Item> ELECTRIC_PORT_ITEM = ITEMS.register("electric_port",
             () -> new BlockItem(ELECTRIC_PORT.get(), new Item.Properties()));
+    public static final RegistryObject<Block> VENT_PORT = BLOCKS.register("vent_port",
+            () -> new VentPortBlock(connectorProperties(SoundType.METAL)));
+    public static final RegistryObject<Item> VENT_PORT_ITEM = ITEMS.register("vent_port",
+            () -> new BlockItem(VENT_PORT.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<CamoBlockEntity>> CAMO_ENTITY = BLOCK_ENTITIES.register(
             "camo_exhaust", () -> BlockEntityType.Builder.of(CamoBlockEntity::new, CAMO_EXHAUST.get(),
-                    ELECTRIC_PORT.get()).build(null));
+                    ELECTRIC_PORT.get(), VENT_PORT.get()).build(null));
 
     public static final RegistryObject<Block> ELECTRIC_LAMP = BLOCKS.register("electric_lamp",
             () -> new ElectricLampBlock(deviceProperties(SoundType.LANTERN)
@@ -223,19 +235,66 @@ public class IndustrialMod {
     }
 
     public static final RegistryObject<SoundEvent> BLAST_DOOR_SOUND = sound("block.blast_door");
+    public static final RegistryObject<SoundEvent> SMALL_DOOR_SOUND = sound("block.blast_door_small");
     public static final RegistryObject<Block> BLAST_DOOR_LARGE = BLOCKS.register("blast_door_large",
-            () -> new BlastDoorBlock(BlockBehaviour.Properties.of()
+            () -> new BlastDoorBlock(doorProperties(), 3, 3));
+    public static final RegistryObject<Block> BLAST_DOOR = BLOCKS.register("blast_door",
+            () -> new BlastDoorBlock(doorProperties(), 1, 2));
+    private static BlockBehaviour.Properties doorProperties() {
+        return BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .requiresCorrectToolForDrops()
                     .strength(30.0F, 1200.0F)
                     .noOcclusion()
                     .pushReaction(PushReaction.BLOCK)
-                    .sound(SoundType.NETHERITE_BLOCK)));
+                    .sound(SoundType.NETHERITE_BLOCK);
+    }
     public static final RegistryObject<Item> BLAST_DOOR_LARGE_ITEM = ITEMS.register("blast_door_large",
             () -> new BlockItem(BLAST_DOOR_LARGE.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<BlastDoorBlockEntity>> BLAST_DOOR_ENTITY = BLOCK_ENTITIES.register(
-            "blast_door", () -> BlockEntityType.Builder.of(BlastDoorBlockEntity::new, BLAST_DOOR_LARGE.get())
+            "blast_door", () -> BlockEntityType.Builder.of(BlastDoorBlockEntity::new, BLAST_DOOR_LARGE.get(),
+                    BLAST_DOOR.get())
                     .build(null));
+
+    public static final RegistryObject<Item> BLAST_DOOR_ITEM = ITEMS.register("blast_door",
+            () -> new BlockItem(BLAST_DOOR.get(), new Item.Properties()));
+
+    private static BlockBehaviour.Properties machineProperties() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.METAL)
+                .requiresCorrectToolForDrops()
+                .strength(5.0F, 6.0F)
+                .noOcclusion()
+                .pushReaction(PushReaction.BLOCK)
+                .sound(SoundType.METAL);
+    }
+
+    public static final RegistryObject<Block> ASSEMBLER = BLOCKS.register("assembler",
+            () -> new AssemblerBlock(machineProperties()));
+    public static final RegistryObject<Item> ASSEMBLER_ITEM = ITEMS.register("assembler",
+            () -> new BlockItem(ASSEMBLER.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<AssemblerBlockEntity>> ASSEMBLER_ENTITY = BLOCK_ENTITIES.register(
+            "assembler", () -> BlockEntityType.Builder.of(AssemblerBlockEntity::new, ASSEMBLER.get()).build(null));
+    public static final RegistryObject<MenuType<AssemblerMenu>> ASSEMBLER_MENU = MENUS.register("assembler",
+            () -> new MenuType<>(AssemblerMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final RegistryObject<Block> WINDMILL = BLOCKS.register("windmill",
+            () -> new WindmillBlock(machineProperties()));
+    public static final RegistryObject<Item> WINDMILL_ITEM = ITEMS.register("windmill",
+            () -> new BlockItem(WINDMILL.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<WindmillBlockEntity>> WINDMILL_ENTITY = BLOCK_ENTITIES.register(
+            "windmill", () -> BlockEntityType.Builder.of(WindmillBlockEntity::new, WINDMILL.get()).build(null));
+    private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
+            DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, MODID);
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS =
+            DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, MODID);
+    public static final RegistryObject<RecipeType<AssemblingRecipe>> ASSEMBLING = RECIPE_TYPES.register("assembling",
+            () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(MODID, "assembling")));
+    public static final RegistryObject<RecipeSerializer<AssemblingRecipe>> ASSEMBLING_SERIALIZER =
+            SERIALIZERS.register("assembling", AssemblingRecipe.Serializer::new);
+    public static final RegistryObject<Item> MINER_MASK = ITEMS.register("miner_mask", MinerMaskItem::new);
+    public static final RegistryObject<Item> HANDCUFFS = ITEMS.register("handcuffs",
+            () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<SoundEvent> VOMIT_SOUND = sound("entity.vomit");
 
     public static final RegistryObject<Item> WRENCH = ITEMS.register("wrench", WrenchItem::new);
     public static final RegistryObject<Item> SCRAPER = ITEMS.register("scraper", ScraperItem::new);
@@ -262,6 +321,12 @@ public class IndustrialMod {
                         output.accept(ELECTRIC_LAMP_ITEM.get());
                         output.accept(SMOKE_DETECTOR_ITEM.get());
                         output.accept(BLAST_DOOR_LARGE_ITEM.get());
+                        output.accept(BLAST_DOOR_ITEM.get());
+                        output.accept(ASSEMBLER_ITEM.get());
+                        output.accept(WINDMILL_ITEM.get());
+                        output.accept(VENT_PORT_ITEM.get());
+                        output.accept(MINER_MASK.get());
+                        output.accept(HANDCUFFS.get());
                         EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
                         ITEM_PIPES.forEach(item -> output.accept(item.get()));
                         CABLES.forEach(item -> output.accept(item.get()));
@@ -276,6 +341,8 @@ public class IndustrialMod {
         TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
+        RECIPE_TYPES.register(bus);
+        SERIALIZERS.register(bus);
         EFFECTS.register(bus);
         Net.register();
     }

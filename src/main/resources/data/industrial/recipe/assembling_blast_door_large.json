@@ -1,0 +1,35 @@
+{
+ "type": "industrial:assembling",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "industrial:steel_ingot"
+   },
+   "count": 32
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:iron_ingot"
+   },
+   "count": 16
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:piston"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:redstone"
+   },
+   "count": 6
+  }
+ ],
+ "result": {
+  "id": "industrial:blast_door_large",
+  "count": 1
+ },
+ "time": 600,
+ "energy_per_tick": 60
+}

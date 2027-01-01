@@ -1,6 +1,8 @@
 {
-  "values": [
-    "industrial:smoke",
-    "industrial:smoke_sleep"
-  ]
+ "values": [
+  "industrial:smoke",
+  "industrial:smoke_sleep",
+  "industrial:black_lung",
+  "industrial:no_air"
+ ]
 }

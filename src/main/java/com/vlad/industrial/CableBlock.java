@@ -14,17 +14,26 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
 /** Power cable. The generator walks the network itself, so cables need no block entity. */
-public class CableBlock extends LinkedBlock {
+public class CableBlock extends LinkedBlock implements PowerWire {
     public CableBlock(Properties properties, double radius) {
         super(properties, radius);
     }
 
     @Override
     protected Link linkTo(LevelAccessor level, BlockPos neighbour, BlockState state) {
-        if (state.getBlock() instanceof CableBlock) {
+        return link(level, neighbour, state);
+    }
+
+    @Override
+    public boolean joins(BlockState state, Direction side) {
+        return state.getValue(LINKS.get(side)) != Link.NONE;
+    }
+
+    static Link link(LevelAccessor level, BlockPos neighbour, BlockState state) {
+        if (state.getBlock() instanceof PowerWire) {
             return Link.PIPE;
         }
-        if (state.getBlock() instanceof ElectricPortBlock) {
+        if (state.getBlock() instanceof ElectricPortBlock || state.getBlock() instanceof WindmillBlock) {
             return Link.MACHINE;
         }
         // A lamp hangs on a port; a cable does not plug into its glass.

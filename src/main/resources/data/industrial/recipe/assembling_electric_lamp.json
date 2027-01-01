@@ -1,0 +1,29 @@
+{
+ "type": "industrial:assembling",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "minecraft:glass"
+   },
+   "count": 1
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:copper_ingot"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:iron_nugget"
+   },
+   "count": 3
+  }
+ ],
+ "result": {
+  "id": "industrial:electric_lamp",
+  "count": 1
+ },
+ "time": 120,
+ "energy_per_tick": 20
+}

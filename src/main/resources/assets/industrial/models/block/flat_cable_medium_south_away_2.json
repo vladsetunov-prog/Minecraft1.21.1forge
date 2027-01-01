@@ -1,0 +1,6 @@
+{
+ "parent": "industrial:block/flat_cable_medium_south_away",
+ "textures": {
+  "t": "industrial:block/cable_medium_2"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SGS",
+  "RPR",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "industrial:steel_ingot"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  }
+ },
+ "result": {
+  "id": "industrial:assembler",
+  "count": 1
+ }
+}

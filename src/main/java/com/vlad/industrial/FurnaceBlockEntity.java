@@ -74,6 +74,10 @@ public class FurnaceBlockEntity extends BaseContainerBlockEntity {
             level.setBlock(pos, IndustrialMod.FIRE_BRICK_BLOCK.get().defaultBlockState(), 3);
             return;
         }
+        if (SmokeSystem.airless((net.minecraft.server.level.ServerLevel) level, pos)) {
+            updateLights(level, pos, false);
+            return;
+        }
         boolean changed = furnace.refillFuel();
         ItemStack output = furnace.items.get(OUTPUT);
         boolean canSmelt = furnace.items.get(INPUT).is(Items.IRON_INGOT)

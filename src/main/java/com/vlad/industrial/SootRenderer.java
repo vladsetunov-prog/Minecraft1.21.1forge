@@ -65,7 +65,10 @@ public final class SootRenderer {
                     continue;
                 }
                 BlockState state = level.getBlockState(pos);
-                List<AABB> boxes = state.getShape(level, pos).toAabbs();
+                List<AABB> boxes = SootBoxes.of(state);
+                if (boxes == null) {
+                    boxes = state.getShape(level, pos).toAabbs();
+                }
                 for (Direction face : Direction.values()) {
                     if ((chunk.masks()[i] & 1 << face.ordinal()) == 0) {
                         continue;

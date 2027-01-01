@@ -30,13 +30,16 @@ public final class ClientSetup {
         event.enqueueWork(() -> {
             MenuScreens.register(IndustrialMod.FURNACE_MENU.get(), FurnaceScreen::new);
             MenuScreens.register(IndustrialMod.STIRLING_MENU.get(), StirlingScreen::new);
+            MenuScreens.register(IndustrialMod.ASSEMBLER_MENU.get(), AssemblerScreen::new);
         });
     }
 
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(IndustrialMod.STIRLING_ENTITY.get(), context -> new StirlingRenderer());
-        event.registerBlockEntityRenderer(IndustrialMod.BLAST_DOOR_ENTITY.get(), context -> new BlastDoorRenderer());
+        event.registerBlockEntityRenderer(IndustrialMod.BLAST_DOOR_ENTITY.get(), context -> new DoorRenderers());
+        event.registerBlockEntityRenderer(IndustrialMod.WINDMILL_ENTITY.get(), context -> new MachineRenderer<>("windmill"));
+        event.registerBlockEntityRenderer(IndustrialMod.ASSEMBLER_ENTITY.get(), context -> new MachineRenderer<>("assembler"));
     }
 
     @SubscribeEvent
@@ -44,6 +47,7 @@ public final class ClientSetup {
         List<BlockState> camouflaged = new ArrayList<>(
                 IndustrialMod.CAMO_EXHAUST.get().getStateDefinition().getPossibleStates());
         camouflaged.addAll(IndustrialMod.ELECTRIC_PORT.get().getStateDefinition().getPossibleStates());
+        camouflaged.addAll(IndustrialMod.VENT_PORT.get().getStateDefinition().getPossibleStates());
         for (BlockState state : camouflaged) {
             ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
             BakedModel model = event.getModels().get(location);
@@ -68,6 +72,7 @@ public final class ClientSetup {
             }
             return -1;
         };
-        event.register(color, IndustrialMod.CAMO_EXHAUST.get(), IndustrialMod.ELECTRIC_PORT.get());
+        event.register(color, IndustrialMod.CAMO_EXHAUST.get(), IndustrialMod.ELECTRIC_PORT.get(),
+                IndustrialMod.VENT_PORT.get());
     }
 }

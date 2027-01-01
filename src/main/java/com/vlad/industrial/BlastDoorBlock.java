@@ -4,17 +4,11 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -22,30 +16,30 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** 3x3 airtight door. part = column (0..2, left to right seen along FACING's clockwise) + 3 * row. */
-public class BlastDoorBlock extends BaseEntityBlock {
-    public static final MapCodec<BlastDoorBlock> CODEC = simpleCodec(BlastDoorBlock::new);
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+/** Airtight door, 1x2 or 3x3. part = column (along FACING's clockwise side) + width * row. */
+public class BlastDoorBlock extends MultiBlock {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 8);
-    static final int MASTER = 1;
 
-    public BlastDoorBlock(Properties properties) {
+    final int width, height;
+
+    public BlastDoorBlock(Properties properties, int width, int height) {
         super(properties);
+        this.width = width;
+        this.height = height;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OPEN, false)
-                .setValue(PART, MASTER));
+                .setValue(PART, width / 2));
     }
 
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
-        return CODEC;
+        return simpleCodec(p -> new BlastDoorBlock(p, width, height));
     }
 
     @Override
@@ -53,63 +47,29 @@ public class BlastDoorBlock extends BaseEntityBlock {
         builder.add(FACING, OPEN, PART);
     }
 
-    static BlockPos partPos(BlockPos master, Direction facing, int part) {
-        return master.relative(facing.getClockWise(), part % 3 - 1).above(part / 3);
-    }
-
-    static BlockPos masterPos(BlockPos pos, BlockState state) {
-        int part = state.getValue(PART);
-        return pos.relative(state.getValue(FACING).getClockWise(), 1 - part % 3).below(part / 3);
+    @Override
+    int parts() {
+        return width * height;
     }
 
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        Level level = context.getLevel();
-        for (int part = 0; part < 9; part++) {
-            BlockPos pos = partPos(context.getClickedPos(), facing, part);
-            if (level.isOutsideBuildHeight(pos) || !level.getWorldBorder().isWithinBounds(pos)
-                    || !level.getBlockState(pos).canBeReplaced(context)) {
-                return null;
-            }
-        }
-        return defaultBlockState().setValue(FACING, facing);
+    int part(BlockState state) {
+        return state.getValue(PART);
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-        if (level.isClientSide) {
-            return;
-        }
-        for (int part = 0; part < 9; part++) {
-            if (part != MASTER) {
-                level.setBlock(partPos(pos, state.getValue(FACING), part), state.setValue(PART, part), 3);
-            }
-        }
+    BlockState withPart(BlockState state, int part) {
+        return state.setValue(PART, part);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour, LevelAccessor level,
-                                     BlockPos pos, BlockPos neighbourPos) {
-        BlockPos master = masterPos(pos, state);
-        for (int part = 0; part < 9; part++) {
-            if (partPos(master, state.getValue(FACING), part).equals(neighbourPos)) {
-                return neighbour.is(this) && neighbour.getValue(PART) == part ? state : Blocks.AIR.defaultBlockState();
-            }
-        }
-        return state;
+    int masterPart() {
+        return width / 2;
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        // In creative no part may drop the item.
-        if (!level.isClientSide && player.isCreative() && state.getValue(PART) != MASTER) {
-            BlockPos master = masterPos(pos, state);
-            if (level.getBlockState(master).is(this)) {
-                level.setBlock(master, Blocks.AIR.defaultBlockState(), 35);
-            }
-        }
-        return super.playerWillDestroy(level, pos, state, player);
+    int[] cell(int part) {
+        return new int[]{part % width, part / width, 0};
     }
 
     @Override
@@ -129,28 +89,30 @@ public class BlastDoorBlock extends BaseEntityBlock {
             return alongX ? Block.box(0, 0, 2, 16, 16, 14) : Block.box(2, 0, 0, 14, 16, 16);
         }
         int part = state.getValue(PART);
-        int column = part % 3;
+        int column = part % width;
+        int jamb = width == 3 ? 4 : 2;
+        Direction left = state.getValue(FACING).getCounterClockWise();
         VoxelShape shape = Shapes.empty();
-        if (column != 1) {
-            // Column 0 lies towards the counter-clockwise side.
-            Direction outer = column == 0 ? state.getValue(FACING).getCounterClockWise()
-                    : state.getValue(FACING).getClockWise();
-            shape = switch (outer) {
-                case WEST -> Block.box(0, 0, 2, 4, 16, 14);
-                case EAST -> Block.box(12, 0, 2, 16, 16, 14);
-                case NORTH -> Block.box(2, 0, 0, 14, 16, 4);
-                default -> Block.box(2, 0, 12, 14, 16, 16);
-            };
+        if (column == 0) {
+            shape = Shapes.or(shape, side(left, jamb));
         }
-        if (part / 3 == 2) {
-            shape = Shapes.or(shape, alongX ? Block.box(0, 12, 2, 16, 16, 14) : Block.box(2, 12, 0, 14, 16, 16));
+        if (column == width - 1) {
+            shape = Shapes.or(shape, side(left.getOpposite(), jamb));
+        }
+        if (part / width == height - 1) {
+            shape = Shapes.or(shape, alongX ? Block.box(0, 16 - jamb, 2, 16, 16, 14)
+                    : Block.box(2, 16 - jamb, 0, 14, 16, 16));
         }
         return shape;
     }
 
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.INVISIBLE;
+    private static VoxelShape side(Direction outer, int jamb) {
+        return switch (outer) {
+            case WEST -> Block.box(0, 0, 2, jamb, 16, 14);
+            case EAST -> Block.box(16 - jamb, 0, 2, 16, 16, 14);
+            case NORTH -> Block.box(2, 0, 0, 14, 16, jamb);
+            default -> Block.box(2, 0, 16 - jamb, 14, 16, 16);
+        };
     }
 
     @Override
@@ -160,7 +122,7 @@ public class BlastDoorBlock extends BaseEntityBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide || state.getValue(PART) != MASTER) {
+        if (level.isClientSide || state.getValue(PART) != width / 2) {
             return null;
         }
         return createTickerHelper(type, IndustrialMod.BLAST_DOOR_ENTITY.get(), BlastDoorBlockEntity::serverTick);

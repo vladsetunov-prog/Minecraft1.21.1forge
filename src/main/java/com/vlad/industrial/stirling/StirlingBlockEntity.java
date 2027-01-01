@@ -52,9 +52,6 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -194,10 +191,8 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
     private LazyOptional<IEnergyStorage> energyCap = LazyOptional.of(() -> output);
     private LazyOptional<IItemHandler> itemCap = LazyOptional.of(() -> new InvWrapper(fuelInput));
 
-    private record Receiver(BlockPos pos, Direction side) {
-    }
-
-    private List<Receiver> receivers = List.of();
+    private List<com.vlad.industrial.PowerNetwork.Receiver> receivers = List.of();
+    private boolean airless;
 
     public StirlingBlockEntity(BlockPos pos, BlockState state) {
         super(IndustrialMod.STIRLING_ENTITY.get(), pos, state);
@@ -261,11 +256,19 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
     private void tickServer(Level level, BlockPos pos, BlockState state) {
         fillTank(level, pos);
         boolean changed = false;
-        if (burnLeft > 0) {
+        if (level.getGameTime() % 20 == 0) {
+            airless = false;
+            for (int part = 0; part < 12; part++) {
+                airless |= com.vlad.industrial.SmokeSystem.airless((net.minecraft.server.level.ServerLevel) level,
+                        StirlingBlock.partPos(pos, state.getValue(StirlingBlock.FACING), part));
+            }
+        }
+        // Without oxygen the fire is out; the rest of the fuel waits.
+        if (burnLeft > 0 && !airless) {
             burnLeft--;
             changed = true;
         }
-        if (burnLeft == 0 && energy < CAPACITY) {
+        if (burnLeft == 0 && energy < CAPACITY && !airless) {
             ItemStack fuel = items.getItem(FUEL);
             int time = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
             if (time > 0) {
@@ -279,7 +282,7 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
             }
         }
 
-        boolean burning = burnLeft > 0;
+        boolean burning = burnLeft > 0 && !airless;
         int target = burning ? (water > 0 ? 580 : 760) : AMBIENT;
         if (level.getGameTime() % 2 == 0 && temperature != target) {
             temperature += Integer.signum(target - temperature);
@@ -356,104 +359,19 @@ public class StirlingBlockEntity extends BlockEntity implements MenuProvider, Ge
         });
     }
 
-    /** Machines touching any face of the engine, directly or through cables. Refreshed once a second. */
-    private List<Receiver> findReceivers(Level level, BlockPos master, Direction facing) {
-        List<Receiver> found = new ArrayList<>();
-        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
-        Set<BlockPos> seen = new HashSet<>();
+    private List<com.vlad.industrial.PowerNetwork.Receiver> findReceivers(Level level, BlockPos master, Direction facing) {
         Set<BlockPos> own = new HashSet<>();
         for (int part = 0; part < 12; part++) {
             own.add(StirlingBlock.partPos(master, facing, part));
         }
-        for (BlockPos part : own) {
-            for (Direction out : Direction.values()) {
-                BlockPos next = part.relative(out);
-                if (own.contains(next) || !level.isLoaded(next) || CutData.isCut(level, part, out)) {
-                    continue;
-                }
-                Block block = level.getBlockState(next).getBlock();
-                if (block instanceof CableBlock) {
-                    if (!CutData.isCut(level, next, out.getOpposite()) && seen.add(next)) {
-                        queue.add(next);
-                    }
-                } else if (seen.add(next)) {
-                    found.add(new Receiver(next, out.getOpposite()));
-                    if (block instanceof ElectricPortBlock) {
-                        queue.add(next);
-                    }
-                }
-            }
-        }
-        while (!queue.isEmpty() && seen.size() <= 256) {
-            BlockPos node = queue.poll();
-            BlockState here = level.getBlockState(node);
-            boolean port = here.getBlock() instanceof ElectricPortBlock;
-            for (Direction direction : Direction.values()) {
-                BlockPos next = node.relative(direction);
-                if (!level.isLoaded(next)) {
-                    continue;
-                }
-                BlockState there = level.getBlockState(next);
-                if (port) {
-                    // A port passes power to everything it touches.
-                    if (there.getBlock() instanceof CableBlock) {
-                        if (there.getValue(LinkedBlock.LINKS.get(direction.getOpposite())) != LinkedBlock.Link.NONE
-                                && seen.add(next)) {
-                            queue.add(next);
-                        }
-                        continue;
-                    }
-                } else {
-                    LinkedBlock.Link link = here.getValue(LinkedBlock.LINKS.get(direction));
-                    if (link == LinkedBlock.Link.NONE) {
-                        continue;
-                    }
-                    if (link == LinkedBlock.Link.PIPE) {
-                        if (there.getBlock() instanceof CableBlock && seen.add(next)) {
-                            queue.add(next);
-                        }
-                        continue;
-                    }
-                }
-                if (there.getBlock() instanceof StirlingBlock) {
-                    continue;
-                }
-                if (there.getBlock() instanceof ElectricPortBlock) {
-                    if (seen.add(next)) {
-                        queue.add(next);
-                        found.add(new Receiver(next, direction.getOpposite()));
-                    }
-                } else {
-                    found.add(new Receiver(next, direction.getOpposite()));
-                }
-            }
-        }
-        // Lamps and detectors need very little, so they are served before batteries and machines.
-        found.sort(Comparator.comparing(
-                receiver -> !(level.getBlockState(receiver.pos()).getBlock() instanceof DeviceBlock)));
-        return found;
+        return com.vlad.industrial.PowerNetwork.find(level, own);
     }
 
     private void push(Level level) {
-        int budget = Math.min(energy, TRANSFER);
-        for (Receiver receiver : receivers) {
-            if (budget <= 0) {
-                return;
-            }
-            if (!level.isLoaded(receiver.pos())) {
-                continue;
-            }
-            BlockEntity entity = level.getBlockEntity(receiver.pos());
-            if (entity == null || entity instanceof StirlingBlockEntity) {
-                continue;
-            }
-            IEnergyStorage storage = entity.getCapability(ForgeCapabilities.ENERGY, receiver.side()).orElse(null);
-            if (storage != null && storage.canReceive()) {
-                int moved = storage.receiveEnergy(budget, false);
-                budget -= moved;
-                energy -= moved;
-                setChanged();
-            }
+        int moved = com.vlad.industrial.PowerNetwork.push(level, receivers, Math.min(energy, TRANSFER));
+        if (moved > 0) {
+            energy -= moved;
+            setChanged();
         }
     }
 

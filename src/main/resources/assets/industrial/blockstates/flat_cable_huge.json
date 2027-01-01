@@ -1,0 +1,2506 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "down",
+    "style": "0"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_core_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_core_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_core_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_away_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_away_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_away_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_north_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_south_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_west_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_down_east_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_core_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_core_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_core_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_away_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_away_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_away_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_north_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_south_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_west_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_up_east_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_core_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_core_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_core_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_away_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_away_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_away_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_down_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_up_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_west_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_north_east_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_core_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_core_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_core_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_away_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_away_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_away_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_down_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_up_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_west_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_south_east_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_core_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_core_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_core_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_away_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_away_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_away_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_down_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_up_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_north_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_west_south_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_core_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_core_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_core_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_away_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_away_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "away": "true"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_away_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s0": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s0": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s0": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_down_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s1": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s1": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s1": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_up_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s2": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s2": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s2": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_north_climb_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_flat_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_flat_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s3": "flat"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_flat_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_wrap_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_wrap_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s3": "wrap"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_wrap_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_climb_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_climb_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s3": "climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_huge_east_south_climb_2"
+   }
+  }
+ ]
+}

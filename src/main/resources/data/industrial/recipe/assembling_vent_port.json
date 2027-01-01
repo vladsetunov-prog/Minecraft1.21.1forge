@@ -1,0 +1,23 @@
+{
+ "type": "industrial:assembling",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "industrial:steel_ingot"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:iron_bars"
+   },
+   "count": 4
+  }
+ ],
+ "result": {
+  "id": "industrial:vent_port",
+  "count": 1
+ },
+ "time": 200,
+ "energy_per_tick": 20
+}

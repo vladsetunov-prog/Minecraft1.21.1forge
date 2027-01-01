@@ -1,0 +1,23 @@
+{
+ "type": "industrial:assembling",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "industrial:steel_ingot"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:chain"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "industrial:handcuffs",
+  "count": 1
+ },
+ "time": 120,
+ "energy_per_tick": 20
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "industrial:block/flat_cable_thick_east_down_climb",
+ "textures": {
+  "t": "industrial:block/cable_thick_2"
+ }
+}
