@@ -3,6 +3,7 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -12,10 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.12.1
-      - name: Inspect compile classpath
-        run: gradle dependencies --configuration compileClasspath
-      - name: Build mod
-        run: gradle build --stacktrace
+      - name: Build mod without stale build cache
+        run: gradle clean build --no-build-cache --refresh-dependencies --stacktrace --info
       - uses: actions/upload-artifact@v4
         with:
           name: industrial-jar
