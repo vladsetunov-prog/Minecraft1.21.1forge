@@ -12,7 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.12.1
-      - run: gradle build --stacktrace
+      - name: Inspect compile classpath
+        run: gradle dependencies --configuration compileClasspath
+      - name: Build mod
+        run: gradle build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: industrial-jar
