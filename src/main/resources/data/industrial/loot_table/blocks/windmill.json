@@ -11,6 +11,13 @@
    ],
    "conditions": [
     {
+     "condition": "minecraft:block_state_property",
+     "block": "industrial:windmill",
+     "properties": {
+      "part": "4"
+     }
+    },
+    {
      "condition": "minecraft:survives_explosion"
     }
    ]

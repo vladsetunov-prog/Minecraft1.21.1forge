@@ -1,5 +1,8 @@
 package com.vlad.industrial;
 
+import java.util.WeakHashMap;
+import java.util.Map;
+import java.util.Collections;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -31,9 +34,15 @@ public record AssemblingRecipe(List<Cost> costs, ItemStack result, int ticks, in
 
     /** In the same order on the server and the client, so that an index means the same on both. */
     public static List<RecipeHolder<AssemblingRecipe>> all(Level level) {
-        return level.getRecipeManager().getAllRecipesFor(IndustrialMod.ASSEMBLING.get()).stream()
-                .sorted(Comparator.comparing((RecipeHolder<AssemblingRecipe> r) -> r.id().toString())).toList();
+        // The collection is replaced on every reload, which drops the old entry.
+        return CACHE.computeIfAbsent(level.getRecipeManager().getRecipes(), key ->
+                level.getRecipeManager().getAllRecipesFor(IndustrialMod.ASSEMBLING.get()).stream()
+                        .sorted(Comparator.comparing((RecipeHolder<AssemblingRecipe> r) -> r.id().toString()))
+                        .toList());
     }
+
+    private static final Map<Object, List<RecipeHolder<AssemblingRecipe>>> CACHE =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {

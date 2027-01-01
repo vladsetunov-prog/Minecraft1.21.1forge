@@ -15,9 +15,6 @@ import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
-import software.bernie.geckolib.animation.AnimationController;
-import software.bernie.geckolib.animation.PlayState;
-import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
@@ -39,7 +36,6 @@ import net.minecraftforge.energy.IEnergyStorage;
 
 public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity {
     public static final int INPUTS = 6, OUTPUT = 6, UPGRADE = 7, SIZE = 8, CAPACITY = 40_000;
-    private static final RawAnimation WORK = RawAnimation.begin().thenLoop("work");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final SimpleContainer items = new SimpleContainer(SIZE) {
@@ -60,6 +56,17 @@ public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, G
     /** The player pressed Print. */
     private boolean ordered;
     private boolean working;
+    private int idle;
+    /** Finished items so far: the client plays its finale when this grows. */
+    private int done;
+    private int syncedProgress, sinceSync;
+    private float rate;
+
+    /** Client side picture of the machine, filled from the update tag. */
+    private int seenDone = -1;
+    private long syncTime, doneTime = -1000;
+    private String doneId = "";
+    private boolean chime;
     /** Keeps printing while there is material. */
     private boolean repeat = true;
 
@@ -151,6 +158,7 @@ public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, G
             return false;
         }
         setChanged();
+        sync();
         return true;
     }
 
@@ -221,14 +229,63 @@ public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, G
                     out.grow(plan.result().getCount());
                 }
                 machine.progress = 0;
+                machine.done++;
                 machine.ordered = machine.repeat;
             }
             machine.setChanged();
         }
-        if (now != machine.working) {
+        machine.idle = now ? 0 : machine.idle + 1;
+        // Stays "working" through short gaps in the power supply.
+        boolean changed = now != machine.working && (now || machine.idle > 40);
+        if (changed) {
             machine.working = now;
-            level.sendBlockUpdated(pos, state, state, 3);
         }
+        machine.sinceSync++;
+        if (changed || machine.working && machine.sinceSync >= 20 || machine.progress < machine.syncedProgress) {
+            machine.sync();
+        }
+    }
+
+    private void sync() {
+        // Progress per tick as it really went, so that a weak power supply does not make the picture jump.
+        rate = sinceSync > 0 && progress > syncedProgress ? (progress - syncedProgress) / (float) sinceSync
+                : working ? speed() : 0;
+        syncedProgress = progress;
+        sinceSync = 0;
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    /** Client: how far the print is, smoothly between two updates. */
+    public float shownProgress(float partialTick) {
+        if (!working) {
+            return progress;
+        }
+        float ticks = Math.min(20, level.getGameTime() - syncTime + partialTick);
+        return progress + rate * ticks;
+    }
+
+    public String shownRecipe() {
+        return selected;
+    }
+
+    public boolean isPrinting() {
+        return working;
+    }
+
+    /** Client: ticks since the last item was finished. */
+    public float sinceDone(float partialTick) {
+        return level.getGameTime() - doneTime + partialTick;
+    }
+
+    /** True once after each finished item. */
+    boolean takeChime() {
+        boolean now = chime;
+        chime = false;
+        return now;
+    }
+
+    public String doneRecipe() {
+        return doneId;
     }
 
     /** Pipes and hoppers: materials of the chosen blueprint go in, products come out. */
@@ -320,12 +377,32 @@ public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, G
         repeat = !tag.contains("Repeat") || tag.getBoolean("Repeat");
         ordered = tag.getBoolean("Ordered");
         working = tag.getBoolean("Working");
+        if (tag.contains("Done")) {
+            rate = tag.getFloat("Rate");
+            int now = tag.getInt("Done");
+            if (level != null) {
+                syncTime = level.getGameTime();
+                if (seenDone >= 0 && now > seenDone) {
+                    doneTime = syncTime;
+                    doneId = selected;
+                    chime = true;
+                }
+            }
+            seenDone = now;
+        }
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("Working", working);
+        // Before the first click nothing is stored, but the first blueprint is the one being printed.
+        var all = level == null ? java.util.List.<net.minecraft.world.item.crafting.RecipeHolder<AssemblingRecipe>>of()
+                : AssemblingRecipe.all(level);
+        tag.putString("Selected", all.isEmpty() ? selected : all.get(index()).id().toString());
+        tag.putInt("Progress", progress);
+        tag.putInt("Done", done);
+        tag.putFloat("Rate", rate);
         return tag;
     }
 
@@ -368,8 +445,7 @@ public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, G
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "print", 5,
-                animation -> working ? animation.setAndContinue(WORK) : PlayState.STOP));
+        // The moving parts are drawn by AssemblerRenderer, from the real progress.
     }
 
     @Override

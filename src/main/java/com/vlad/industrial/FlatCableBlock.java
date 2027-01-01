@@ -54,6 +54,8 @@ public class FlatCableBlock extends Block implements PowerWire {
     public static final EnumProperty<Arm>[] ARMS = new EnumProperty[]{EnumProperty.create("s0", Arm.class),
             EnumProperty.create("s1", Arm.class), EnumProperty.create("s2", Arm.class),
             EnumProperty.create("s3", Arm.class)};
+    /** Shapes by surface and drawn arms, shared by all states that look alike. */
+    private final VoxelShape[] shapes = new VoxelShape[6 * 32];
     private final double radius;
     private final Supplier<ItemStack> item;
 
@@ -211,6 +213,13 @@ public class FlatCableBlock extends Block implements PowerWire {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Direction face = state.getValue(FACE);
+        int key = face.ordinal() * 32 + (state.getValue(AWAY) ? 16 : 0);
+        for (int i = 0; i < 4; i++) {
+            key |= state.getValue(ARMS[i]) != Arm.NONE ? 1 << i : 0;
+        }
+        if (shapes[key] != null) {
+            return shapes[key];
+        }
         VoxelShape shape = box(face, null);
         List<Direction> sides = sides(face);
         for (int i = 0; i < 4; i++) {
@@ -221,7 +230,7 @@ public class FlatCableBlock extends Block implements PowerWire {
         if (state.getValue(AWAY)) {
             shape = Shapes.or(shape, box(face, face.getOpposite()));
         }
-        return shape;
+        return shapes[key] = shape;
     }
 
     private VoxelShape box(Direction face, Direction arm) {

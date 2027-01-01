@@ -28,4 +28,8 @@ final class DetectorSounds {
         PLAYING.put(pos.immutable(), sound);
         sounds.play(sound);
     }
+
+    static void clear() {
+        PLAYING.clear();
+    }
 }
