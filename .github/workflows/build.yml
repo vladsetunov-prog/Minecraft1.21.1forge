@@ -14,7 +14,17 @@ jobs:
         with:
           gradle-version: 8.12.1
       - name: Build mod without stale build cache
-        run: gradle clean build --no-build-cache --refresh-dependencies --stacktrace --info
+        run: gradle clean build --no-build-cache --refresh-dependencies --stacktrace
+      - name: Verify oxygen mixin is packaged
+        shell: bash
+        run: |
+          set -euo pipefail
+          JAR="$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$JAR"
+          jar tf "$JAR" | grep -qx 'com/vlad/industrial/mixin/FurnaceOxygenMixin.class'
+          jar tf "$JAR" | grep -qx 'industrial.mixins.json'
+          unzip -p "$JAR" META-INF/MANIFEST.MF | tr -d '\r' | grep -q '^MixinConfigs: industrial.mixins.json$'
+          echo "Verified: FurnaceOxygenMixin.class and industrial.mixins.json are inside $JAR"
       - uses: actions/upload-artifact@v4
         with:
           name: industrial-jar
