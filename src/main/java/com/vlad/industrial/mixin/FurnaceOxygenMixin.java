@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Vanilla furnaces, smokers and blast furnaces stop without oxygen. */
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class FurnaceOxygenMixin {
-    @Inject(method = "serverTick", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "serverTick", at = @At("HEAD"), cancellable = true, remap = false)
     private static void industrial$needsAir(Level level, BlockPos pos, BlockState state,
                                             AbstractFurnaceBlockEntity furnace, CallbackInfo info) {
         if (level instanceof ServerLevel server && SmokeSystem.airless(server, pos)) {
