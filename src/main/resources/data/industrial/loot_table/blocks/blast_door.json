@@ -11,6 +11,13 @@
    ],
    "conditions": [
     {
+     "condition": "minecraft:block_state_property",
+     "block": "industrial:blast_door",
+     "properties": {
+      "part": "0"
+     }
+    },
+    {
      "condition": "minecraft:survives_explosion"
     }
    ]

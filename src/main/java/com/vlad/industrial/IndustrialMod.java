@@ -235,6 +235,8 @@ public class IndustrialMod {
     }
 
     public static final RegistryObject<SoundEvent> BLAST_DOOR_SOUND = sound("block.blast_door");
+    public static final RegistryObject<SoundEvent> PRINTER_SOUND = sound("block.printer");
+    public static final RegistryObject<SoundEvent> PRINTER_DONE_SOUND = sound("block.printer_done");
     public static final RegistryObject<SoundEvent> SMALL_DOOR_SOUND = sound("block.blast_door_small");
     public static final RegistryObject<Block> BLAST_DOOR_LARGE = BLOCKS.register("blast_door_large",
             () -> new BlastDoorBlock(doorProperties(), 3, 3));

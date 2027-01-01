@@ -39,7 +39,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(IndustrialMod.STIRLING_ENTITY.get(), context -> new StirlingRenderer());
         event.registerBlockEntityRenderer(IndustrialMod.BLAST_DOOR_ENTITY.get(), context -> new DoorRenderers());
         event.registerBlockEntityRenderer(IndustrialMod.WINDMILL_ENTITY.get(), context -> new MachineRenderer<>("windmill"));
-        event.registerBlockEntityRenderer(IndustrialMod.ASSEMBLER_ENTITY.get(), context -> new MachineRenderer<>("assembler"));
+        event.registerBlockEntityRenderer(IndustrialMod.ASSEMBLER_ENTITY.get(), context -> new AssemblerRenderer());
     }
 
     @SubscribeEvent
@@ -48,6 +48,24 @@ public final class ClientSetup {
                 IndustrialMod.CAMO_EXHAUST.get().getStateDefinition().getPossibleStates());
         camouflaged.addAll(IndustrialMod.ELECTRIC_PORT.get().getStateDefinition().getPossibleStates());
         camouflaged.addAll(IndustrialMod.VENT_PORT.get().getStateDefinition().getPossibleStates());
+        // A multipart model picks its parts from the state it is asked about, so all states of a cable or
+        // pipe can share one instance. The thousands of duplicates are then garbage collected.
+        for (var block : net.minecraftforge.registries.ForgeRegistries.BLOCKS) {
+            if (!(block instanceof LinkedBlock || block instanceof FlatCableBlock)) {
+                continue;
+            }
+            BakedModel shared = null;
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
+                BakedModel model = event.getModels().get(location);
+                if (model instanceof net.minecraft.client.resources.model.MultiPartBakedModel) {
+                    if (shared == null) {
+                        shared = model;
+                    }
+                    event.getModels().put(location, shared);
+                }
+            }
+        }
         for (BlockState state : camouflaged) {
             ModelResourceLocation location = BlockModelShaper.stateToModelLocation(state);
             BakedModel model = event.getModels().get(location);

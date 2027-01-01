@@ -48,7 +48,7 @@ public abstract class LinkedBlock extends Block {
     }
 
     private final double radius;
-    private final Map<BlockState, VoxelShape> shapes = new ConcurrentHashMap<>();
+    private final VoxelShape[] shapes = new VoxelShape[64];
 
     protected LinkedBlock(Properties properties, double radius) {
         super(properties);
@@ -95,7 +95,17 @@ public abstract class LinkedBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return shapes.computeIfAbsent(state, this::buildShape);
+        int mask = 0;
+        for (Direction d : Direction.values()) {
+            if (state.getValue(LINKS.get(d)) != Link.NONE) {
+                mask |= 1 << d.ordinal();
+            }
+        }
+        VoxelShape shape = shapes[mask];
+        if (shape == null) {
+            shapes[mask] = shape = buildShape(state);
+        }
+        return shape;
     }
 
     private VoxelShape buildShape(BlockState state) {

@@ -85,8 +85,12 @@ public class AssemblerBlock extends MultiBlock {
 
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide || state.getValue(PART) != 0) {
+        if (state.getValue(PART) != 0) {
             return null;
+        }
+        if (level.isClientSide) {
+            return createTickerHelper(type, IndustrialMod.ASSEMBLER_ENTITY.get(),
+                    (world, pos, s, machine) -> PrinterSounds.tick(machine));
         }
         return createTickerHelper(type, IndustrialMod.ASSEMBLER_ENTITY.get(), AssemblerBlockEntity::serverTick);
     }

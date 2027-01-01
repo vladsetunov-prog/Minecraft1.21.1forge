@@ -1,5 +1,6 @@
 package com.vlad.industrial;
 
+import net.minecraft.world.phys.shapes.VoxelShape;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -29,6 +30,8 @@ public final class SootRenderer {
             "textures/misc/soot.png");
     private static final Map<Long, SootPacket> CHUNKS = new HashMap<>();
 
+    private static final Map<VoxelShape, List<AABB>> BOXES = new java.util.WeakHashMap<>();
+
     private SootRenderer() {
     }
 
@@ -43,6 +46,7 @@ public final class SootRenderer {
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
         CHUNKS.clear();
+        BOXES.clear();
     }
 
     @SubscribeEvent
@@ -60,14 +64,17 @@ public final class SootRenderer {
         poses.translate(-camera.x, -camera.y, -camera.z);
         for (SootPacket chunk : CHUNKS.values()) {
             for (int i = 0; i < chunk.positions().length; i++) {
-                BlockPos pos = BlockPos.of(chunk.positions()[i]);
-                if (pos.distToCenterSqr(camera) > 48 * 48) {
+                long packed = chunk.positions()[i];
+                double dx = BlockPos.getX(packed) + 0.5 - camera.x, dy = BlockPos.getY(packed) + 0.5 - camera.y,
+                        dz = BlockPos.getZ(packed) + 0.5 - camera.z;
+                if (dx * dx + dy * dy + dz * dz > 48 * 48) {
                     continue;
                 }
+                BlockPos pos = BlockPos.of(packed);
                 BlockState state = level.getBlockState(pos);
                 List<AABB> boxes = SootBoxes.of(state);
                 if (boxes == null) {
-                    boxes = state.getShape(level, pos).toAabbs();
+                    boxes = BOXES.computeIfAbsent(state.getShape(level, pos), shape -> shape.toAabbs());
                 }
                 for (Direction face : Direction.values()) {
                     if ((chunk.masks()[i] & 1 << face.ordinal()) == 0) {

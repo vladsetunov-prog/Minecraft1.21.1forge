@@ -1,5 +1,7 @@
 package com.vlad.industrial;
 
+import net.minecraft.world.level.chunk.LevelChunkSection;
+import net.minecraft.core.SectionPos;
 import com.vlad.industrial.stirling.StirlingBlock;
 import com.vlad.industrial.stirling.StirlingBlockEntity;
 import net.minecraft.core.BlockPos;
@@ -92,6 +94,8 @@ public final class SmokeSystem {
         double density;
         /** Oxygen, 0..100 percent. */
         double air = 100;
+        /** No oxygen: starts below 5 percent and ends at 10, so flames do not flicker. */
+        boolean dead;
         final List<BlockPos> vents = new ArrayList<>();
         /** Lower halves of two block tall glass, for villagers. */
         final List<BlockPos> glass = new ArrayList<>();
@@ -125,6 +129,7 @@ public final class SmokeSystem {
         /** Smoke waiting for its room to be filled. */
         final Map<BlockPos, Double> pending = new HashMap<>();
         Fill fill;
+        boolean anyDead;
         /** Oxygen of rooms from before the last restart, by one of their cells. */
         Map<BlockPos, Double> saved;
         /** Cells recently found to be open to the sky: torches there are not checked again for a while. */
@@ -140,6 +145,7 @@ public final class SmokeSystem {
 
     private static final Map<ServerLevel, World> WORLDS = new HashMap<>();
     private static final Map<UUID, Lungs> LUNGS = new HashMap<>();
+
     private static int ticks;
     private static int seconds;
 
@@ -187,7 +193,10 @@ public final class SmokeSystem {
                     breathe(level, player, world);
                 }
                 Map<BlockPos, Double> store = new HashMap<>(world.saved);
+                world.anyDead = false;
                 for (Room room : world.rooms) {
+                    room.dead = !room.leaking && room.air < (room.dead ? 10 : 5);
+                    world.anyDead |= room.dead;
                     if (room.air < 99 && !room.leaking && !room.cells.isEmpty()) {
                         store.put(room.cells.iterator().next(), room.air);
                     }
@@ -315,11 +324,11 @@ public final class SmokeSystem {
     /** True if this block, or the air touching it, is in a room without oxygen. */
     public static boolean airless(ServerLevel level, BlockPos pos) {
         World world = WORLDS.get(level);
-        if (world == null) {
+        if (world == null || !world.anyDead) {
             return false;
         }
         for (Room room : world.rooms) {
-            if (room.air >= 5 || room.leaking) {
+            if (!room.dead) {
                 continue;
             }
             if (room.cells.contains(pos)) {
@@ -368,27 +377,37 @@ public final class SmokeSystem {
 
     /** Flames near players. They are not block entities, so the area is scanned. */
     private static void flames(ServerLevel level, World world) {
-        Set<BlockPos> seen = new HashSet<>();
         Map<Room, int[]> found = new HashMap<>();
         List<BlockPos> dying = new ArrayList<>();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        Set<SectionPos> sections = new HashSet<>();
         for (ServerPlayer player : level.players()) {
             BlockPos at = player.blockPosition();
-            for (int x = at.getX() - 12; x <= at.getX() + 12; x++) {
-                for (int z = at.getZ() - 12; z <= at.getZ() + 12; z++) {
-                    LevelChunk chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
-                    if (chunk == null) {
-                        continue;
-                    }
-                    for (int y = at.getY() - 6; y <= at.getY() + 6; y++) {
-                        BlockState state = chunk.getBlockState(pos.set(x, y, z));
-                        int use = flame(state);
-                        if (use == 0 || !seen.add(pos.immutable())) {
-                            continue;
-                        }
+            SectionPos.betweenClosedStream(at.getX() - 12 >> 4, at.getY() - 6 >> 4, at.getZ() - 12 >> 4,
+                    at.getX() + 12 >> 4, at.getY() + 6 >> 4, at.getZ() + 12 >> 4).forEach(sections::add);
+        }
+        for (SectionPos section : sections) {
+            LevelChunk chunk = level.getChunkSource().getChunkNow(section.x(), section.z());
+            if (chunk == null || section.y() < level.getMinSection() || section.y() >= level.getMaxSection()) {
+                continue;
+            }
+            LevelChunkSection blocks = chunk.getSection(chunk.getSectionIndexFromSectionY(section.y()));
+            // Most sections are ruled out here by their palette, without looking at a single block.
+            if (!blocks.maybeHas(state -> flame(state) != 0)) {
+                continue;
+            }
+            for (int i = 0; i < 4096; i++) {
+                BlockState state = blocks.getBlockState(i & 15, i >> 8, i >> 4 & 15);
+                int use = flame(state);
+                if (use == 0) {
+                    continue;
+                }
+                int x = section.minBlockX() + (i & 15), y = section.minBlockY() + (i >> 8),
+                        z = section.minBlockZ() + (i >> 4 & 15);
+                pos.set(x, y, z);
                         Room room = roomAt(world, pos);
                         if (room != null) {
-                            if (room.air < 5 && !room.leaking) {
+                            if (room.dead) {
                                 dying.add(pos.immutable());
                                 continue;
                             }
@@ -403,8 +422,6 @@ public final class SmokeSystem {
                             world.pending.put(start, state.getBlock() instanceof BaseFireBlock ? 5.0 : 1.0);
                             world.requests.add(start);
                         }
-                    }
-                }
             }
         }
         dying.forEach(p -> extinguish(level, p));
@@ -785,7 +802,7 @@ public final class SmokeSystem {
 
     /** Villagers cough and suffer like players; animals only take slow damage. */
     private static void mobs(ServerLevel level, Room room) {
-        if (room.bounds != null && room.air < 5 && !room.leaking) {
+        if (room.bounds != null && room.dead) {
             for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, room.bounds,
                     e -> e.isAlive() && (e instanceof Animal || e instanceof AbstractVillager))) {
                 if (room.cells.contains(BlockPos.containing(entity.getEyePosition()))) {

@@ -14,7 +14,10 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 public class MachineRenderer<T extends BlockEntity & GeoBlockEntity> extends GeoBlockRenderer<T> {
     public MachineRenderer(String model) {
         super(new DefaultedBlockGeoModel<>(ResourceLocation.fromNamespaceAndPath(IndustrialMod.MODID, model)));
-        addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        // A completely empty glow mask turns the whole model black, so only models with lamps get the layer.
+        if (!model.startsWith("blast_door")) {
+            addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        }
     }
 
     /** Translucent, for the glass of the assembly machine. */
@@ -33,6 +36,21 @@ public class MachineRenderer<T extends BlockEntity & GeoBlockEntity> extends Geo
                        int overlay) {
         if (entity.getBlockState().getBlock() instanceof MultiBlock block
                 && block.part(entity.getBlockState()) == block.masterPart()) {
+            // The master may sit inside a wall: take the brightest light around it.
+            var level = entity.getLevel();
+            if (level != null) {
+                var facing = entity.getBlockState().getValue(MultiBlock.FACING);
+                for (var side : new net.minecraft.core.Direction[]{facing, facing.getOpposite(),
+                        net.minecraft.core.Direction.UP}) {
+                    int other = net.minecraft.client.renderer.LevelRenderer.getLightColor(level,
+                            entity.getBlockPos().relative(side));
+                    light = net.minecraft.client.renderer.LightTexture.pack(
+                            Math.max(net.minecraft.client.renderer.LightTexture.block(light),
+                                    net.minecraft.client.renderer.LightTexture.block(other)),
+                            Math.max(net.minecraft.client.renderer.LightTexture.sky(light),
+                                    net.minecraft.client.renderer.LightTexture.sky(other)));
+                }
+            }
             super.render(entity, partialTick, poses, buffers, light, overlay);
         }
     }
