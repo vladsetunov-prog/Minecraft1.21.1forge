@@ -1,5 +1,6 @@
 package com.vlad.industrial;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -18,7 +19,13 @@ public class CableItem extends BlockItem {
 
     @Override
     protected BlockState getPlacementState(BlockPlaceContext context) {
-        if (context.getPlayer() == null || !context.getPlayer().isShiftKeyDown()) {
+        // On top of an ordinary block the cable is laid flat; on machines and walls it stays a hanging one.
+        // Sneaking turns that around.
+        BlockPos under = context.getClickedPos().relative(context.getClickedFace().getOpposite());
+        boolean floor = context.getClickedFace() == Direction.UP
+                && context.getLevel().getBlockEntity(under) == null
+                && !(context.getLevel().getBlockState(under).getBlock() instanceof CableBlock);
+        if (context.getPlayer() == null || floor == context.getPlayer().isShiftKeyDown()) {
             return super.getPlacementState(context);
         }
         Direction support = context.getClickedFace().getOpposite();

@@ -30,6 +30,6 @@
   "id": "industrial:blast_door_large",
   "count": 1
  },
- "time": 600,
- "energy_per_tick": 60
+ "time": 10800,
+ "energy_per_tick": 3
 }

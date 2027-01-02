@@ -15,8 +15,7 @@ public class BlastDoorRenderer extends GeoBlockRenderer<BlastDoorBlockEntity> {
     @Override
     public void render(BlastDoorBlockEntity door, float partialTick, PoseStack poses,
                        MultiBufferSource buffers, int light, int overlay) {
-        BlastDoorBlock block = (BlastDoorBlock) door.getBlockState().getBlock();
-        if (door.getBlockState().getValue(BlastDoorBlock.PART) == block.masterPart()) {
+        if (door.getBlockState().getValue(BlastDoorBlock.PART) == BlastDoorBlock.MASTER) {
             super.render(door, partialTick, poses, buffers, light, overlay);
         }
     }

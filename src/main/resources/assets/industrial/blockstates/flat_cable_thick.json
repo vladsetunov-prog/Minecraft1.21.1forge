@@ -2501,6 +2501,798 @@
    "apply": {
     "model": "industrial:block/flat_cable_thick_east_south_climb_2"
    }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_north_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_north_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_north_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_north_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_north_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_north_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_south_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_south_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_south_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_south_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_south_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_down_bend_south_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_north_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_north_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_north_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_north_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_north_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_north_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_south_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_south_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_south_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_south_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_south_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_up_bend_south_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_down_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_down_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_down_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_down_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_down_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_down_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_up_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_up_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_up_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_up_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_up_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_north_bend_up_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_down_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_down_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_down_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_down_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_down_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_down_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_up_west_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_up_west_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_up_west_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_up_east_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_up_east_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_south_bend_up_east_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_down_north_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_down_north_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_down_north_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_down_south_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_down_south_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_down_south_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_up_north_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_up_north_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_up_north_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_up_south_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_up_south_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_west_bend_up_south_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_down_north_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_down_north_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_down_north_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_down_south_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_down_south_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s0": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_down_south_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_up_north_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_up_north_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s2": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_up_north_2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "0",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_up_south_0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "1",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_up_south_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "style": "2",
+    "s1": "flat|wrap|climb",
+    "s3": "flat|wrap|climb"
+   },
+   "apply": {
+    "model": "industrial:block/flat_cable_thick_east_bend_up_south_2"
+   }
   }
  ]
 }

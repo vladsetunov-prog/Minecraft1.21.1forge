@@ -11,7 +11,31 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class ElectricLampBlock extends DeviceBlock {
     public ElectricLampBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(POWERED, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(POWERED, false)
+                .setValue(MOUNTED, false));
+    }
+
+    /** Standing on an energy port: drawn with a sealed collar, so that the two look like one fitting. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty MOUNTED =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("mounted");
+
+    @Override
+    protected void createBlockStateDefinition(
+            net.minecraft.world.level.block.state.StateDefinition.Builder<net.minecraft.world.level.block.Block,
+                    BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(MOUNTED);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context) {
+        BlockState state = super.getStateForPlacement(context);
+        if (state == null) {
+            return null;
+        }
+        BlockPos support = context.getClickedPos().relative(state.getValue(FACING).getOpposite());
+        return state.setValue(MOUNTED,
+                context.getLevel().getBlockState(support).getBlock() instanceof ElectricPortBlock);
     }
 
     @Override

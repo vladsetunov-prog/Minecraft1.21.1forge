@@ -95,9 +95,11 @@ public class AssemblerRenderer extends MachineRenderer<AssemblerBlockEntity> {
         float top = BED + height * done;
 
         // The head zigzags over the layer and the gantry rises with it.
-        float swing = printing ? Math.abs((time * 0.17F) % 2 - 1) * 2 - 1 : -1.4F;
+        float phase = PrinterSounds.phase(machine.getBlockPos(), machine.getLevel().getGameTime(), partialTick);
+        int at = (int) phase, next = (at + 1) % PrinterMotion.X.length;
+        float swing = printing ? Mth.lerp(phase - at, PrinterMotion.X[at], PrinterMotion.X[next]) : -1.4F;
         float headX = CX + swing * width / 2;
-        float headZ = CZ + (printing ? Mth.sin(time * 1.9F) * depth * 0.35F : 0);
+        float headZ = CZ + (printing ? Mth.lerp(phase - at, PrinterMotion.Z[at], PrinterMotion.Z[next]) * depth * 0.4F : 0);
         float tip = (done > 0 && !finale ? top : BED + 7) + 1.4F;
 
         VertexConsumer parts = buffers.getBuffer(RenderType.entityCutoutNoCull(PARTS));
@@ -170,7 +172,29 @@ public class AssemblerRenderer extends MachineRenderer<AssemblerBlockEntity> {
             cube(poses, glow, CX - width / 2 - 1, y, CZ - depth / 2 - 1, CX + width / 2 + 1, y + 0.25F,
                     CZ + depth / 2 + 1, 90, 255, 140, (int) (150 * (1 - since / 30F)));
         }
+        // The front glass slides down from the top beam.
+        boolean closed = state.getValue(AssemblerBlock.CLOSED);
+        float[] slide = GLASS.computeIfAbsent(machine, key -> new float[]{closed ? 1 : 0, time});
+        float step = Math.min(1, Math.abs(time - slide[1]) * 0.08F);
+        slide[0] = Mth.clamp(slide[0] + (closed ? step : -step), 0, 1);
+        slide[1] = time;
+        float low = 29 - 14 * Math.max(0.08F, slide[0]);
+        VertexConsumer pane = buffers.getBuffer(RenderType.entityTranslucent(PARTS));
+        glass(poses, pane, -3, low, -7, 19, 29, -6.5F, light);
+        box(poses, buffers.getBuffer(RenderType.entityCutoutNoCull(PARTS)), -3, low - 0.8F, -7.3F, 19, low, -6.4F,
+                16, 16, light);
         poses.popPose();
+    }
+
+    private static final Map<AssemblerBlockEntity, float[]> GLASS = new WeakHashMap<>();
+
+    private static void glass(PoseStack poses, VertexConsumer buffer, float x0, float y0, float z0, float x1,
+                              float y1, float z1, int light) {
+        float[][] corners = {{x0, y0, z0, 0, 1}, {x0, y1, z0, 0, 0}, {x1, y1, z0, 1, 0}, {x1, y0, z0, 1, 1}};
+        for (float[] c : corners) {
+            vertex(poses, buffer, c[0], c[1], c[2], c[3] * 0.5F, (32 + c[4] * 16) / 48F, 255, 255, 255, 255, light,
+                    0, 0, -1);
+        }
     }
 
     private static Shape shape(ItemStack stack, AssemblerBlockEntity machine) {
@@ -270,7 +294,7 @@ public class AssemblerRenderer extends MachineRenderer<AssemblerBlockEntity> {
             for (int i = 0; i < 4; i++) {
                 int c = FACES[f][i];
                 vertex(poses, buffer, (c & 1) != 0 ? x1 : x0, (c & 2) != 0 ? y1 : y0, (c & 4) != 0 ? z1 : z0,
-                        (u + (i == 1 || i == 2 ? 16 : 0)) / 32F, (v + (i >= 2 ? 16 : 0)) / 32F,
+                        (u + (i == 1 || i == 2 ? 16 : 0)) / 32F, (v + (i >= 2 ? 16 : 0)) / 48F,
                         255, 255, 255, 255, light, n[0], n[1], n[2]);
             }
         }

@@ -1,0 +1,6 @@
+{
+ "parent": "industrial:block/flat_cable_huge_west_bend_down_south",
+ "textures": {
+  "t": "industrial:block/cable_huge_2"
+ }
+}

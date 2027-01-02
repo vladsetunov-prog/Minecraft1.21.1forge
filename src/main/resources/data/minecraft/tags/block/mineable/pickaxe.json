@@ -32,6 +32,8 @@
   "industrial:flat_cable_thin",
   "industrial:flat_cable_medium",
   "industrial:flat_cable_thick",
-  "industrial:flat_cable_huge"
+  "industrial:flat_cable_huge",
+  "industrial:item_port",
+  "industrial:vault"
  ]
 }

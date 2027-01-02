@@ -46,6 +46,14 @@ public final class BlackLung {
                 || head instanceof MinerMaskItem;
     }
 
+    /** Breathing the dust of a closed room. A mask keeps it out. */
+    static void inhale(ServerPlayer player) {
+        if (!protectedBy(player)) {
+            CompoundTag data = player.getPersistentData();
+            data.putInt(DUST, data.getInt(DUST) + 1);
+        }
+    }
+
     @SubscribeEvent
     public static void onMine(BlockEvent.BreakEvent event) {
         BlockState state = event.getState();
@@ -56,6 +64,7 @@ public final class BlackLung {
         BlockPos pos = event.getPos();
         level.sendParticles(new DustParticleOptions(new Vector3f(0.05F, 0.05F, 0.05F), 1.8F),
                 pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 40, 0.6, 0.6, 0.6, 0);
+        SmokeSystem.addDust(level, pos, 25);
         for (ServerPlayer player : level.players()) {
             if (player.blockPosition().distSqr(pos) <= 16 && !protectedBy(player)) {
                 CompoundTag data = player.getPersistentData();

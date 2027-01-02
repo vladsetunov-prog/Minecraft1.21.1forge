@@ -60,7 +60,7 @@ public class ItemPipeBlock extends LinkedBlock {
         if (state.getBlock() instanceof ItemPipeBlock) {
             return Link.PIPE;
         }
-        return state.getBlock() instanceof WorldlyContainerHolder || level.getBlockEntity(neighbour) instanceof Container
+        return state.getBlock() instanceof ItemPortBlock || state.getBlock() instanceof WorldlyContainerHolder || level.getBlockEntity(neighbour) instanceof Container
                 ? Link.MACHINE : Link.NONE;
     }
 
@@ -121,8 +121,7 @@ public class ItemPipeBlock extends LinkedBlock {
                         queue.add(next);
                     }
                 } else if (!here.getValue(EXTRACT)) {
-                    Container container = HopperBlockEntity.getContainerAt(level, next);
-                    if (container != null) {
+                    for (Container container : ItemPortBlock.containers(level, next, direction.getOpposite())) {
                         targets.add(new Target(container, direction.getOpposite()));
                     }
                 }
@@ -133,8 +132,7 @@ public class ItemPipeBlock extends LinkedBlock {
             if (state.getValue(LINKS.get(direction)) != Link.MACHINE || targets.isEmpty()) {
                 continue;
             }
-            Container source = HopperBlockEntity.getContainerAt(level, pos.relative(direction));
-            if (source != null) {
+            for (Container source : ItemPortBlock.containers(level, pos.relative(direction), direction.getOpposite())) {
                 budget -= move(source, direction.getOpposite(), targets, budget);
             }
         }
@@ -147,6 +145,10 @@ public class ItemPipeBlock extends LinkedBlock {
         for (int slot : slots) {
             for (Target target : targets) {
                 ItemStack stack = source.getItem(slot);
+                // A port can lead back into the container the items come from.
+                if (target.container() == source) {
+                    continue;
+                }
                 if (total >= budget || stack.isEmpty()) {
                     break;
                 }

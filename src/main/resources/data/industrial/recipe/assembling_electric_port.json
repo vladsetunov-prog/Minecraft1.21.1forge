@@ -24,6 +24,6 @@
   "id": "industrial:electric_port",
   "count": 1
  },
- "time": 160,
- "energy_per_tick": 20
+ "time": 6600,
+ "energy_per_tick": 1
 }

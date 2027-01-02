@@ -18,6 +18,6 @@
   "id": "industrial:vent_port",
   "count": 1
  },
- "time": 200,
- "energy_per_tick": 20
+ "time": 6000,
+ "energy_per_tick": 1
 }

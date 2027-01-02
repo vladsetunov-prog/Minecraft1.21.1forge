@@ -1,0 +1,23 @@
+{
+ "type": "industrial:assembling",
+ "ingredients": [
+  {
+   "ingredient": {
+    "item": "industrial:steel_ingot"
+   },
+   "count": 2
+  },
+  {
+   "ingredient": {
+    "item": "minecraft:hopper"
+   },
+   "count": 1
+  }
+ ],
+ "result": {
+  "id": "industrial:item_port",
+  "count": 1
+ },
+ "time": 6000,
+ "energy_per_tick": 1
+}

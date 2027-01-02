@@ -94,12 +94,16 @@ public final class SmokeSystem {
         double density;
         /** Oxygen, 0..100 percent. */
         double air = 100;
+        /** Coal dust, 0..100. */
+        double dust;
         /** No oxygen: starts below 5 percent and ends at 10, so flames do not flicker. */
         boolean dead;
         final List<BlockPos> vents = new ArrayList<>();
         /** Lower halves of two block tall glass, for villagers. */
         final List<BlockPos> glass = new ArrayList<>();
         int cursor;
+        /** Last second a villager was inside. */
+        int seen = -10;
         boolean dirty;
         boolean leaking;
 
@@ -172,6 +176,11 @@ public final class SmokeSystem {
             }
             verify(level, world);
             fill(level, world);
+            if (ticks % 10 == 0) {
+                for (ServerPlayer player : level.players()) {
+                    report(world, player);
+                }
+            }
             if (ticks % VillagerEscape.PERIOD == 0) {
                 VillagerEscape.tick(level);
             }
@@ -181,6 +190,7 @@ public final class SmokeSystem {
                     world.saved = AirData.get(level).load();
                 }
                 seed(level, world);
+                villagers(level, world);
                 sources(level, world);
                 flames(level, world);
                 for (Room room : new ArrayList<>(world.rooms)) {
@@ -302,6 +312,53 @@ public final class SmokeSystem {
         return leaking;
     }
 
+    /** Called when coal is broken: the dust hangs in the room around that block. */
+    static void addDust(ServerLevel level, BlockPos pos, double amount) {
+        World world = WORLDS.get(level);
+        if (world == null) {
+            return;
+        }
+        for (Direction side : Direction.values()) {
+            Room room = roomAt(world, pos.relative(side));
+            if (room != null) {
+                room.dust = Math.min(100, room.dust + amount * 40 / Math.max(40, room.cells.size()));
+                return;
+            }
+        }
+    }
+
+    /** What the gas detector and the fog on the screen need to know. */
+    private static void report(World world, ServerPlayer player) {
+        Room room = roomAt(world, BlockPos.containing(player.getEyePosition()));
+        int air = room == null || room.leaking ? 100 : (int) Math.ceil(room.air);
+        int smoke = room == null ? 0 : (int) Math.ceil(room.density);
+        int dust = room == null ? 0 : (int) Math.ceil(room.dust);
+        Net.CHANNEL.send(new GasPacket(air, smoke, dust), PacketDistributor.PLAYER.with(player));
+    }
+
+    /** Villagers breathe too, and their rooms are tracked even when no player is inside. */
+    private static void villagers(ServerLevel level, World world) {
+        Set<AbstractVillager> near = new HashSet<>();
+        for (ServerPlayer player : level.players()) {
+            near.addAll(level.getEntitiesOfClass(AbstractVillager.class, player.getBoundingBox().inflate(32, 12, 32),
+                    LivingEntity::isAlive));
+        }
+        for (AbstractVillager villager : near) {
+            BlockPos head = BlockPos.containing(villager.getEyePosition());
+            Room room = roomAt(world, head);
+            if (room != null) {
+                if (!room.leaking) {
+                    consume(room, 6);
+                }
+                room.seen = seconds;
+            } else if (world.fill == null && world.requests.isEmpty() && !world.open.containsKey(head)
+                    && passable(level, head)
+                    && level.getHeight(Heightmap.Types.MOTION_BLOCKING, head.getX(), head.getZ()) > head.getY()) {
+                world.requests.add(head);
+            }
+        }
+    }
+
     /** Smoke level (0..100) of the air at this position. */
     public static double densityAt(ServerLevel level, BlockPos pos) {
         World world = WORLDS.get(level);
@@ -349,13 +406,31 @@ public final class SmokeSystem {
         }
     }
 
+    /** Jets of gas thrown out of the open side of a ventilation port. */
+    private static void blow(ServerLevel level, BlockPos vent, Direction side, boolean smoky) {
+        double x = vent.getX() + 0.5 + side.getStepX() * 0.55;
+        double y = vent.getY() + 0.5 + side.getStepY() * 0.55;
+        double z = vent.getZ() + 0.5 + side.getStepZ() * 0.55;
+        for (int i = 0; i < 24; i++) {
+            // With a count of zero the offsets are the velocity.
+            level.sendParticles(smoky ? (i % 3 == 0 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE)
+                            : ParticleTypes.CLOUD,
+                    x + (level.random.nextDouble() - 0.5) * 0.4, y + (level.random.nextDouble() - 0.5) * 0.4,
+                    z + (level.random.nextDouble() - 0.5) * 0.4, 0,
+                    side.getStepX() + (level.random.nextDouble() - 0.5) * 0.5,
+                    side.getStepY() + (level.random.nextDouble() - 0.5) * 0.5 + 0.15,
+                    side.getStepZ() + (level.random.nextDouble() - 0.5) * 0.5, 0.05 + level.random.nextDouble() * 0.2);
+        }
+        level.playSound(null, vent, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25F, 0.6F);
+    }
+
     /** Oxygen used per second, or 0 if the block holds no flame. */
     private static int flame(BlockState state) {
         if (state.getBlock() instanceof BaseFireBlock) {
             return 10;
         }
         if (state.getBlock() instanceof TorchBlock || state.getBlock() instanceof LanternBlock) {
-            return 2;
+            return  3;
         }
         if (state.getBlock() instanceof CampfireBlock && state.getValue(BlockStateProperties.LIT)) {
             return 6;
@@ -508,6 +583,7 @@ public final class SmokeSystem {
         Room room = new Room(fill.cells, fill.walls);
         double mass = 0;
         double air = 0;
+        double dust = 0;
         long covered = 0;
         List<Room> replaced = new ArrayList<>();
         for (Room old : world.rooms) {
@@ -515,6 +591,7 @@ public final class SmokeSystem {
             if (common > 0) {
                 mass += old.density * common;
                 air += old.air * common;
+                dust += old.dust * common;
                 covered += common;
                 replaced.add(old);
             }
@@ -524,6 +601,7 @@ public final class SmokeSystem {
         room.density = Math.min(100, mass / fill.cells.size() + (waiting == null ? 0 : waiting));
         room.air = Math.min(100, (air + 100.0 * Math.max(0, fill.cells.size() - covered))
                 / Math.max(fill.cells.size(), covered));
+        room.dust = dust / fill.cells.size();
         for (var saved = world.saved.entrySet().iterator(); saved.hasNext();) {
             var entry = saved.next();
             if (fill.cells.contains(entry.getKey())) {
@@ -570,6 +648,7 @@ public final class SmokeSystem {
                     rest.watch.addAll(rest.cells);
                     rest.density = old.density;
                     rest.air = old.air;
+                    rest.dust = old.dust;
                     rest.bounds = old.bounds;
                     rest.dirty = true;
                     world.rooms.add(rest);
@@ -710,21 +789,26 @@ public final class SmokeSystem {
                     // A vent works when another side of it has air outside the room.
                     if (!room.cells.contains(out) && level.isLoaded(out) && passable(level, out)) {
                         working++;
-                        if (room.density > 1) {
-                            level.sendParticles(ParticleTypes.SMOKE, out.getX() + 0.5, out.getY() + 0.5,
-                                    out.getZ() + 0.5, 3, 0.15, 0.15, 0.15, 0.01);
+                        if (room.density > 1 || room.dust > 1 || room.air < 99) {
+                            blow(level, vent, side, room.density > 1 || room.dust > 1);
                         }
                         break;
                     }
                 }
             }
-            room.air = Math.min(100, room.air + 60.0 * working / Math.max(1, room.cells.size()));
-            room.density -= room.density * Math.min(0.08, 0.015 * working);
+            if (working > 0) {
+                room.air = Math.min(100, room.air + 80.0 * working / Math.max(1, room.cells.size()) + 0.3);
+                double share = Math.min(0.45, 0.12 * working);
+                room.density -= room.density * share + working;
+                room.dust -= room.dust * share + working;
+            }
         }
+        room.dust = Math.max(0, room.dust - (room.leaking ? 4 : 0.1));
         room.density = Math.max(0, room.density);
         boolean occupied = level.players().stream()
                 .anyMatch(p -> room.cells.contains(BlockPos.containing(p.getEyePosition())));
-        if (room.density <= 0 && room.air >= 99.5 && (room.leaking || !occupied)) {
+        if (room.density <= 0 && room.dust <= 0 && room.air >= 99.5
+                && (room.leaking || !occupied && seconds - room.seen > 3)) {
             world.rooms.remove(room);
             return;
         }
@@ -853,25 +937,21 @@ public final class SmokeSystem {
                 .max().orElse(0);
         boolean immune = player.isCreative() || player.isSpectator();
         Room around = roomAt(world, head);
-        if (around != null && !around.leaking && !immune && player.isAlive()) {
-            consume(around, 4);
-            if (around.air < 60 && density < 1) {
-                player.displayClientMessage(Component.translatable("message.industrial.oxygen", (int) around.air), true);
-            }
-            if (around.air < 15) {
+        if (around != null && !around.leaking && !player.isSpectator() && player.isAlive()) {
+            consume(around, 6);
+            if (!immune && around.air < 15) {
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 200, 0, false, false, true));
                 if (around.air < 5) {
                     player.hurt(damage(level, AIR_DAMAGE), 2.0F);
                 }
             }
         }
+        if (around != null && !immune && around.dust > 10 && level.random.nextInt(100) < around.dust) {
+            BlackLung.inhale(player);
+        }
         if (player.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof GasMaskItem) {
             // The mask removes the smoke effect, so the client learns the level separately (soot on the lenses).
             Net.CHANNEL.send(new MaskPacket((int) density), PacketDistributor.PLAYER.with(player));
-        }
-        if (player.isAlive() && density >= 1) {
-            player.displayClientMessage(Component.translatable(
-                    immune ? "message.industrial.smoke_immune" : "message.industrial.smoke_level", (int) density), true);
         }
         if (!player.isAlive() || immune) {
             lungs.exposure = 0;

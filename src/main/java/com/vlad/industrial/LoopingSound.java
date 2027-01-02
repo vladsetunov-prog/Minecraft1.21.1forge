@@ -33,8 +33,20 @@ final class LoopingSound extends AbstractTickableSoundInstance {
         return this;
     }
 
+    private java.util.function.Supplier<Float> loudness;
+
+    /** Volume that can change while the sound plays. */
+    LoopingSound loudness(java.util.function.Supplier<Float> supplier) {
+        loudness = supplier;
+        volume = supplier.get();
+        return this;
+    }
+
     @Override
     public void tick() {
+        if (loudness != null) {
+            volume = loudness.get();
+        }
         if (!playing.getAsBoolean()) {
             stop();
         }
