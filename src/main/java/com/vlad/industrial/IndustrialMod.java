@@ -208,9 +208,13 @@ public class IndustrialMod {
             () -> new VentPortBlock(connectorProperties(SoundType.METAL)));
     public static final RegistryObject<Item> VENT_PORT_ITEM = ITEMS.register("vent_port",
             () -> new BlockItem(VENT_PORT.get(), new Item.Properties()));
+    public static final RegistryObject<Block> ITEM_PORT = BLOCKS.register("item_port",
+            () -> new ItemPortBlock(connectorProperties(SoundType.METAL)));
+    public static final RegistryObject<Item> ITEM_PORT_ITEM = ITEMS.register("item_port",
+            () -> new BlockItem(ITEM_PORT.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<CamoBlockEntity>> CAMO_ENTITY = BLOCK_ENTITIES.register(
             "camo_exhaust", () -> BlockEntityType.Builder.of(CamoBlockEntity::new, CAMO_EXHAUST.get(),
-                    ELECTRIC_PORT.get(), VENT_PORT.get()).build(null));
+                    ELECTRIC_PORT.get(), VENT_PORT.get(), ITEM_PORT.get()).build(null));
 
     public static final RegistryObject<Block> ELECTRIC_LAMP = BLOCKS.register("electric_lamp",
             () -> new ElectricLampBlock(deviceProperties(SoundType.LANTERN)
@@ -293,6 +297,16 @@ public class IndustrialMod {
             () -> RecipeType.simple(ResourceLocation.fromNamespaceAndPath(MODID, "assembling")));
     public static final RegistryObject<RecipeSerializer<AssemblingRecipe>> ASSEMBLING_SERIALIZER =
             SERIALIZERS.register("assembling", AssemblingRecipe.Serializer::new);
+    public static final RegistryObject<Item> GAS_DETECTOR = ITEMS.register("gas_detector",
+            () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Block> VAULT = BLOCKS.register("vault",
+            () -> new VaultBlock(machineProperties()));
+    public static final RegistryObject<Item> VAULT_ITEM = ITEMS.register("vault",
+            () -> new BlockItem(VAULT.get(), new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<BlockEntityType<VaultBlockEntity>> VAULT_ENTITY = BLOCK_ENTITIES.register(
+            "vault", () -> BlockEntityType.Builder.of(VaultBlockEntity::new, VAULT.get()).build(null));
+    public static final RegistryObject<MenuType<VaultMenu>> VAULT_MENU = MENUS.register("vault",
+            () -> new MenuType<>(VaultMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final RegistryObject<Item> MINER_MASK = ITEMS.register("miner_mask", MinerMaskItem::new);
     public static final RegistryObject<Item> HANDCUFFS = ITEMS.register("handcuffs",
             () -> new Item(new Item.Properties().stacksTo(16)));
@@ -329,6 +343,9 @@ public class IndustrialMod {
                         output.accept(VENT_PORT_ITEM.get());
                         output.accept(MINER_MASK.get());
                         output.accept(HANDCUFFS.get());
+                        output.accept(GAS_DETECTOR.get());
+                        output.accept(ITEM_PORT_ITEM.get());
+                        output.accept(VAULT_ITEM.get());
                         EXHAUST_ITEMS.forEach(item -> output.accept(item.get()));
                         ITEM_PIPES.forEach(item -> output.accept(item.get()));
                         CABLES.forEach(item -> output.accept(item.get()));

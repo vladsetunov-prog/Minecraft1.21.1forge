@@ -1,0 +1,49 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "#t"
+ },
+ "elements": [
+  {
+   "from": [
+    2.9000000000000004,
+    10.03,
+    2.9000000000000004
+   ],
+   "to": [
+    7.1,
+    15.97,
+    7.1
+   ],
+   "rotation": {
+    "origin": [
+     5,
+     13,
+     5
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "faces": {
+    "down": {
+     "texture": "#t"
+    },
+    "up": {
+     "texture": "#t"
+    },
+    "north": {
+     "texture": "#t"
+    },
+    "south": {
+     "texture": "#t"
+    },
+    "west": {
+     "texture": "#t"
+    },
+    "east": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

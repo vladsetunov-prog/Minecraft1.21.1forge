@@ -1,5 +1,6 @@
 package com.vlad.industrial;
 
+import net.minecraft.world.WorldlyContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -34,7 +35,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.energy.IEnergyStorage;
 
-public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity {
+public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity, WorldlyContainer {
     public static final int INPUTS = 6, OUTPUT = 6, UPGRADE = 7, SIZE = 8, CAPACITY = 40_000;
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
@@ -340,6 +341,76 @@ public class AssemblerBlockEntity extends BlockEntity implements MenuProvider, G
         }
     };
     private LazyOptional<IItemHandler> itemCap = LazyOptional.of(() -> automation);
+
+    private AssemblerBlockEntity master() {
+        if (level != null && getBlockState().getBlock() instanceof MultiBlock block
+                && level.getBlockEntity(block.masterPos(worldPosition, getBlockState())) instanceof AssemblerBlockEntity m) {
+            return m;
+        }
+        return this;
+    }
+
+    @Override
+    public int getContainerSize() {
+        return OUTPUT + 1;
+    }
+
+    @Override
+    public boolean isEmpty() {
+        return master().items.isEmpty();
+    }
+
+    @Override
+    public ItemStack getItem(int slot) {
+        return master().items.getItem(slot);
+    }
+
+    @Override
+    public ItemStack removeItem(int slot, int amount) {
+        return master().items.removeItem(slot, amount);
+    }
+
+    @Override
+    public ItemStack removeItemNoUpdate(int slot) {
+        return master().items.removeItemNoUpdate(slot);
+    }
+
+    @Override
+    public void setItem(int slot, ItemStack stack) {
+        master().items.setItem(slot, stack);
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return master().items.stillValid(player);
+    }
+
+    @Override
+    public void clearContent() {
+        master().items.clearContent();
+    }
+
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return new int[]{0, 1, 2, 3, 4, 5, OUTPUT};
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return canPlaceItem(slot, stack);
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        AssemblerBlockEntity machine = master();
+        AssemblingRecipe plan = level == null ? null : machine.plan();
+        return slot < INPUTS && plan != null && plan.costs().stream().anyMatch(c -> c.ingredient().test(stack));
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return slot == OUTPUT;
+    }
 
     public void dropItems() {
         Containers.dropContents(level, worldPosition, items);

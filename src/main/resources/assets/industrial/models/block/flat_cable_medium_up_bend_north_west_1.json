@@ -1,0 +1,6 @@
+{
+ "parent": "industrial:block/flat_cable_medium_up_bend_north_west",
+ "textures": {
+  "t": "industrial:block/cable_medium_1"
+ }
+}

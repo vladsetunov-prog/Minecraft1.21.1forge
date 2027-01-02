@@ -57,6 +57,12 @@
       13
      ],
      "rotation": 90
+    },
+    "north": {
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
     }
    }
   },
@@ -407,6 +413,38 @@
       2
      ],
      "rotation": 90
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    2.5,
+    -2
+   ],
+   "to": [
+    13.5,
+    13.5,
+    0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
+    },
+    "east": {
+     "texture": "#flange"
+    },
+    "west": {
+     "texture": "#flange"
+    },
+    "up": {
+     "texture": "#flange"
+    },
+    "down": {
+     "texture": "#flange"
     }
    }
   }

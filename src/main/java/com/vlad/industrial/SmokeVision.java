@@ -26,6 +26,8 @@ public final class SmokeVision {
         }
         MobEffectInstance effect = player.getEffect(IndustrialMod.SMOKE_EFFECT.getHolder().orElseThrow());
         float target = effect == null ? 0 : (effect.getAmplifier() + 1) / 10.0F;
+        // The air itself is just as thick for somebody wearing a gas mask.
+        target = Math.max(target, Math.min(1, GasHud.smokeAround()));
         amount += Mth.clamp(target - amount, -0.008F, 0.008F);
     }
 

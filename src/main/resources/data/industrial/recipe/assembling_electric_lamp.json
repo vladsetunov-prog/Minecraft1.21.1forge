@@ -24,6 +24,6 @@
   "id": "industrial:electric_lamp",
   "count": 1
  },
- "time": 120,
- "energy_per_tick": 20
+ "time": 6000,
+ "energy_per_tick": 1
 }

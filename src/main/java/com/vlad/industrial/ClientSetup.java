@@ -31,6 +31,7 @@ public final class ClientSetup {
             MenuScreens.register(IndustrialMod.FURNACE_MENU.get(), FurnaceScreen::new);
             MenuScreens.register(IndustrialMod.STIRLING_MENU.get(), StirlingScreen::new);
             MenuScreens.register(IndustrialMod.ASSEMBLER_MENU.get(), AssemblerScreen::new);
+            MenuScreens.register(IndustrialMod.VAULT_MENU.get(), VaultScreen::new);
         });
     }
 
@@ -40,6 +41,7 @@ public final class ClientSetup {
         event.registerBlockEntityRenderer(IndustrialMod.BLAST_DOOR_ENTITY.get(), context -> new DoorRenderers());
         event.registerBlockEntityRenderer(IndustrialMod.WINDMILL_ENTITY.get(), context -> new MachineRenderer<>("windmill"));
         event.registerBlockEntityRenderer(IndustrialMod.ASSEMBLER_ENTITY.get(), context -> new AssemblerRenderer());
+        event.registerBlockEntityRenderer(IndustrialMod.VAULT_ENTITY.get(), context -> new MachineRenderer<>("vault"));
     }
 
     @SubscribeEvent
@@ -48,6 +50,7 @@ public final class ClientSetup {
                 IndustrialMod.CAMO_EXHAUST.get().getStateDefinition().getPossibleStates());
         camouflaged.addAll(IndustrialMod.ELECTRIC_PORT.get().getStateDefinition().getPossibleStates());
         camouflaged.addAll(IndustrialMod.VENT_PORT.get().getStateDefinition().getPossibleStates());
+        camouflaged.addAll(IndustrialMod.ITEM_PORT.get().getStateDefinition().getPossibleStates());
         // A multipart model picks its parts from the state it is asked about, so all states of a cable or
         // pipe can share one instance. The thousands of duplicates are then garbage collected.
         for (var block : net.minecraftforge.registries.ForgeRegistries.BLOCKS) {
@@ -91,6 +94,6 @@ public final class ClientSetup {
             return -1;
         };
         event.register(color, IndustrialMod.CAMO_EXHAUST.get(), IndustrialMod.ELECTRIC_PORT.get(),
-                IndustrialMod.VENT_PORT.get());
+                IndustrialMod.VENT_PORT.get(), IndustrialMod.ITEM_PORT.get());
     }
 }

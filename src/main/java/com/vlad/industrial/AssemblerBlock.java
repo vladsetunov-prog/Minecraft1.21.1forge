@@ -19,10 +19,13 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 public class AssemblerBlock extends MultiBlock {
     public static final MapCodec<AssemblerBlock> CODEC = simpleCodec(AssemblerBlock::new);
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 7);
+    /** The front glass. */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty CLOSED =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("closed");
 
     public AssemblerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, 0));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(PART, 0).setValue(CLOSED, false));
     }
 
     @Override
@@ -32,7 +35,7 @@ public class AssemblerBlock extends MultiBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, PART);
+        builder.add(FACING, PART, CLOSED);
     }
 
     @Override
@@ -63,6 +66,22 @@ public class AssemblerBlock extends MultiBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                net.minecraft.world.phys.BlockHitResult hit) {
+        // Sneaking with an empty hand slides the front glass.
+        if (player.isShiftKeyDown()) {
+            if (!level.isClientSide) {
+                BlockPos master = masterPos(pos, state);
+                for (int part = 0; part < parts(); part++) {
+                    BlockPos at = partPos(master, state.getValue(FACING), part);
+                    BlockState here = level.getBlockState(at);
+                    if (here.is(this)) {
+                        level.setBlock(at, here.setValue(CLOSED, !state.getValue(CLOSED)), 18);
+                    }
+                }
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.PISTON_EXTEND,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, 1.7F);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && level.getBlockEntity(masterPos(pos, state)) instanceof AssemblerBlockEntity machine) {
             player.openMenu(machine);
         }

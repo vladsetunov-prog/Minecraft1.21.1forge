@@ -24,6 +24,6 @@
   "id": "industrial:smoke_detector",
   "count": 1
  },
- "time": 160,
- "energy_per_tick": 20
+ "time": 7200,
+ "energy_per_tick": 1
 }

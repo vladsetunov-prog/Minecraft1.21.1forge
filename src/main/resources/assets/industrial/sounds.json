@@ -1,94 +1,94 @@
 {
-  "block.furnace_burn": {
-    "subtitle": "subtitles.industrial.furnace_burn",
-    "sounds": [
-      "industrial:block/furnace_burn"
-    ]
-  },
-  "block.pipe_place": {
-    "subtitle": "subtitles.industrial.pipe_place",
-    "sounds": [
-      "industrial:block/pipe_place"
-    ]
-  },
-  "entity.cough": {
-    "subtitle": "subtitles.industrial.cough",
-    "sounds": [
-      "industrial:entity/cough1",
-      "industrial:entity/cough2",
-      "industrial:entity/cough3",
-      "industrial:entity/cough4",
-      "industrial:entity/cough5",
-      "industrial:entity/cough6"
-    ]
-  },
-  "block.stirling_run": {
-    "subtitle": "subtitles.industrial.stirling_run",
-    "sounds": [
-      "industrial:block/stirling_run"
-    ]
-  },
-  "entity.villager_panic": {
-    "subtitle": "subtitles.industrial.villager_panic",
-    "sounds": [
-      "industrial:entity/villager_panic1",
-      "industrial:entity/villager_panic2",
-      "industrial:entity/villager_panic3",
-      "industrial:entity/villager_panic4",
-      "industrial:entity/villager_panic5",
-      "industrial:entity/villager_panic6"
-    ]
-  },
-  "entity.villager_door": {
-    "subtitle": "subtitles.industrial.villager_door",
-    "sounds": [
-      "industrial:entity/villager_door1",
-      "industrial:entity/villager_door2"
-    ]
-  },
-  "item.gas_mask_breath": {
-    "subtitle": "subtitles.industrial.gas_mask_breath",
-    "sounds": [
-      {
-        "name": "industrial:item/gas_mask_breath",
-        "stream": true
-      }
-    ]
-  },
-  "block.smoke_detector": {
-    "subtitle": "subtitles.industrial.smoke_detector",
-    "sounds": [
-      "industrial:block/smoke_detector"
-    ]
-  },
-  "block.blast_door": {
-    "subtitle": "subtitles.industrial.blast_door",
-    "sounds": [
-      "industrial:block/blast_door"
-    ]
-  },
-  "entity.vomit": {
-    "subtitle": "subtitles.industrial.vomit",
-    "sounds": [
-      "industrial:block/vomit"
-    ]
-  },
-  "block.blast_door_small": {
-    "subtitle": "subtitles.industrial.blast_door",
-    "sounds": [
-      "industrial:block/blast_door_small"
-    ]
-  },
-  "block.printer": {
-    "subtitle": "subtitles.industrial.printer",
-    "sounds": [
-      "industrial:block/printer"
-    ]
-  },
-  "block.printer_done": {
-    "subtitle": "subtitles.industrial.printer_done",
-    "sounds": [
-      "industrial:block/printer_done"
-    ]
-  }
+ "block.furnace_burn": {
+  "subtitle": "subtitles.industrial.furnace_burn",
+  "sounds": [
+   "industrial:block/furnace_burn"
+  ]
+ },
+ "block.pipe_place": {
+  "subtitle": "subtitles.industrial.pipe_place",
+  "sounds": [
+   "industrial:block/pipe_place"
+  ]
+ },
+ "entity.cough": {
+  "subtitle": "subtitles.industrial.cough",
+  "sounds": [
+   "industrial:entity/cough1",
+   "industrial:entity/cough2",
+   "industrial:entity/cough3",
+   "industrial:entity/cough4",
+   "industrial:entity/cough5",
+   "industrial:entity/cough6"
+  ]
+ },
+ "block.stirling_run": {
+  "subtitle": "subtitles.industrial.stirling_run",
+  "sounds": [
+   "industrial:block/stirling_run"
+  ]
+ },
+ "entity.villager_panic": {
+  "subtitle": "subtitles.industrial.villager_panic",
+  "sounds": [
+   "industrial:entity/villager_panic1",
+   "industrial:entity/villager_panic2",
+   "industrial:entity/villager_panic3",
+   "industrial:entity/villager_panic4",
+   "industrial:entity/villager_panic5",
+   "industrial:entity/villager_panic6"
+  ]
+ },
+ "entity.villager_door": {
+  "subtitle": "subtitles.industrial.villager_door",
+  "sounds": [
+   "industrial:entity/villager_door1",
+   "industrial:entity/villager_door2"
+  ]
+ },
+ "item.gas_mask_breath": {
+  "subtitle": "subtitles.industrial.gas_mask_breath",
+  "sounds": [
+   {
+    "name": "industrial:item/gas_mask_breath",
+    "stream": true
+   }
+  ]
+ },
+ "block.smoke_detector": {
+  "subtitle": "subtitles.industrial.smoke_detector",
+  "sounds": [
+   "industrial:block/smoke_detector"
+  ]
+ },
+ "block.blast_door": {
+  "subtitle": "subtitles.industrial.blast_door",
+  "sounds": [
+   "industrial:block/blast_door"
+  ]
+ },
+ "entity.vomit": {
+  "subtitle": "subtitles.industrial.vomit",
+  "sounds": [
+   "industrial:block/vomit"
+  ]
+ },
+ "block.blast_door_small": {
+  "subtitle": "subtitles.industrial.blast_door",
+  "sounds": [
+   "industrial:block/blast_door_small"
+  ]
+ },
+ "block.printer": {
+  "subtitle": "subtitles.industrial.printer",
+  "sounds": [
+   "industrial:block/printer"
+  ]
+ },
+ "block.printer_done": {
+  "subtitle": "subtitles.industrial.printer_done",
+  "sounds": [
+   "industrial:block/printer_done"
+  ]
+ }
 }

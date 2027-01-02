@@ -8,7 +8,7 @@ import net.minecraftforge.network.SimpleChannel;
 public final class Net {
     public static final SimpleChannel CHANNEL = ChannelBuilder
             .named(ResourceLocation.fromNamespaceAndPath(IndustrialMod.MODID, "main"))
-            .networkProtocolVersion(1)
+            .networkProtocolVersion(2)
             .simpleChannel();
 
     private Net() {
@@ -24,6 +24,11 @@ public final class Net {
                 .encoder(MaskPacket::encode)
                 .decoder(MaskPacket::decode)
                 .consumerMainThread(MaskPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(GasPacket.class, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(GasPacket::encode)
+                .decoder(GasPacket::decode)
+                .consumerMainThread(GasPacket::handle)
                 .add();
     }
 }

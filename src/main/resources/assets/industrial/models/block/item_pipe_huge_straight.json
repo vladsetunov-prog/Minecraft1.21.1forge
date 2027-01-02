@@ -57,6 +57,12 @@
       13
      ],
      "rotation": 90
+    },
+    "north": {
+     "texture": "#plate"
+    },
+    "south": {
+     "texture": "#plate"
     }
    }
   }
